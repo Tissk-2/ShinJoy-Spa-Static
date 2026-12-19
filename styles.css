@@ -1,6 +1,11 @@
 /* ==========================================================================
    Shin Joy Spa v2 - static preview
    Brand pulled from v1: cream / rosewood / sand, Marcellus + Mulish.
+
+   The therapist row is a progressive enhancement:
+   - by default (mobile, no JS, reduced motion) it is a swipe carousel
+   - script.js adds .is-pinned on wide viewports with motion allowed,
+     which turns it into the pinned horizontal scroll experience
    ========================================================================== */
 
 @font-face {
@@ -75,6 +80,18 @@ img {
 
 .team :focus-visible {
   outline-color: var(--sand);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -212,8 +229,8 @@ img {
 }
 
 /* --------------------------------------------------------------------------
-   Therapist showcase - pinned horizontal scroll on desktop,
-   native swipe on mobile / reduced motion.
+   Therapist showcase
+   Base layout = swipe carousel (mobile, no JS, reduced motion)
    -------------------------------------------------------------------------- */
 
 .team {
@@ -223,12 +240,9 @@ img {
 }
 
 .team__viewport {
-  position: sticky;
-  top: 0;
-  display: flex;
-  align-items: flex-end;
-  height: 100vh;
-  padding-bottom: clamp(84px, 12vh, 140px);
+  position: relative;
+  display: block;
+  padding: 72px 0 48px;
   overflow: clip;
 }
 
@@ -262,30 +276,25 @@ img {
 
 .team__word {
   position: absolute;
-  top: 50%;
+  top: 30rem;
   left: 0;
   margin: 0;
-  translate: 0 -50%;
   font-family: var(--font-display);
-  font-size: clamp(10rem, 24vw, 22rem);
+  font-size: 30vw;
   line-height: 1;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 1px rgb(231 221 207 / 0.13);
-  will-change: transform;
   pointer-events: none;
 }
 
 .team__heading {
-  position: absolute;
-  top: clamp(48px, 9vh, 96px);
-  left: clamp(20px, 8vw, 120px);
+  position: relative;
   z-index: 2;
-  max-width: min(34rem, 72vw);
-  pointer-events: none;
-  will-change: transform, opacity;
+  max-width: none;
+  padding: 0 6vw 34px;
 }
 
 .team__eyebrow {
@@ -322,37 +331,27 @@ img {
   font-size: 0.9rem;
 }
 
-@media (min-width: 761px) and (max-height: 780px) {
-  .team__lede {
-    display: none;
-  }
-}
-
 .team__track {
   position: relative;
   z-index: 1;
   display: flex;
-  align-items: center;
-  gap: clamp(22px, 3.4vw, 56px);
-  width: max-content;
+  align-items: stretch;
+  gap: 18px;
   margin: 0;
-  padding: 0 8vw;
-  list-style: none;
-  will-change: transform;
+  padding: 0 6vw 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.team__track::-webkit-scrollbar {
+  display: none;
 }
 
 .team__card {
   flex: none;
-  width: clamp(220px, min(24vw, 38vh), 320px);
-}
-
-/* Alternating rhythm so the row doesn't read as a boring strip */
-.team__card:nth-child(2n) {
-  translate: 0 4vh;
-}
-
-.team__card:nth-child(3n) {
-  translate: 0 -2vh;
+  width: min(72vw, 320px);
+  scroll-snap-align: center;
 }
 
 .team__frame {
@@ -426,7 +425,6 @@ img {
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transform: scale(1.12);
   will-change: transform;
   filter: saturate(0.92) contrast(1.02);
   transition: opacity 0.5s;
@@ -482,12 +480,14 @@ img {
 /* Closing call-to-action card at the end of the row */
 .team__cta {
   flex: none;
+  align-self: center;
   display: grid;
   align-content: center;
   gap: 18px;
-  width: clamp(260px, 28vw, 380px);
+  width: min(78vw, 340px);
   padding: clamp(28px, 3vw, 44px);
   border: 1px solid rgb(231 221 207 / 0.2);
+  scroll-snap-align: center;
   background:
     linear-gradient(155deg, rgb(140 59 67 / 0.92), rgb(110 42 51 / 0.96)),
     var(--rose);
@@ -530,12 +530,12 @@ img {
 
 /* HUD: counter, progress, hint */
 .team__hud {
-  position: absolute;
-  inset: auto clamp(20px, 8vw, 120px) 4.5vh;
+  position: relative;
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
+  padding: 26px 6vw 0;
   color: rgb(231 221 207 / 0.55);
   font-size: 0.66rem;
   font-weight: 700;
@@ -569,11 +569,245 @@ img {
   white-space: nowrap;
 }
 
-.team__hint--swipe {
+.team__hint--scroll {
   display: none;
 }
 
-/* Small screens: no pinning, the row becomes a native swipe carousel */
+/* --------------------------------------------------------------------------
+   Pinned mode - only when JS has added .is-pinned
+   (wide viewport + motion allowed)
+   -------------------------------------------------------------------------- */
+
+.team.is-pinned .team__viewport {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: flex-end;
+  height: 100vh;
+  padding: 0 0 clamp(84px, 12vh, 140px);
+  overflow: clip;
+}
+
+.team.is-pinned .team__word {
+  top: 50%;
+  translate: 0 -50%;
+  font-size: clamp(10rem, 24vw, 22rem);
+  will-change: transform;
+}
+
+.team.is-pinned .team__heading {
+  position: absolute;
+  top: clamp(48px, 9vh, 96px);
+  left: clamp(20px, 8vw, 120px);
+  max-width: min(34rem, 72vw);
+  padding: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.team.is-pinned .team__track {
+  align-items: center;
+  gap: clamp(22px, 3.4vw, 56px);
+  width: max-content;
+  padding: 0 8vw;
+  overflow: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+
+.team.is-pinned .team__card {
+  width: clamp(220px, min(24vw, 38vh), 320px);
+}
+
+/* Alternating rhythm so the row doesn't read as a boring strip */
+.team.is-pinned .team__card:nth-child(2n) {
+  translate: 0 4vh;
+}
+
+.team.is-pinned .team__card:nth-child(3n) {
+  translate: 0 -2vh;
+}
+
+.team.is-pinned .team__cta {
+  width: clamp(260px, 28vw, 380px);
+}
+
+.team.is-pinned .team__hud {
+  position: absolute;
+  inset: auto clamp(20px, 8vw, 120px) 4.5vh;
+  padding: 0;
+  gap: 24px;
+}
+
+.team.is-pinned .team__hint--scroll {
+  display: inline;
+}
+
+.team.is-pinned .team__hint--swipe {
+  display: none;
+}
+
+@media (min-width: 761px) and (max-height: 780px) {
+  .team__lede {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Services & info
+   -------------------------------------------------------------------------- */
+
+.services {
+  padding: clamp(64px, 10vh, 120px) clamp(20px, 8vw, 120px);
+  background: var(--cream);
+}
+
+.services__head {
+  max-width: 46rem;
+  margin-bottom: clamp(32px, 6vh, 64px);
+}
+
+.services__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 18px;
+  color: var(--rose);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.services__eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--rose);
+}
+
+.services__title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.08;
+}
+
+.services__lede {
+  margin: 0;
+  max-width: 44ch;
+  color: rgb(37 27 24 / 0.66);
+  font-size: 0.95rem;
+}
+
+.services__menu {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+}
+
+.service {
+  padding-top: 26px;
+  border-top: 1px solid rgb(37 27 24 / 0.16);
+}
+
+.service__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.service__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  line-height: 1.15;
+}
+
+.service__tag {
+  color: var(--rose);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.service__desc {
+  margin: 10px 0 22px;
+  max-width: 44ch;
+  color: rgb(37 27 24 / 0.66);
+  font-size: 0.85rem;
+}
+
+.service__variants {
+  margin: 0;
+}
+
+.service__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(37 27 24 / 0.08);
+}
+
+.service__row dt {
+  font-size: 0.86rem;
+}
+
+.service__row dt span {
+  margin-left: 8px;
+  color: rgb(37 27 24 / 0.62);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.service__row dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.services__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 48px;
+  margin-top: clamp(36px, 6vh, 64px);
+  padding-top: 26px;
+  border-top: 1px solid rgb(37 27 24 / 0.16);
+  font-size: 0.82rem;
+}
+
+.services__info p {
+  margin: 0;
+}
+
+.services__info strong {
+  display: block;
+  color: rgb(37 27 24 / 0.62);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.services__info a {
+  text-decoration: none;
+  border-bottom: 1px solid rgb(140 59 67 / 0.35);
+}
+
+.services__info a:hover {
+  border-bottom-color: var(--rose);
+}
+
 @media (max-width: 760px) {
   .site-nav {
     display: none;
@@ -588,77 +822,8 @@ img {
     display: none;
   }
 
-  .team__viewport {
-    position: relative;
-    height: auto;
-    display: block;
-    padding: 72px 0 48px;
-  }
-
-  .team__word {
-    top: 30rem;
-    font-size: 30vw;
-  }
-
-  .team__heading {
-    position: static;
-    max-width: none;
-    padding: 0 6vw 34px;
-    transform: none;
-    opacity: 1;
-  }
-
-  .team__track {
-    align-items: stretch;
-    gap: 18px;
-    width: auto;
-    padding: 0 6vw 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    transform: none;
-  }
-
-  .team__track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .team__card {
-    width: min(72vw, 320px);
-    scroll-snap-align: center;
-    translate: 0 0;
-  }
-
-  .team__card:nth-child(2n),
-  .team__card:nth-child(3n) {
-    translate: 0 0;
-  }
-
-  .team__photo {
-    transform: none;
-  }
-
-  .team__cta {
-    width: min(78vw, 340px);
-    scroll-snap-align: center;
-  }
-
-  .team__hud {
-    position: static;
-    padding: 26px 6vw 0;
-    gap: 18px;
-  }
-
-  .team__progress {
-    flex: 1;
-  }
-
-  .team__hint--scroll {
-    display: none;
-  }
-
-  .team__hint--swipe {
-    display: inline;
+  .services__menu {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -674,10 +839,6 @@ img {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  .team__photo {
-    transform: none;
   }
 }
 
