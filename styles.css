@@ -116,7 +116,6 @@ img {
   justify-content: space-between;
   gap: 24px;
   padding: 26px clamp(20px, 5vw, 56px);
-  color: var(--on-plum);
 }
 
 .brand {
@@ -129,7 +128,7 @@ img {
 }
 
 .brand span {
-  color: var(--gold);
+  color: var(--rose);
 }
 
 .site-nav {
@@ -138,7 +137,7 @@ img {
 }
 
 .site-nav a {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -156,10 +155,9 @@ img {
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
-  border: 1px solid color-mix(in oklch, var(--on-plum) 45%, transparent);
+  border: 1px solid var(--ink);
   border-radius: 999px;
-  color: var(--on-plum);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -170,8 +168,8 @@ img {
 }
 
 .header-cta:hover {
-  background: var(--on-plum);
-  color: var(--plum);
+  background: var(--ink);
+  color: var(--cream);
 }
 
 /* --------------------------------------------------------------------------
@@ -458,7 +456,7 @@ img {
   gap: 14px;
   margin: 0 0 18px;
   color: var(--rose);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -590,8 +588,8 @@ img {
   height: 48%;
   background: linear-gradient(
     to top,
-    rgb(26 18 16 / 0.68),
-    rgb(26 18 16 / 0.14) 55%,
+    rgb(26 18 16 / 0.75),
+    rgb(26 18 16 / 0.18) 55%,
     transparent
   );
   pointer-events: none;
@@ -605,6 +603,7 @@ img {
   gap: 6px;
   padding: clamp(20px, 2.4vw, 30px);
   color: var(--cream);
+  text-shadow: 0 1px 10px rgb(26 18 16 / 0.45);
 }
 
 .team__name {
@@ -618,7 +617,7 @@ img {
 .team__role {
   margin: 0;
   color: rgb(249 246 240 / 0.75);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -658,6 +657,7 @@ img {
   width: min(80vw, 340px);
   padding: clamp(28px, 3vw, 44px);
   scroll-snap-align: center;
+  color: var(--cream);
   background:
     linear-gradient(155deg, rgb(140 59 67 / 0.92), rgb(110 42 51 / 0.96)),
     var(--rose);
@@ -686,7 +686,7 @@ img {
   border-radius: 999px;
   background: var(--cream);
   color: var(--ink);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -707,7 +707,7 @@ img {
   gap: 18px;
   padding: 26px 6vw 0;
   color: rgb(37 27 24 / 0.5);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -733,14 +733,6 @@ img {
   transform: scaleX(0);
   transform-origin: left center;
   will-change: transform;
-}
-
-.team__hint {
-  white-space: nowrap;
-}
-
-.team__hint--scroll {
-  display: none;
 }
 
 /* --------------------------------------------------------------------------
@@ -813,14 +805,6 @@ img {
   gap: 24px;
 }
 
-.team.is-pinned .team__hint--scroll {
-  display: inline;
-}
-
-.team.is-pinned .team__hint--swipe {
-  display: none;
-}
-
 /* --------------------------------------------------------------------------
    Services & info
    -------------------------------------------------------------------------- */
@@ -833,25 +817,6 @@ img {
 .services__head {
   max-width: 46rem;
   margin-bottom: clamp(32px, 6vh, 64px);
-}
-
-.services__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin: 0 0 18px;
-  color: var(--rose);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-}
-
-.services__eyebrow::before {
-  content: "";
-  width: 40px;
-  height: 1px;
-  background: var(--rose);
 }
 
 .services__title {
@@ -897,7 +862,7 @@ img {
 
 .service__tag {
   color: var(--rose);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -930,7 +895,7 @@ img {
 .service__row dt span {
   margin-left: 8px;
   color: rgb(37 27 24 / 0.62);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -961,7 +926,7 @@ img {
 .services__info strong {
   display: block;
   color: rgb(37 27 24 / 0.62);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1022,7 +987,7 @@ img {
   gap: 14px;
   margin: 0 0 18px;
   color: var(--rose);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -1074,7 +1039,7 @@ img {
 .reservation__group legend {
   margin-bottom: 12px;
   padding: 0;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1146,7 +1111,7 @@ img {
 }
 
 .field label {
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1177,7 +1142,7 @@ img {
 .reservation__summary-label {
   margin: 0;
   color: var(--sand);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -1226,7 +1191,7 @@ img {
 .reservation__note {
   margin: 0;
   color: rgb(231 221 207 / 0.55);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   line-height: 1.5;
 }
 

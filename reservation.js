@@ -17,7 +17,7 @@
     "60": "60 menit",
     "90": "90 menit",
     "120": "120 menit",
-    "60-2": "60 menit · 2 terapis",
+    "60-2": "60 menit, 2 terapis",
   };
 
   const summary = root.querySelector("[data-reservation-summary]");
