@@ -477,6 +477,30 @@ img {
   text-transform: uppercase;
 }
 
+.team__detail {
+  max-width: 30ch;
+  margin: 8px 0 0;
+  color: rgb(231 221 207 / 0.85);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+/* On the pinned desktop row the detail reveals on hover / focus. */
+.team.is-pinned .team__detail {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.35s var(--ease-out),
+    transform 0.35s var(--ease-out);
+}
+
+.team.is-pinned .team__card:hover .team__detail,
+.team.is-pinned .team__card:focus-within .team__detail {
+  opacity: 1;
+  transform: none;
+}
+
 /* Closing call-to-action card at the end of the row */
 .team__cta {
   flex: none;
