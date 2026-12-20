@@ -13,6 +13,8 @@
   const fill = section.querySelector("[data-team-fill]");
   const count = section.querySelector("[data-team-count]");
   const status = section.querySelector("[data-team-status]");
+  const blob = section.querySelector("[data-team-blob]");
+  const ring = section.querySelector("[data-team-ring]");
   const cards = Array.from(section.querySelectorAll("[data-team-card]"));
 
   const pinQuery = window.matchMedia("(min-width: 761px)");
@@ -73,6 +75,8 @@
     heading.style.opacity = "";
     heading.style.transform = "";
     fill.style.transform = "";
+    if (blob) blob.style.transform = "";
+    if (ring) ring.style.opacity = "";
     for (const card of cards) {
       const frame = card.querySelector(".team__frame");
       const img = card.querySelector(".team__photo");
@@ -99,7 +103,7 @@
     track.style.transform = "translate3d(0,0,0)";
     state.trackDistance = Math.max(0, track.scrollWidth - vw);
     // A bit slower than the row itself so the section feels deliberate.
-    state.scrollDistance = Math.max(state.trackDistance * 1.5, vh * 1.1);
+    state.scrollDistance = Math.max(state.trackDistance * 1.2, vh * 1.1);
 
     section.style.height = `${vh + state.scrollDistance}px`;
     state.sectionTop = section.getBoundingClientRect().top + window.scrollY;
@@ -120,6 +124,9 @@
     track.style.transform = `translate3d(${(-progress * state.trackDistance).toFixed(1)}px,0,0)`;
     word.style.transform = `translate3d(${(-progress * state.trackDistance * 0.32).toFixed(1)}px,0,0)`;
     fill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    if (blob) {
+      blob.style.transform = `translate3d(${(-progress * vw * 0.4).toFixed(1)}px, ${(progress * 10).toFixed(1)}vh, 0) rotate(${(progress * 40).toFixed(1)}deg)`;
+    }
 
     const headingOut = clamp(progress / 0.1, 0, 1);
     heading.style.opacity = String(1 - headingOut);
@@ -239,6 +246,20 @@
     },
     { passive: true },
   );
+
+  const finePointer = window.matchMedia("(pointer: fine)");
+  const viewport = section.querySelector(".team__viewport");
+
+  viewport.addEventListener("pointermove", (event) => {
+    if (!ring || !pinned() || !finePointer.matches) return;
+    const rect = viewport.getBoundingClientRect();
+    ring.style.opacity = "1";
+    ring.style.transform = `translate3d(${(event.clientX - rect.left - 26).toFixed(1)}px, ${(event.clientY - rect.top - 26).toFixed(1)}px, 0)`;
+  });
+
+  viewport.addEventListener("pointerleave", () => {
+    if (ring) ring.style.opacity = "0";
+  });
 
   let ticking = false;
   let lastY = -1;

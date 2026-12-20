@@ -11,6 +11,7 @@
     <link rel="icon" href="assets/favicon.svg" />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script src="reservation.js" defer></script>
   </head>
   <body>
     <header class="site-header">
@@ -20,24 +21,42 @@
         <a href="#layanan">Layanan</a>
         <a href="#kontak">Kontak</a>
       </nav>
-      <a
-        class="header-cta"
-        href="https://wa.me/6281234567890?text=Halo%20Shin%20Joy%20Spa%2C%20saya%20mau%20reservasi."
-        >Reservasi</a
-      >
+      <a class="header-cta" href="#reservasi">Reservasi</a>
     </header>
 
     <main>
+      <!-- Hero adopted from v1 (Home.vue): full-bleed photo, scrim, serif headline with accent line, two CTAs. -->
       <section class="hero" aria-labelledby="hero-title">
-        <p class="hero__kicker">Spa &amp; Perawatan Tubuh · Malang</p>
-        <h1 class="hero__title" id="hero-title">
-          Sentuhan yang<br /><em>mengenali</em> Anda.
-        </h1>
-        <p class="hero__lede">
-          Bukan sekadar pijat. Tim terapis Shin Joy membaca tubuh Anda - dan
-          menyesuaikan setiap tekanan dengan apa yang Anda butuhkan hari itu.
-        </p>
-        <p class="hero__coords">7.98° S · 112.63° E</p>
+        <div class="hero__media">
+          <img
+            src="assets/img/hero.webp"
+            srcset="assets/img/hero-1600.webp 1600w, assets/img/hero.webp 2000w"
+            sizes="(min-aspect-ratio: 39/23) 100vw, 156vh"
+            alt="Tempat tenang untuk melepas penat"
+            width="2000"
+            height="1180"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="hero__inner">
+          <h1 class="hero-title reveal" data-delay="1" id="hero-title">
+            Ketenangan yang dirawat
+            <span class="hero-title__accent">dengan sepenuh hati</span>
+          </h1>
+          <p class="reveal" data-delay="2">
+            Pijat dan perawatan tubuh dalam ruang yang hangat dan tenang. Pilih
+            paket dan jam kunjungan, lalu tim kami mengonfirmasi reservasi Anda.
+          </p>
+          <div class="hero__cta reveal" data-delay="3">
+            <a
+              class="btn btn--primary btn--lg"
+              href="#reservasi"
+              >Pesan perawatan</a
+            >
+            <a class="btn btn--on-dark btn--lg" href="#layanan">Lihat layanan</a>
+          </div>
+        </div>
       </section>
 
       <!-- ==================================================================
@@ -53,6 +72,8 @@
       >
         <div class="team__viewport">
           <p class="team__word" data-team-word aria-hidden="true">Terapis</p>
+          <span class="team__blob" data-team-blob aria-hidden="true"></span>
+          <span class="team__ring" data-team-ring aria-hidden="true"></span>
 
           <div class="team__heading" data-team-heading>
             <p class="team__eyebrow">Tim Kami</p>
@@ -83,24 +104,19 @@
               data-team-card
               role="group"
               aria-roledescription="slide"
-              aria-label="1 dari 5: Ayu"
+              aria-label="1 dari 14: Lissa"
             >
-              <figure class="team__frame" data-initial="A" data-tone="rose">
+              <figure class="team__frame" data-initial="L" data-tone="rose">
                 <img
                   class="team__photo"
-                  src="assets/therapists/ayu.jpg"
-                  alt="Potret Ayu, terapis Shin Joy Spa"
+                  src="assets/therapists/lissa.jpg"
+                  alt="Potret Lissa, terapis Shin Joy Spa"
                   loading="eager"
                   decoding="async"
                 />
                 <figcaption class="team__caption">
-                  <span class="team__no">01</span>
-                  <h3 class="team__name">Ayu</h3>
-                  <p class="team__role">Balinese massage · Aromaterapi</p>
-                  <p class="team__detail">
-                    Sentuhan Bali yang tenang, fokus pada titik tegang di leher
-                    dan bahu.
-                  </p>
+                  <h3 class="team__name">Lissa</h3>
+                  <p class="team__role">Terapis</p>
                 </figcaption>
               </figure>
             </article>
@@ -110,24 +126,19 @@
               data-team-card
               role="group"
               aria-roledescription="slide"
-              aria-label="2 dari 5: Sekar"
+              aria-label="2 dari 14: Cacha"
             >
-              <figure class="team__frame" data-initial="S" data-tone="sand">
+              <figure class="team__frame" data-initial="C" data-tone="sand">
                 <img
                   class="team__photo"
-                  src="assets/therapists/sekar.jpg"
-                  alt="Potret Sekar, terapis Shin Joy Spa"
+                  src="assets/therapists/cacha.jpg"
+                  alt="Potret Cacha, terapis Shin Joy Spa"
                   loading="lazy"
                   decoding="async"
                 />
                 <figcaption class="team__caption">
-                  <span class="team__no">02</span>
-                  <h3 class="team__name">Sekar</h3>
-                  <p class="team__role">Facial · Perawatan kulit</p>
-                  <p class="team__detail">
-                    Pembersihan lembut dan pijat wajah untuk kulit yang terasa
-                    ringan.
-                  </p>
+                  <h3 class="team__name">Cacha</h3>
+                  <p class="team__role">Terapis</p>
                 </figcaption>
               </figure>
             </article>
@@ -137,23 +148,19 @@
               data-team-card
               role="group"
               aria-roledescription="slide"
-              aria-label="3 dari 5: Dimas"
+              aria-label="3 dari 14: Cia"
             >
-              <figure class="team__frame" data-initial="D" data-tone="clay">
+              <figure class="team__frame" data-initial="C" data-tone="clay">
                 <img
                   class="team__photo"
-                  src="assets/therapists/dimas.jpg"
-                  alt="Potret Dimas, terapis Shin Joy Spa"
+                  src="assets/therapists/cia.jpg"
+                  alt="Potret Cia, terapis Shin Joy Spa"
                   loading="lazy"
                   decoding="async"
                 />
                 <figcaption class="team__caption">
-                  <span class="team__no">03</span>
-                  <h3 class="team__name">Dimas</h3>
-                  <p class="team__role">Deep tissue · Sport massage</p>
-                  <p class="team__detail">
-                    Tekanan dalam untuk otot pegal setelah hari yang panjang.
-                  </p>
+                  <h3 class="team__name">Cia</h3>
+                  <p class="team__role">Terapis</p>
                 </figcaption>
               </figure>
             </article>
@@ -163,23 +170,19 @@
               data-team-card
               role="group"
               aria-roledescription="slide"
-              aria-label="4 dari 5: Putri"
+              aria-label="4 dari 14: Karin"
             >
-              <figure class="team__frame" data-initial="P" data-tone="mauve">
+              <figure class="team__frame" data-initial="K" data-tone="mauve">
                 <img
                   class="team__photo"
-                  src="assets/therapists/putri.jpg"
-                  alt="Potret Putri, terapis Shin Joy Spa"
+                  src="assets/therapists/karin.jpg"
+                  alt="Potret Karin, terapis Shin Joy Spa"
                   loading="lazy"
                   decoding="async"
                 />
                 <figcaption class="team__caption">
-                  <span class="team__no">04</span>
-                  <h3 class="team__name">Putri</h3>
-                  <p class="team__role">Refleksi · Body scrub</p>
-                  <p class="team__detail">
-                    Refleksi kaki dan lulur tubuh untuk rasa ringan setelahnya.
-                  </p>
+                  <h3 class="team__name">Karin</h3>
+                  <p class="team__role">Terapis</p>
                 </figcaption>
               </figure>
             </article>
@@ -189,23 +192,217 @@
               data-team-card
               role="group"
               aria-roledescription="slide"
-              aria-label="5 dari 5: Bayu"
+              aria-label="5 dari 14: Luna"
             >
-              <figure class="team__frame" data-initial="B" data-tone="olive">
+              <figure class="team__frame" data-initial="L" data-tone="olive">
                 <img
                   class="team__photo"
-                  src="assets/therapists/bayu.jpg"
-                  alt="Potret Bayu, terapis Shin Joy Spa"
+                  src="assets/therapists/luna.jpg"
+                  alt="Potret Luna, terapis Shin Joy Spa"
                   loading="lazy"
                   decoding="async"
                 />
                 <figcaption class="team__caption">
-                  <span class="team__no">05</span>
-                  <h3 class="team__name">Bayu</h3>
-                  <p class="team__role">Thai massage · Stretching</p>
-                  <p class="team__detail">
-                    Peregangan ala Thailand untuk tubuh yang kaku dan berat.
-                  </p>
+                  <h3 class="team__name">Luna</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="6 dari 14: Sora"
+            >
+              <figure class="team__frame" data-initial="S" data-tone="rose">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/sora.jpg"
+                  alt="Potret Sora, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">Sora</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="7 dari 14: April"
+            >
+              <figure class="team__frame" data-initial="A" data-tone="sand">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/april.jpg"
+                  alt="Potret April, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">April</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="8 dari 14: Ivanna"
+            >
+              <figure class="team__frame" data-initial="I" data-tone="clay">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/ivanna.jpg"
+                  alt="Potret Ivanna, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">Ivanna</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="9 dari 14: Nadia"
+            >
+              <figure class="team__frame" data-initial="N" data-tone="mauve">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/nadia.jpg"
+                  alt="Potret Nadia, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">Nadia</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="10 dari 14: Adel"
+            >
+              <figure class="team__frame" data-initial="A" data-tone="olive">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/adel.jpg"
+                  alt="Potret Adel, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">Adel</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="11 dari 14: Naura"
+            >
+              <figure class="team__frame" data-initial="N" data-tone="rose">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/naura.jpg"
+                  alt="Potret Naura, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">Naura</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="12 dari 14: Celline"
+            >
+              <figure class="team__frame" data-initial="C" data-tone="sand">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/celline.jpg"
+                  alt="Potret Celline, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">Celline</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="13 dari 14: Vanessa"
+            >
+              <figure class="team__frame" data-initial="V" data-tone="clay">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/vanessa.jpg"
+                  alt="Potret Vanessa, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">Vanessa</h3>
+                  <p class="team__role">Terapis</p>
+                </figcaption>
+              </figure>
+            </article>
+
+            <article
+              class="team__card"
+              data-team-card
+              role="group"
+              aria-roledescription="slide"
+              aria-label="14 dari 14: Olive"
+            >
+              <figure class="team__frame" data-initial="O" data-tone="mauve">
+                <img
+                  class="team__photo"
+                  src="assets/therapists/olive.jpg"
+                  alt="Potret Olive, terapis Shin Joy Spa"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="team__caption">
+                  <h3 class="team__name">Olive</h3>
+                  <p class="team__role">Terapis</p>
                 </figcaption>
               </figure>
             </article>
@@ -221,10 +418,8 @@
                 Ceritakan kebutuhan Anda - kami rekomendasikan terapis yang
                 paling cocok.
               </p>
-              <a
-                class="team__cta-link"
-                href="https://wa.me/6281234567890?text=Halo%20Shin%20Joy%20Spa%2C%20bisa%20bantu%20pilih%20terapis%3F"
-                >Reservasi via WhatsApp <span aria-hidden="true">→</span></a
+              <a class="team__cta-link" href="#reservasi"
+                >Mulai reservasi <span aria-hidden="true">→</span></a
               >
             </div>
           </div>
@@ -333,6 +528,115 @@
             <strong>Reservasi</strong>
             <a href="https://wa.me/6281234567890">+62 812-3456-7890</a>
           </p>
+        </div>
+      </section>
+
+      <!-- Reservation builder: fully client-side. The WhatsApp link at the
+           end is rebuilt with the chosen options written into the message. -->
+      <section
+        class="reservation"
+        id="reservasi"
+        aria-labelledby="reservation-title"
+      >
+        <div class="reservation__head">
+          <p class="reservation__eyebrow">Reservasi</p>
+          <h2 class="reservation__title" id="reservation-title">
+            Susun reservasi Anda
+          </h2>
+          <p class="reservation__lede">
+            Pilih paket dan jadwal. Tombol WhatsApp di akhir membawa semua
+            pilihan Anda - tim kami mengonfirmasi ketersediaan lewat chat.
+          </p>
+        </div>
+
+        <div class="reservation__panel" data-reservation>
+          <div class="reservation__fields">
+            <fieldset class="reservation__group">
+              <legend>Paket</legend>
+              <div class="reservation__choices">
+                <label class="choice">
+                  <input type="radio" name="package" value="nezuko" checked />
+                  <span>Nezuko</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="package" value="nezuko-vip" />
+                  <span>Nezuko VIP</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="reservation__group">
+              <legend>Durasi</legend>
+              <div class="reservation__choices">
+                <label class="choice">
+                  <input type="radio" name="duration" value="60" checked />
+                  <span>60 menit</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="duration" value="90" />
+                  <span>90 menit</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="duration" value="120" />
+                  <span>120 menit</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="duration" value="60-2" />
+                  <span>60 menit · 2 terapis</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="reservation__grid">
+              <div class="field">
+                <label for="reservation-therapist">Terapis</label>
+                <select id="reservation-therapist" name="therapist">
+                  <option value="">Terserah</option>
+                  <option>Ayu</option>
+                  <option>Sekar</option>
+                  <option>Dimas</option>
+                  <option>Putri</option>
+                  <option>Bayu</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="reservation-date">Tanggal</label>
+                <input id="reservation-date" name="date" type="date" />
+              </div>
+              <div class="field">
+                <label for="reservation-time">Jam</label>
+                <select id="reservation-time" name="time"></select>
+              </div>
+              <div class="field">
+                <label for="reservation-name">Nama</label>
+                <input
+                  id="reservation-name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Nama Anda"
+                />
+              </div>
+            </div>
+          </div>
+
+          <aside class="reservation__summary" aria-label="Ringkasan reservasi">
+            <p class="reservation__summary-label">Ringkasan</p>
+            <dl class="reservation__summary-list" data-reservation-summary></dl>
+            <p class="reservation__price">
+              <span>Perkiraan harga</span>
+              <strong data-reservation-price>Rp199.000</strong>
+            </p>
+            <a
+              class="btn btn--primary"
+              data-reservation-link
+              href="https://wa.me/6281234567890?text=Halo%20Shin%20Joy%20Spa%2C%20saya%20mau%20reservasi."
+              >Kirim reservasi via WhatsApp</a
+            >
+            <p class="reservation__note">
+              Harga final dan ketersediaan dikonfirmasi tim kami di WhatsApp.
+            </p>
+          </aside>
         </div>
       </section>
     </main>
