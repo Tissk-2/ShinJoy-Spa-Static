@@ -1,0 +1,275 @@
+<!doctype html>
+<html
+  lang="id"
+  data-page-title-key="aboutPage.title"
+  data-page-desc-key="aboutPage.desc"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tentang | Shin Joy Spa</title>
+    <meta
+      name="description"
+      content="Kenali pendekatan Shin Joy Spa di Malang dalam merawat ketenangan tubuh, alur kunjungan, serta empat belas terapis kami."
+    />
+    <link rel="icon" href="assets/favicon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="i18n.js" defer></script>
+    <script src="site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link visually-hidden" href="#main-content" data-i18n="skip.main"
+      >Lewati ke konten utama</a
+    >
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html">Shin Joy <span>Spa</span></a>
+
+        <nav
+          class="site-nav"
+          aria-label="Navigasi utama"
+          data-i18n-attr="aria-label:nav.primaryLabel"
+        >
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 18 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" />
+            </svg>
+            <span class="menu-button__label" data-i18n="nav.menuButton">Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html#terapis" data-i18n="nav.therapists">Terapis</a></li>
+            <li><a href="services.html" data-i18n="nav.services">Layanan</a></li>
+            <li>
+              <a href="about.html" aria-current="page" data-i18n="nav.about"
+                >Tentang</a
+              >
+            </li>
+            <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Kontak</a></li>
+            <li class="site-menu__item--cta">
+              <a href="index.html#reservasi" data-i18n="nav.reserve">Reservasi</a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-controls">
+          <div
+            class="lang-switch"
+            role="group"
+            aria-label="Bahasa"
+            data-i18n-attr="aria-label:lang.groupLabel"
+          >
+            <button
+              type="button"
+              class="lang-switch__btn"
+              data-lang-btn="id"
+              aria-pressed="true"
+            >
+              ID
+            </button>
+            <button
+              type="button"
+              class="lang-switch__btn"
+              data-lang-btn="en"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+          <a class="header-cta" href="index.html#reservasi" data-i18n="nav.reserve"
+            >Reservasi</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <section class="page-hero" aria-labelledby="page-title">
+        <div class="container">
+          <h1 id="page-title" data-i18n="aboutPage.h1">
+            Perawatan tenang, tangan yang sabar
+          </h1>
+          <p class="lead" data-i18n="aboutPage.lead">
+            Ruang pijat yang tenang di Malang untuk perawatan tubuh.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="approach-title">
+        <div class="container editorial-split">
+          <div class="editorial-split__body">
+            <h2 id="approach-title" data-i18n="aboutPage.approachTitle">
+              Cara kami merawat
+            </h2>
+            <p data-i18n="aboutPage.approachP1">
+              Kedua paket kami memadukan pijat tradisional dengan teknik
+              peregangan dan tekanan ala Thailand. Anda bebas memilih minyak
+              untuk pijatan lembut yang mengalir atau tanpa minyak.
+            </p>
+            <p data-i18n="aboutPage.approachP2">
+              Kami sengaja menjaga daftar layanan tetap ringkas agar setiap sesi
+              bisa berfokus pada kondisi tubuh Anda hari itu, tanpa tergesa oleh
+              alur yang kaku.
+            </p>
+          </div>
+          <figure class="editorial-split__media">
+            <img
+              src="assets/img/hero-1600.webp"
+              srcset="assets/img/hero-1600.webp 1600w, assets/img/hero.webp 2000w"
+              sizes="(max-width: 60rem) 100vw, 55vw"
+              alt="Tangan terapis melakukan pijat punggung yang tenang di Shin Joy Spa"
+              data-i18n-attr="alt:aboutPage.approachImgAlt"
+              width="1600"
+              height="944"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="visit-title">
+        <div class="container">
+          <div class="band__head">
+            <h2 id="visit-title" data-i18n="aboutPage.visitTitle">
+              Alur kunjungan Anda
+            </h2>
+            <p class="band__lede" data-i18n="aboutPage.visitLede">
+              Dari chat hingga ruang perawatan, tiga langkah sederhana.
+            </p>
+          </div>
+
+          <ol class="visit-steps">
+            <li>
+              <h3 data-i18n="aboutPage.step1Title">Kirim reservasi via WhatsApp</h3>
+              <p data-i18n="aboutPage.step1Text">
+                Pilih paket, durasi, terapis bila ada preferensi, dan jam
+                kunjungan. Tim kami mengonfirmasi ketersediaan lewat chat.
+              </p>
+            </li>
+            <li>
+              <h3 data-i18n="aboutPage.step2Title">Sampaikan kebutuhan Anda</h3>
+              <p data-i18n="aboutPage.step2Text">
+                Beri tahu terapis apakah Anda ingin memakai minyak atau tanpa
+                minyak, tekanan lembut atau lebih kuat, serta bagian yang pegal.
+              </p>
+            </li>
+            <li>
+              <h3 data-i18n="aboutPage.step3Title">Nikmati sesi tanpa tergesa</h3>
+              <p data-i18n="aboutPage.step3Text">
+                Perawatan berlangsung di ruang yang hangat dan tenang. Jadwal
+                mulai terakhir setiap hari adalah 20.00 agar sesi selesai dengan
+                nyaman sebelum 21.00.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="roster-title">
+        <div class="container">
+          <div class="band__head">
+            <h2 id="roster-title" data-i18n="aboutPage.teamTitle">
+              Empat belas terapis kami
+            </h2>
+            <p class="band__lede" data-i18n="aboutPage.teamLede">
+              Pilih nama untuk langsung memulai reservasi, atau lihat potret
+              mereka di halaman utama.
+            </p>
+          </div>
+
+          <ul class="roster-grid">
+            <li><a href="index.html?therapist=Lissa#reservasi">Lissa</a></li>
+            <li><a href="index.html?therapist=Cacha#reservasi">Cacha</a></li>
+            <li><a href="index.html?therapist=Cia#reservasi">Cia</a></li>
+            <li><a href="index.html?therapist=Karin#reservasi">Karin</a></li>
+            <li><a href="index.html?therapist=Luna#reservasi">Luna</a></li>
+            <li><a href="index.html?therapist=Sora#reservasi">Sora</a></li>
+            <li><a href="index.html?therapist=April#reservasi">April</a></li>
+            <li><a href="index.html?therapist=Ivanna#reservasi">Ivanna</a></li>
+            <li><a href="index.html?therapist=Nadia#reservasi">Nadia</a></li>
+            <li><a href="index.html?therapist=Adel#reservasi">Adel</a></li>
+            <li><a href="index.html?therapist=Naura#reservasi">Naura</a></li>
+            <li><a href="index.html?therapist=Celline#reservasi">Celline</a></li>
+            <li><a href="index.html?therapist=Vanessa#reservasi">Vanessa</a></li>
+            <li><a href="index.html?therapist=Olive#reservasi">Olive</a></li>
+          </ul>
+
+          <p>
+            <a
+              class="text-link"
+              href="index.html#terapis"
+              data-i18n="aboutPage.viewPortraits"
+              >Lihat potret terapis</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="closing-title">
+        <div class="container closing-cta">
+          <h2 id="closing-title" data-i18n="aboutPage.closingTitle">
+            Ada pertanyaan sebelum berkunjung?
+          </h2>
+          <div class="closing-cta__actions">
+            <a
+              class="btn btn--primary"
+              href="faq.html"
+              data-i18n="aboutPage.closingPrimary"
+              >Lihat FAQ</a
+            >
+            <a
+              class="btn btn--outline"
+              href="contact.html"
+              data-i18n="aboutPage.closingSecondary"
+              >Hubungi kami</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="brand" href="index.html">Shin Joy <span>Spa</span></a>
+        <nav
+          aria-label="Navigasi footer"
+          data-i18n-attr="aria-label:footer.navLabel"
+        >
+          <ul class="footer-links">
+            <li><a href="services.html" data-i18n="nav.services">Layanan</a></li>
+            <li><a href="about.html" data-i18n="nav.about">Tentang</a></li>
+            <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Kontak</a></li>
+          </ul>
+        </nav>
+        <div class="footer-meta">
+          <p data-i18n="footer.hours">
+            Malang, Jawa Timur. Buka setiap hari, 09.00-21.00.
+          </p>
+          <a href="https://wa.me/6281234567890">WhatsApp +62 812-3456-7890</a>
+          <a href="https://instagram.com/shinjoyspa">@shinjoyspa</a>
+          <p>© 2026 Shin Joy Spa</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

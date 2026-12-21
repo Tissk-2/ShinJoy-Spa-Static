@@ -25,29 +25,41 @@
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
 
-  /* Shin Joy brand: cream paper, rosewood accent, warm ink (v1 identity). */
-  --color-paper: oklch(97% 0.008 85);
-  --color-paper-2: oklch(94% 0.012 82);
-  --color-paper-3: oklch(90% 0.02 80);
+  /* Shin Joy brand: crisp white paper, rosewood accent, warm ink. */
+  --color-paper: oklch(100% 0 0);
+  --color-paper-2: oklch(97.5% 0.002 35);
+  --color-paper-3: oklch(94.5% 0.003 35);
   --color-ink: oklch(22% 0.012 35);
   --color-ink-2: oklch(30% 0.012 35);
-  --color-muted: oklch(47% 0.012 35);
-  --color-rule: oklch(88% 0.012 82);
+  --color-muted: oklch(42% 0.012 35);
+  --color-rule: oklch(90% 0.003 35);
+  --color-border-control: oklch(58% 0.012 35);
   --color-accent: oklch(44% 0.11 15);
-  --color-accent-ink: oklch(97% 0.008 85);
+  --color-accent-ink: oklch(100% 0 0);
+  --color-accent-on-dark: oklch(78% 0.08 15);
   --color-focus: oklch(44% 0.12 15);
 
   /* Overlays and on-dark text (alpha only for overlays). */
-  --color-on-dark: oklch(97% 0.008 85);
-  --color-on-dark-muted: oklch(97% 0.008 85 / 0.72);
-  --color-scrim-soft: oklch(16% 0.01 40 / 0.35);
-  --color-scrim-mid: oklch(16% 0.01 40 / 0.4);
-  --color-scrim-faint: oklch(16% 0.01 40 / 0.1);
-  --color-scrim-strong: oklch(16% 0.01 40 / 0.82);
-  --color-on-dark-line: oklch(97% 0.008 85 / 0.5);
-  --color-on-dark-text: oklch(97% 0.008 85 / 0.8);
-  --color-on-dark-track: oklch(97% 0.008 85 / 0.2);
-  --color-word-stroke: oklch(97% 0.008 85 / 0.12);
+  --color-on-dark: oklch(100% 0 0);
+  --color-on-dark-muted: oklch(100% 0 0 / 0.9);
+  --color-backdrop: oklch(16% 0.01 40 / 0.28);
+  --color-on-dark-line: oklch(100% 0 0 / 0.72);
+  --color-on-dark-text: oklch(100% 0 0 / 0.86);
+  --color-on-dark-track: oklch(100% 0 0 / 0.22);
+  --color-word-stroke: oklch(22% 0.012 35 / 0.1);
+  --color-word-top: oklch(95% 0.008 15);
+  --color-word-mid: oklch(76% 0.065 15);
+  --color-word-bot: oklch(52% 0.11 15);
+  --color-word-accent: oklch(38% 0.1 15);
+  --color-blob-highlight: oklch(68% 0.115 15);
+  --color-blob-spec: oklch(78% 0.06 15 / 0.55);
+  --color-blob-mid: oklch(44% 0.115 15);
+  --color-blob-shadow: oklch(24% 0.055 15);
+  --color-blob-sm-highlight: oklch(70% 0.095 15);
+  --color-blob-sm-mid: oklch(40% 0.095 15);
+  --color-blob-sm-shadow: oklch(22% 0.04 15);
+  --color-ring-stroke: oklch(44% 0.11 15 / 0.85);
+  --color-ring-dot: oklch(44% 0.11 15);
   --color-card-outline: oklch(22% 0.012 35 / 0.14);
   --color-hairline-soft: oklch(22% 0.012 35 / 0.1);
 
@@ -55,7 +67,8 @@
   --font-body: "Mulish", ui-sans-serif, system-ui, sans-serif;
   --font-outlier: var(--font-body);
   --display-weight: 400;
-  --radius-card: 4px;
+  /* Shape lock: 0px editorial portraits, 6px panels/inputs/slots, pill actions. */
+  --radius-card: 6px;
   --radius-pill: 999px;
   --rule-hair: 1px;
   --shadow-card: none;
