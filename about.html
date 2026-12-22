@@ -103,17 +103,43 @@
 
     <main id="main-content" tabindex="-1">
       <section class="page-hero" aria-labelledby="page-title">
-        <div class="container">
-          <h1 id="page-title" data-i18n="aboutPage.h1">
-            Perawatan tenang, tangan yang sabar
-          </h1>
-          <p class="lead" data-i18n="aboutPage.lead">
-            Ruang pijat yang tenang di Malang untuk perawatan tubuh.
-          </p>
+        <div class="container page-hero__grid">
+          <div class="page-hero__copy">
+            <h1 id="page-title" data-i18n="aboutPage.h1">
+              Perawatan tenang, tangan yang sabar
+            </h1>
+            <p class="lead" data-i18n="aboutPage.lead">
+              Ruang pijat yang tenang di Malang untuk perawatan tubuh.
+            </p>
+          </div>
+          <figure class="page-hero__visual">
+            <div class="hero-board__top">
+              <div>
+                <p class="hero-board__label" data-i18n="nav.therapists">Terapis</p>
+                <p class="hero-board__figure">14</p>
+              </div>
+              <div>
+                <p class="hero-board__label" data-i18n="info.hours">Jam buka</p>
+                <p class="hero-board__figure hero-board__figure--phone">09.00-21.00</p>
+              </div>
+            </div>
+            <dl class="hero-board__meta">
+              <div class="hero-board__meta-row">
+                <dt data-i18n="info.location">Lokasi</dt>
+                <dd data-i18n="info.locationValue">Malang, Jawa Timur.</dd>
+              </div>
+              <div class="hero-board__meta-row">
+                <dt data-i18n="info.booking">Reservasi</dt>
+                <dd data-i18n="contactPage.waNote">
+                  Jalur utama untuk reservasi dan cek ketersediaan.
+                </dd>
+              </div>
+            </dl>
+          </figure>
         </div>
       </section>
 
-      <section class="band" aria-labelledby="approach-title">
+      <section class="band band--tall" aria-labelledby="approach-title">
         <div class="container editorial-split">
           <div class="editorial-split__body">
             <h2 id="approach-title" data-i18n="aboutPage.approachTitle">
@@ -146,7 +172,7 @@
         </div>
       </section>
 
-      <section class="band" aria-labelledby="visit-title">
+      <section class="band band--snug" aria-labelledby="visit-title">
         <div class="container">
           <div class="band__head">
             <h2 id="visit-title" data-i18n="aboutPage.visitTitle">
@@ -184,7 +210,7 @@
         </div>
       </section>
 
-      <section class="band" aria-labelledby="roster-title">
+      <section class="band band--plain" aria-labelledby="roster-title">
         <div class="container">
           <div class="band__head">
             <h2 id="roster-title" data-i18n="aboutPage.teamTitle">
@@ -213,7 +239,7 @@
             <li><a href="index.html?therapist=Olive#reservasi">Olive</a></li>
           </ul>
 
-          <p>
+          <p class="roster-more">
             <a
               class="text-link"
               href="index.html#terapis"

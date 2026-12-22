@@ -101,19 +101,47 @@
 
     <main id="main-content" tabindex="-1">
       <section class="page-hero" aria-labelledby="page-title">
-        <div class="container">
-          <h1 id="page-title" data-i18n="faqPage.h1">
-            Pertanyaan yang sering diajukan
-          </h1>
-          <p class="lead" data-i18n="faqPage.lead">
-            Jawaban singkat seputar reservasi, perawatan, terapis, dan jam buka.
-          </p>
+        <div class="container page-hero__grid">
+          <div class="page-hero__copy">
+            <h1 id="page-title" data-i18n="faqPage.h1">
+              Pertanyaan yang sering diajukan
+            </h1>
+            <p class="lead" data-i18n="faqPage.lead">
+              Jawaban singkat seputar reservasi, perawatan, terapis, dan jam buka.
+            </p>
+          </div>
+          <figure class="page-hero__visual">
+            <div class="hero-board__top">
+              <div>
+                <p class="hero-board__label" data-i18n="contactPage.hoursLabel">Jam buka</p>
+                <p class="hero-board__figure">09.00-21.00</p>
+              </div>
+            </div>
+            <dl class="hero-board__meta">
+              <div class="hero-board__meta-row">
+                <dt data-i18n="nav.reserve">Reservasi</dt>
+                <dd data-i18n="contactPage.hoursNote">
+                  Mulai sesi terakhir pukul 20.00.
+                </dd>
+              </div>
+              <div class="hero-board__meta-row">
+                <dt data-i18n="info.location">Lokasi</dt>
+                <dd data-i18n="info.locationValue">Malang, Jawa Timur.</dd>
+              </div>
+            </dl>
+          </figure>
         </div>
       </section>
 
-      <div id="faq-root" data-faq-root>
-        <section class="band" aria-labelledby="faq-booking-title">
+      <div id="faq-root" class="faq-root" data-faq-root>
+        <section class="band faq-band" aria-labelledby="faq-booking-title">
           <div class="container">
+            <div class="band__head">
+              <h2 id="faq-booking-title" data-i18n="faqPage.groupBooking">
+                Reservasi &amp; jadwal
+              </h2>
+            </div>
+
             <div class="faq-controls">
               <button
                 type="button"
@@ -129,12 +157,6 @@
                   >Tutup semua</span
                 >
               </button>
-            </div>
-
-            <div class="band__head">
-              <h2 id="faq-booking-title" data-i18n="faqPage.groupBooking">
-                Reservasi &amp; jadwal
-              </h2>
             </div>
 
             <div class="accordion">
@@ -180,7 +202,7 @@
           </div>
         </section>
 
-        <section class="band" aria-labelledby="faq-treatments-title">
+        <section class="band faq-band faq-band--tint band--tall" aria-labelledby="faq-treatments-title">
           <div class="container">
             <div class="band__head">
               <h2 id="faq-treatments-title" data-i18n="faqPage.groupTreatments">
@@ -231,7 +253,7 @@
           </div>
         </section>
 
-        <section class="band" aria-labelledby="faq-therapists-title">
+        <section class="band faq-band faq-band--panel" aria-labelledby="faq-therapists-title">
           <div class="container">
             <div class="band__head">
               <h2 id="faq-therapists-title" data-i18n="faqPage.groupTherapists">
@@ -270,7 +292,7 @@
         </section>
       </div>
 
-      <section class="band" aria-labelledby="closing-title">
+      <section class="band band--plain" aria-labelledby="closing-title">
         <div class="container closing-cta">
           <h2 id="closing-title" data-i18n="faqPage.closingTitle">
             Masih ada pertanyaan lain?
@@ -291,6 +313,7 @@
           </div>
         </div>
       </section>
+
     </main>
 
     <footer class="site-footer">

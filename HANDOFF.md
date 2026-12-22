@@ -1,6 +1,6 @@
 # Handoff - Shin Joy Spa v2 (static)
 
-Last updated: 2026-12-21 · Repo: `Tissk-2/ShinJoy-Spa-Static` · Live files: this folder.
+Last updated: 2026-12-22 · Repo: `Tissk-2/ShinJoy-Spa-Static` · Live files: this folder.
 
 ## What this is
 
@@ -31,7 +31,8 @@ runs. Deploy the folder to any static host (GitHub Pages, Vercel, Netlify).
 | `assets/fonts/` | Marcellus + Mulish (self-hosted woff2) |
 | `assets/therapists/` | 14 portraits, 4:5 framing (Lissa through Olive) |
 | `anti-slop/` | Two audit reports (findings with rule references) |
-| `.hallmark/` | Hallmark's before-record of the redesign (lint output, element inventory) |
+| `.hallmark/` | Hallmark's before-record, screenshots, compare page and run log for the 2026-12-22 redesign |
+| `design.md` | Locked editorial/brand system written from `tokens.css` for later Hallmark runs |
 
 ## Locked owner decisions
 
@@ -115,12 +116,19 @@ and 10.5 (snappier).
 
 ## Where things stand in review tooling
 
-- Hallmark linter across all 5 pages (`--genre editorial --kept`): 0 FAIL, 0 REFLEX,
-  0 WARN, 28 WAIVED (house style), 1 NOTE. `kept`: links 30/30, fields 8/8, script
-  hooks 63/63.
+- Full redesign (editorial, Bento Grid, brand): all 5 pages rebuilt on `tokens.css`
+  and `base.css`. `#terapis` and its CSS stay byte-identical; `index.html` is untouched.
+- Hallmark linter across all 5 pages (`--genre editorial --render --kept`): 0 FAIL,
+  0 open REFLEX, 0 WARN, 38 WAIVED (house-style gates 7b, 22, 29, 2b), 5 NOTE (58
+  word counts). `kept`: links 31/32 (1 dropped: the live WhatsApp URL embeds today's
+  date and is rebuilt by `reservation.js`), fields 8/8, script hooks 83/83, headings
+  42/42, figures 23/23; before 0 FAIL, 13 REFLEX. Hero review: `ship` (generic
+  headline carried to the owner, counter panel at 60.4% of the fold). Finish review:
+  `fix`, 3 findings resolved on recapture. Compare: `.hallmark/compare.html`.
 - Impeccable critique for the homepage: `.impeccable/critique/2026-12-19T17-24-55Z__index-html.md`
   (predates the Counter hero and white `#terapis` redesign).
-- JS syntax checks pass for all four scripts; copy hygiene grep is clean.
+- `node --check` passes for all four scripts; 375/1440/1920, no-JS and `?lang=en`
+  smoke tests show no console errors or horizontal overflow.
 
 ## Next steps, in order of value
 
