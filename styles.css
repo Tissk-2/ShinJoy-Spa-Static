@@ -1233,10 +1233,7 @@
 }
 
 .band__head {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--gap-columns);
-  align-items: end;
+  display: block;
   margin-bottom: var(--space-2xl);
 }
 
@@ -1246,6 +1243,7 @@
 
 .band__lede {
   max-inline-size: 46ch;
+  margin-top: var(--space-md);
   color: var(--color-muted);
   font-size: var(--text-md);
   line-height: 1.65;
@@ -1261,32 +1259,23 @@
 }
 
 .services__head {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--gap-columns);
-  align-items: end;
+  display: block;
   margin-bottom: var(--space-3xl);
 }
 
 .services__head h2 {
-  grid-column: 1;
-  grid-row: 1;
   margin: 0;
 }
 
 .services__lede {
-  grid-column: 2;
-  grid-row: 1;
-  max-inline-size: 44ch;
-  margin: 0;
+  max-inline-size: 46ch;
+  margin: var(--space-md) 0 0;
   color: var(--color-muted);
   font-size: var(--text-md);
   line-height: 1.65;
 }
 
 .services__more {
-  grid-column: 2;
-  grid-row: 2;
   margin: var(--space-sm) 0 0;
 }
 
@@ -1436,10 +1425,7 @@
 }
 
 .reservation__head {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--gap-columns);
-  align-items: end;
+  display: block;
   margin-bottom: var(--space-3xl);
 }
 
@@ -1448,7 +1434,8 @@
 }
 
 .reservation__lede {
-  margin: 0;
+  max-inline-size: 46ch;
+  margin: var(--space-md) 0 0;
   color: var(--color-muted);
   font-size: var(--text-md);
   line-height: 1.65;
@@ -1726,8 +1713,8 @@
 
 .visit-steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap-columns);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2xl) var(--gap-columns);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1739,10 +1726,24 @@
   border-block-start: 2px solid var(--color-ink);
 }
 
+.visit-steps li:first-child {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-md) var(--space-xl);
+  align-items: baseline;
+  padding-block: var(--space-lg) var(--space-xl);
+}
+
 .visit-steps h3 {
   margin: 0 0 var(--space-sm);
   font-size: var(--text-xl);
   line-height: 1.2;
+}
+
+.visit-steps li:first-child h3 {
+  margin: 0;
+  font-size: var(--text-2xl);
 }
 
 .visit-steps p {
@@ -1856,19 +1857,23 @@
 
 .duration-guide {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--gap-columns);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-xl);
   margin: 0;
 }
 
 .duration-guide > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.38fr) minmax(0, 1fr);
+  gap: var(--space-md) var(--space-xl);
+  align-items: baseline;
   min-inline-size: 0;
-  padding-top: var(--space-lg);
+  padding-block: var(--space-lg);
   border-block-start: var(--rule-hair) solid var(--color-ink);
 }
 
 .duration-guide dt {
-  margin-bottom: var(--space-sm);
+  margin: 0;
   color: var(--color-ink);
   font-family: var(--font-display);
   font-size: var(--text-xl);
@@ -2266,6 +2271,11 @@
 
   .visit-steps,
   .duration-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .visit-steps li:first-child,
+  .duration-guide > div {
     grid-template-columns: minmax(0, 1fr);
   }
 
