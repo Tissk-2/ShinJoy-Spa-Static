@@ -537,9 +537,9 @@
 }
 
 .hero-counter__pkg[aria-pressed="true"] {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: var(--color-paper);
+  border-color: var(--color-accent);
+  background: var(--color-paper);
+  color: var(--color-accent);
   font-weight: 700;
 }
 
@@ -1254,7 +1254,7 @@
 .services {
   padding-block: calc(var(--section-gap) + var(--space-2xl))
     calc(var(--section-gap-l) + var(--space-2xl));
-  background: var(--color-paper-2);
+  background: var(--color-paper);
   color: var(--color-ink);
 }
 
@@ -1509,9 +1509,9 @@
 }
 
 .choice input:checked + span {
-  border-color: var(--color-ink);
+  border-color: var(--color-accent);
   background: var(--color-paper);
-  color: var(--color-ink);
+  color: var(--color-accent);
   font-weight: 700;
 }
 
@@ -2327,7 +2327,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero-counter {
+  .hero-counter,
+  .reservation__panel {
     padding: var(--space-lg);
   }
 
