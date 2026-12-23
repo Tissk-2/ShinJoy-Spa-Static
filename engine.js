@@ -910,7 +910,7 @@
       }
       if (nezukoEl) nezukoEl.textContent = fmt(DATA.PRICES.nezuko[dur]);
       if (vipEl) vipEl.textContent = fmt(DATA.PRICES["nezuko-vip"][dur]);
-      if (ctaEl) ctaEl.href = `/?duration=${encodeURIComponent(dur)}#reservasi`;
+      if (ctaEl) ctaEl.href = `./?duration=${encodeURIComponent(dur)}#reservasi`;
     }
 
     const onClick = (e) => {
@@ -963,7 +963,7 @@
       if (nameEl) nameEl.textContent = name;
       if (numEl) numEl.textContent = `${num} / 14`;
       if (specEl) specEl.textContent = spec;
-      if (ctaEl) ctaEl.href = `/?therapist=${encodeURIComponent(name)}#reservasi`;
+      if (ctaEl) ctaEl.href = `./?therapist=${encodeURIComponent(name)}#reservasi`;
 
       if (src && img && folio) {
         if (img.getAttribute("src") !== src) {
@@ -1243,13 +1243,18 @@
      9. Continuous Linen Room-Curtain PJAX Transitions (404-safe!)
      -------------------------------------------------------------------------- */
   const ROOM_LABELS = {
-    "/": { id: "Beranda", en: "Sanctuary" },
-    "/index.html": { id: "Beranda", en: "Sanctuary" },
-    "/services.html": { id: "Layanan & harga", en: "Services & prices" },
-    "/about.html": { id: "Tentang & terapis", en: "About & therapists" },
-    "/faq.html": { id: "Pertanyaan umum", en: "FAQ" },
-    "/contact.html": { id: "Kontak & lokasi", en: "Contact & hours" },
+    index: { id: "Beranda", en: "Sanctuary" },
+    "services.html": { id: "Layanan & harga", en: "Services & prices" },
+    "about.html": { id: "Tentang & terapis", en: "About & therapists" },
+    "faq.html": { id: "Pertanyaan umum", en: "FAQ" },
+    "contact.html": { id: "Kontak & lokasi", en: "Contact & hours" },
   };
+
+  function pageKey(pathname) {
+    const seg = (pathname || "/").split("/").filter(Boolean).pop() || "";
+    if (!seg || seg === "index.html" || !seg.includes(".")) return "index";
+    return seg.toLowerCase();
+  }
 
   let isNavigating = false;
   const routeSnapshots = new Map();
@@ -1299,10 +1304,10 @@
   }
 
   function updateHeaderCurrent(pathname) {
-    const norm = pathname === "/index.html" ? "/" : pathname;
+    const norm = pageKey(pathname);
     document.querySelectorAll(".site-nav__link, .mobile-menu__link").forEach((a) => {
-      const hrefPath = new URL(a.href, window.location.origin).pathname;
-      const normHref = hrefPath === "/index.html" ? "/" : hrefPath;
+      const hrefPath = new URL(a.href, window.location.href).pathname;
+      const normHref = pageKey(hrefPath);
       if (normHref === norm && !a.hash) {
         a.setAttribute("aria-current", "page");
       } else {
@@ -1319,7 +1324,7 @@
     if (!curtain || !panel) return Promise.resolve();
 
     const lang = window.ShinJoyI18n?.getLang() || "id";
-    const norm = pathname === "/index.html" ? "/" : pathname;
+    const norm = pageKey(pathname);
     const room = ROOM_LABELS[norm]?.[lang] || "Shin Joy Spa";
     if (roomEl) roomEl.textContent = room;
     if (metaEl) metaEl.textContent = `Malang · ${getMalangTime().clock}`;
@@ -1469,8 +1474,8 @@
       }
       if (url.origin !== window.location.origin) return;
 
-      const curNorm = window.location.pathname === "/index.html" ? "/" : window.location.pathname;
-      const tgtNorm = url.pathname === "/index.html" ? "/" : url.pathname;
+      const curNorm = pageKey(window.location.pathname);
+      const tgtNorm = pageKey(url.pathname);
       if (curNorm === tgtNorm && url.search === window.location.search) {
         if (url.hash) {
           e.preventDefault();

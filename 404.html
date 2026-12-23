@@ -7,42 +7,51 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        var segs = location.pathname.split("/").filter(Boolean);
+        var isGh = location.hostname.endsWith(".github.io") && segs.length > 1;
+        if (isGh) {
+          document.write('<base href="/' + segs[0] + '/">');
+        }
+      })();
+    </script>
     <title>Halaman Tidak Ditemukan | Shin Joy Spa</title>
     <meta
       name="description"
       content="Halaman atau ruang yang Anda tuju tidak tersedia. Kembali ke beranda Shin Joy Spa Malang atau lihat paket pijat kami."
     />
     <meta name="theme-color" content="#161412" />
-    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
     <link
       rel="preload"
-      href="/assets/fonts/zodiak-400-normal.woff2"
+      href="./assets/fonts/zodiak-400-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
     <link
       rel="preload"
-      href="/assets/fonts/switzer-400-normal.woff2"
+      href="./assets/fonts/switzer-400-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="./styles.css" />
     <script>
       document.documentElement.classList.add("js");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         document.documentElement.classList.add("motion");
       }
     </script>
-    <script src="/assets/vendor/gsap.min.js" defer></script>
-    <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
-    <script src="/assets/vendor/lenis.min.js" defer></script>
-    <script src="/site-data.js" defer></script>
-    <script src="/i18n.js" defer></script>
-    <script src="/engine.js" defer></script>
+    <script src="./assets/vendor/gsap.min.js" defer></script>
+    <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="./assets/vendor/lenis.min.js" defer></script>
+    <script src="./site-data.js" defer></script>
+    <script src="./i18n.js" defer></script>
+    <script src="./engine.js" defer></script>
   </head>
   <body class="page-404">
     <a class="skip-link" href="#main-content" data-i18n="skip.main">Lewati ke konten utama</a>
@@ -60,7 +69,7 @@
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="/">Shin Joy <span class="brand__accent">Spa</span></a>
+        <a class="brand" href="./">Shin Joy <span class="brand__accent">Spa</span></a>
 
         <nav
           class="site-nav"
@@ -69,27 +78,27 @@
         >
           <ul class="site-nav__list">
             <li>
-              <a class="site-nav__link" href="/#terapis">
+              <a class="site-nav__link" href="./#terapis">
                 <span class="nav-roll" data-roll="Terapis" data-i18n="nav.therapists">Terapis</span>
               </a>
             </li>
             <li>
-              <a class="site-nav__link" href="/services.html">
+              <a class="site-nav__link" href="./services.html">
                 <span class="nav-roll" data-roll="Layanan" data-i18n="nav.services">Layanan</span>
               </a>
             </li>
             <li>
-              <a class="site-nav__link" href="/about.html">
+              <a class="site-nav__link" href="./about.html">
                 <span class="nav-roll" data-roll="Tentang" data-i18n="nav.about">Tentang</span>
               </a>
             </li>
             <li>
-              <a class="site-nav__link" href="/faq.html">
+              <a class="site-nav__link" href="./faq.html">
                 <span class="nav-roll" data-roll="FAQ" data-i18n="nav.faq">FAQ</span>
               </a>
             </li>
             <li>
-              <a class="site-nav__link" href="/contact.html">
+              <a class="site-nav__link" href="./contact.html">
                 <span class="nav-roll" data-roll="Kontak" data-i18n="nav.contact">Kontak</span>
               </a>
             </li>
@@ -111,7 +120,7 @@
             </button>
           </div>
 
-          <a class="btn btn--primary header-cta" href="/#reservasi" data-fill>
+          <a class="btn btn--primary header-cta" href="./#reservasi" data-fill>
             <span class="btn__fill" aria-hidden="true"></span>
             <span data-i18n="nav.reserve">Reservasi</span>
           </a>
@@ -132,45 +141,45 @@
 
     <nav id="mobile-menu" class="mobile-menu" aria-label="Navigasi seluler" hidden>
       <div class="mobile-menu__head">
-        <a class="brand" href="/">Shin Joy <span class="brand__accent">Spa</span></a>
+        <a class="brand" href="./">Shin Joy <span class="brand__accent">Spa</span></a>
         <button type="button" class="mobile-menu__close" data-menu-close data-i18n="nav.closeMenu">
           Tutup
         </button>
       </div>
       <ul class="mobile-menu__links">
         <li>
-          <a class="mobile-menu__link" href="/">
+          <a class="mobile-menu__link" href="./">
             <span data-i18n="nav.home">Beranda</span>
             <span class="mobile-menu__num">01</span>
           </a>
         </li>
         <li>
-          <a class="mobile-menu__link" href="/services.html">
+          <a class="mobile-menu__link" href="./services.html">
             <span data-i18n="nav.services">Layanan</span>
             <span class="mobile-menu__num">02</span>
           </a>
         </li>
         <li>
-          <a class="mobile-menu__link" href="/about.html">
+          <a class="mobile-menu__link" href="./about.html">
             <span data-i18n="nav.about">Tentang</span>
             <span class="mobile-menu__num">03</span>
           </a>
         </li>
         <li>
-          <a class="mobile-menu__link" href="/faq.html">
+          <a class="mobile-menu__link" href="./faq.html">
             <span data-i18n="nav.faq">FAQ</span>
             <span class="mobile-menu__num">04</span>
           </a>
         </li>
         <li>
-          <a class="mobile-menu__link" href="/contact.html">
+          <a class="mobile-menu__link" href="./contact.html">
             <span data-i18n="nav.contact">Kontak</span>
             <span class="mobile-menu__num">05</span>
           </a>
         </li>
       </ul>
       <div class="mobile-menu__foot">
-        <a class="btn btn--on-dark" href="/#reservasi" data-fill>
+        <a class="btn btn--on-dark" href="./#reservasi" data-fill>
           <span class="btn__fill" aria-hidden="true"></span>
           <span data-i18n="nav.reserve">Reservasi</span>
         </a>
@@ -212,12 +221,12 @@
                 untuk melihat terapis, membandingkan paket, atau memeriksa jam buka Malang.
               </p>
               <div class="error-room__actions" data-intro data-delay="0.14">
-                <a class="btn btn--primary" href="/" data-fill>
+                <a class="btn btn--primary" href="./" data-fill>
                   <span class="btn__fill" aria-hidden="true"></span>
                   <span data-i18n="err404.home">Kembali ke beranda</span>
                   <svg class="icon-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
                 </a>
-                <a class="btn btn--outline" href="/services.html" data-fill>
+                <a class="btn btn--outline" href="./services.html" data-fill>
                   <span class="btn__fill" aria-hidden="true"></span>
                   <span data-i18n="err404.services">Lihat layanan &amp; harga</span>
                 </a>
@@ -246,11 +255,11 @@
           <nav aria-label="Navigasi footer" data-i18n-attr="aria-label:footer.navLabel">
             <p class="footer__col-title" data-i18n="footer.colRooms">Halaman</p>
             <ul class="footer__links">
-              <li><a class="footer__link" href="/" data-i18n="nav.home">Beranda</a></li>
-              <li><a class="footer__link" href="/services.html" data-i18n="nav.services">Layanan</a></li>
-              <li><a class="footer__link" href="/about.html" data-i18n="nav.about">Tentang</a></li>
-              <li><a class="footer__link" href="/faq.html" data-i18n="nav.faq">FAQ</a></li>
-              <li><a class="footer__link" href="/contact.html" data-i18n="nav.contact">Kontak</a></li>
+              <li><a class="footer__link" href="./" data-i18n="nav.home">Beranda</a></li>
+              <li><a class="footer__link" href="./services.html" data-i18n="nav.services">Layanan</a></li>
+              <li><a class="footer__link" href="./about.html" data-i18n="nav.about">Tentang</a></li>
+              <li><a class="footer__link" href="./faq.html" data-i18n="nav.faq">FAQ</a></li>
+              <li><a class="footer__link" href="./contact.html" data-i18n="nav.contact">Kontak</a></li>
             </ul>
           </nav>
 
