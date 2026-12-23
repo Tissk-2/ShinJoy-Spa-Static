@@ -1,8 +1,7 @@
-/* Shin Joy Spa v2 - ID / EN switcher.
-   Indonesian lives directly in the HTML as the single source of truth (so
-   first paint, SEO, and no-JS work identically). On startup this script
-   snapshots original Indonesian strings and swaps in English from the map
-   below whenever the visitor chooses EN (via toggle, ?lang=en, or storage). */
+/* Shin Joy Spa — Bilingual ID / EN switcher (PJAX-safe)
+   Indonesian lives directly in static HTML as the primary source of truth.
+   When EN is chosen (via toggle, ?lang=en, or localStorage), strings swap live
+   including after PJAX route transitions. */
 (() => {
   const STORAGE_KEY = "shinjoy-lang";
   const SUPPORTED = ["id", "en"];
@@ -12,6 +11,8 @@
     "skip.main": "Skip to main content",
     "nav.primaryLabel": "Primary navigation",
     "nav.menuButton": "Menu",
+    "nav.closeMenu": "Close",
+    "nav.home": "Home",
     "nav.therapists": "Therapists",
     "nav.services": "Services",
     "nav.about": "About",
@@ -20,237 +21,315 @@
     "nav.reserve": "Book",
     "lang.groupLabel": "Language",
     "footer.navLabel": "Footer navigation",
-    "footer.hours": "Malang, East Java. Open daily, 09:00-21:00.",
+    "footer.about":
+      "A quiet traditional and Thai massage sanctuary in Malang, East Java. Open daily from 09:00 to 21:00 WIB with fourteen therapists.",
+    "footer.colRooms": "Rooms",
+    "footer.colDirect": "Direct",
+    "footer.colHours": "Malang hours",
+    "footer.hoursLine": "Daily, 09:00 to 21:00 WIB",
+    "footer.lastSlot": "Last session starts at 20:00 WIB.",
+    "footer.addressNote": "Exact street pin shared on WhatsApp confirmation.",
+    "footer.colophon": "Last session at 20:00 WIB · Direct confirmation via WhatsApp",
 
-    /* Index: metadata & hero */
-    "index.title": "Shin Joy Spa - Spa & Body Care in Malang",
+    /* Live meridian */
+    "meridian.place": "Malang · WIB",
+    "meridian.open": "Open now, 09:00 to 21:00",
+    "meridian.last": "Final session window (last start 20:00)",
+    "meridian.closed": "Closed for today, opens 09:00 WIB",
+
+    /* Home metadata & hero */
+    "index.title": "Shin Joy Spa | Traditional & Thai Massage in Malang",
     "index.desc":
-      "Shin Joy Spa, Malang. Meet our therapists: a team dedicated to unhurried care that listens to your body.",
+      "Quiet traditional and Thai massage in Malang, open daily 09:00 to 21:00 WIB. Meet our therapists, compare Nezuko and Nezuko VIP, and book via WhatsApp.",
     "hero.titleLine1": "Calmness cared for",
-    "hero.titleLine2": "with all our heart",
+    "hero.titleLine2": "with patient hands",
     "hero.lead":
-      "Traditional and Thai massage in Malang, open daily 09:00 to 21:00.",
-    "hero.ctaPrimary": "Book",
-    "hero.ctaSecondary": "View services",
-    "heroCounter.groupLabel": "Quick schedule picker",
-    "heroCounter.title": "Pick a schedule",
-    "heroCounter.timeLabel": "Start time (60 minutes)",
-    "heroCounter.timeAria": "Start time",
-    "heroCounter.cta": "Set duration & therapist",
-    "heroCounter.note": "Availability confirmed on WhatsApp.",
+      "Traditional and Thai massage in highland Malang, open daily from 09:00 to 21:00 WIB. Choose warm oil or dry pressure, and confirm directly on WhatsApp.",
+    "hero.ctaPrimary": "Build a booking",
+    "hero.ctaSecondary": "Compare packages",
+    "hero.photoAlt":
+      "Sunlit minimalist limestone treatment room with a teak massage table dressed in natural linen in Malang",
+    "hero.captionLeft": "Treatment room, Malang",
+    "hero.captionRight": "09:00 to 21:00 WIB",
 
-    /* Index: therapist row */
-    "team.word": "Therapists",
+    /* Quick session bar */
+    "sessionBar.groupLabel": "Quick schedule picker",
+    "sessionBar.from": "60 minutes from",
+    "sessionBar.pkgLabel": "Package",
+    "sessionBar.timeLabel": "Start time (WIB)",
+    "sessionBar.today": "Today",
+    "sessionBar.tomorrow": "Tomorrow",
+    "sessionBar.cta": "Set duration & therapist",
+    "sessionBar.note": "Availability confirmed on WhatsApp.",
+
+    /* Home section 2: Ritual craft */
+    "ritual.title": "Two quiet methods, one unhurried pace",
+    "ritual.statement":
+      "Every session blends Javanese traditional strokes with measured Thai stretching, guided by how your body arrives today.",
+    "ritual.text":
+      "Instead of an endless menu, we keep two focused packages across four durations. Tell your therapist whether you prefer warm botanical oil or a dry clothing-on Thai session before the clock begins.",
+    "ritual.imgAlt":
+      "Amber bottle of warm herbal massage oil, dark volcanic river stones, folded natural linen towel, and fresh lemongrass on basalt stone",
+    "ritual.caption": "Warm herbal oil, river stone, and unbleached linen.",
+    "ritual.fact1Label": "Therapists",
+    "ritual.fact1Val": "14 specialists",
+    "ritual.fact2Label": "Daily hours",
+    "ritual.fact2Val": "09:00 · 21:00",
+    "ritual.fact3Label": "Technique",
+    "ritual.fact3Val": "Oil or dry Thai",
+
+    /* Home section 3: Therapist filmstrip */
     "team.title": "Meet your therapists",
     "team.lede":
-      "Each therapist brings her own touch, united by one habit: patient hands.",
-    "team.carouselLabel": "Shin Joy Spa therapists",
-    "team.slideLabel": "{n} of {total}: {name}",
-    "team.photoAlt": "Portrait of {name}, Shin Joy Spa therapist",
-    "team.role": "Therapist",
-    "team.ctaSlideLabel": "Booking",
-    "team.ctaTitle": "Not sure who to choose?",
-    "team.ctaText":
-      "Tell us what your body needs and we will recommend the best match.",
-    "team.ctaLink": "Book",
+      "Studio portraits of eight specialists from our fourteen-therapist team. Select any name to stamp her onto your booking slip.",
+    "team.pick": "Select for booking",
+    "team.endNum": "+6",
+    "team.endTitle": "Six more therapists ready today",
+    "team.endText":
+      "Browse all fourteen names and specialties in the full roster, or leave it open and let us match the best available hands.",
+    "team.endRoster": "View all 14 therapists",
+    "team.endBook": "Continue to booking",
+    "spec.lissa": "Traditional flow & upper-back release",
+    "spec.cacha": "Gentle pressure & shoulder release",
+    "spec.cia": "Thai stretching & deep tension points",
+    "spec.karin": "Neck, scalp & desk-fatigue focus",
+    "spec.luna": "Traditional blend & warm herbal oil",
+    "spec.sora": "Unhurried cadence & 120-minute rituals",
+    "spec.april": "Senior therapist & dry Thai technique",
+    "spec.ivanna": "Four-hands rhythm & lower-body relief",
+    "spec.nadia": "Full-body traditional massage",
+    "spec.adel": "Thai stretching & lower-back care",
+    "spec.naura": "Aromatic warm-oil relaxation",
+    "spec.celline": "Medium pressure & restful recovery",
+    "spec.vanessa": "Shoulders, back & foot relief",
+    "spec.olive": "Calm cadence & four-hands sessions",
 
-    /* Index: services preview */
+    /* Packages & prices */
     "services.title": "Packages & prices",
     "services.lede":
-      "Two packages across four durations. Pick what fits your schedule and how you feel today.",
-    "services.moreLink": "Compare packages & read details",
+      "Clear catalogue rates with no hidden charges. Both packages are available with warm oil or dry Thai stretching.",
+    "services.moreLink": "Full package details & duration guide",
+    "services.nezukoTag": "Signature",
+    "services.vipTag": "Tailored suite",
     "services.nezukoDesc":
-      "A gentle blend of traditional and Thai massage, with or without oil, designed to ease tension and bring deep relaxation.",
+      "A calm full-body blend of traditional strokes and gentle Thai stretching to ease everyday fatigue.",
     "services.vipDesc":
-      "A blend of traditional and Thai massage, with or without oil, tailored to your needs and areas of tension.",
-    "services.chooseNezuko": "Book Nezuko",
-    "services.chooseVip": "Book Nezuko VIP",
+      "Custom-mapped pressure around your specific tension points, paired with aromatic herbal oil and a quieter private suite.",
+    "services.nezukoF1": "Full-body traditional & Thai sequence",
+    "services.nezukoF2": "Choice of warm oil or dry pressure",
+    "services.nezukoF3": "Ideal for light to moderate daily tension",
+    "services.vipF1": "Pre-session consultation for tight zones",
+    "services.vipF2": "Choice of warm botanical aromatherapy oil",
+    "services.vipF3": "Senior-paced care in a quieter private room",
+    "services.chooseNezuko": "Select Nezuko",
+    "services.chooseVip": "Select Nezuko VIP",
     "dur.60": "60 minutes",
     "dur.90": "90 minutes",
     "dur.120": "120 minutes",
-    "dur.twoTherapists": "2 therapists",
+    "dur.60two": "60 minutes, 2 therapists",
     "info.location": "Location",
-    "info.locationValue": "Malang, East Java.",
-    "info.map": "View map",
+    "info.locationValue": "Malang, East Java",
+    "info.map": "Open map",
     "info.hours": "Hours",
-    "info.hoursValue": "Daily, 09:00-21:00",
-    "info.booking": "Booking",
+    "info.hoursValue": "Daily, 09:00 to 21:00 WIB",
+    "info.booking": "WhatsApp desk",
 
-    /* Index: reservation builder */
-    "res.title": "Build your booking",
+    /* Reservation builder & live slip */
+    "res.title": "Your treatment slip",
     "res.lede":
-      "Choose your package and time. The WhatsApp button carries your selections over, and our team confirms availability in chat.",
+      "Every choice updates the slip in real time. Tap WhatsApp when ready and our desk confirms availability directly in chat.",
     "res.package": "Package",
     "res.duration": "Duration",
-    "res.dur60Two": "60 minutes, 2 therapists",
+    "res.method": "Session style",
+    "res.methodOil": "Warm oil",
+    "res.methodDry": "Dry (no oil)",
     "res.therapist": "Therapist",
-    "res.anyTherapist": "No preference",
+    "res.anyTherapist": "No preference (recommend for me)",
     "res.date": "Date",
-    "res.time": "Time",
-    "res.name": "Name",
-    "res.namePlaceholder": "Your name",
-    "res.summaryRegion": "Booking summary",
-    "res.summaryTitle": "Summary",
-    "res.estimatedPrice": "Estimated price",
-    "res.submit": "Send via WhatsApp",
+    "res.time": "Start time (WIB)",
+    "res.name": "Your name",
+    "res.namePlaceholder": "Optional name for booking",
+    "res.summaryRegion": "Live booking slip",
+    "res.summaryTitle": "Treatment slip",
+    "res.slipRef": "Malang · Direct WA",
+    "res.estimatedPrice": "Estimated total",
+    "res.submit": "Send slip via WhatsApp",
     "res.note":
-      "Final price and availability are confirmed by our team on WhatsApp.",
+      "No prepayment online. Exact street directions and availability are confirmed on WhatsApp.",
 
     /* Services page */
-    "servicesPage.title": "Services & Prices | Shin Joy Spa",
+    "servicesPage.title": "Services & Prices | Shin Joy Spa Malang",
     "servicesPage.desc":
-      "Explore Nezuko and Nezuko VIP massage packages, durations, four-hands options, and catalogue prices at Shin Joy Spa, Malang.",
+      "Compare Nezuko and Nezuko VIP traditional and Thai massage packages, warm oil vs dry options, and all four duration prices in Malang.",
     "servicesPage.h1": "Services & prices",
     "servicesPage.lead":
-      "Traditional and Thai massage packages, available with or without oil.",
-    "servicesPage.detailTitle": "Choose your package",
+      "Two focused treatments, transparent Rupiah pricing, and four session lengths designed around how much quiet time you have.",
+    "servicesPage.cta": "Build a booking",
+    "servicesPage.finderTitle": "Find your session length",
+    "servicesPage.finderCta": "Choose this duration",
+    "servicesPage.oilImgAlt":
+      "Close-up study of amber herbal massage oil bottle, dark volcanic basalt river stones, and folded natural linen",
+    "servicesPage.detailTitle": "Compare the two packages",
     "servicesPage.detailLede":
-      "Both packages cover the same calm treatment flow; VIP adapts pressure and technique more closely to your specific complaints.",
-    "servicesPage.nezukoNote":
-      "Ideal for light to moderate tension and guests who want an unhurried full-body reset.",
-    "servicesPage.vipNote":
-      "Tailored to specific areas of tightness, preferred pressure, and oil or dry technique.",
-    "servicesPage.compareTitle": "Side-by-side comparison",
-    "servicesPage.compareCaption":
-      "Catalogue prices per session in Indonesian rupiah.",
-    "servicesPage.colDuration": "Duration",
-    "servicesPage.row60": "60 minutes (1 therapist)",
-    "servicesPage.row90": "90 minutes (1 therapist)",
-    "servicesPage.row120": "120 minutes (1 therapist)",
-    "servicesPage.row60Two": "60 minutes (2 therapists)",
+      "Our two signature tiers, Nezuko and private-room Nezuko VIP, share the same calm traditional and Thai foundation. Nezuko VIP adds tension mapping, warm aromatic herbal oil, and a quieter private room.",
+    "servicesPage.oilTitle": "With warm oil, or completely dry",
+    "servicesPage.oilOpt1Title": "Warm herbal oil",
+    "servicesPage.oilOpt1Text":
+      "Long, continuous Javanese strokes that warm tight fascia across back, shoulders, and calves with calm gliding pressure.",
+    "servicesPage.oilOpt2Title": "Dry Thai technique",
+    "servicesPage.oilOpt2Text":
+      "Oil-free palm pressure and gentle assisted stretching to open stiff hips, lower back, and neck without residue.",
     "servicesPage.guideTitle": "Choosing a duration",
     "servicesPage.guide60":
-      "A focused reset for back, shoulders, and neck when time is short.",
+      "Focused relief for back, shoulders, and neck when your day only leaves an hour.",
     "servicesPage.guide90":
-      "Our balanced full-body session with enough time to linger on tight spots.",
+      "Our most balanced full-body cadence with room to linger on stubborn knots.",
     "servicesPage.guide120":
-      "Slow, complete head-to-toe care with unhurried transitions.",
+      "Slow head-to-toe restoration with unhurried transitions from scalp to soles.",
     "servicesPage.guideFourHands":
-      "Two therapists working in rhythm for sixty minutes of synchronized relief.",
-    "servicesPage.closingTitle": "Ready to choose your time?",
+      "Two therapists moving in synchronized rhythm for sixty minutes of deep, symmetrical release.",
+    "servicesPage.closingTitle": "Ready to choose your hour?",
     "servicesPage.closingPrimary": "Build a booking",
     "servicesPage.closingSecondary": "Read FAQ",
 
     /* About page */
-    "aboutPage.title": "About | Shin Joy Spa",
+    "aboutPage.title": "About & Therapists | Shin Joy Spa Malang",
     "aboutPage.desc":
-      "Learn about Shin Joy Spa's approach to quiet massage care in Malang, how a visit works, and meet our fourteen therapists.",
+      "How Shin Joy Spa approaches unhurried traditional and Thai massage in Malang, our three-step visit flow, and all fourteen therapists.",
     "aboutPage.h1": "Quiet care, unhurried hands",
     "aboutPage.lead":
-      "A calm massage space in Malang for unhurried body care.",
-    "aboutPage.approachTitle": "How we work",
+      "A calm massage sanctuary in Malang where the schedule never rushes the room.",
+    "aboutPage.bannerAlt":
+      "Minimalist pale limestone sanctuary corridor opening onto misty Malang ferns and a warm slatted teak door",
+    "aboutPage.approachTitle": "Why we keep the menu small",
+    "aboutPage.p1Title": "Two focused treatments",
+    "aboutPage.p1Desc":
+      "Every therapist masters traditional Javanese strokes and Thai stretching rather than rushing thirty menu variations.",
+    "aboutPage.p2Title": "Warm oil or dry freedom",
+    "aboutPage.p2Desc":
+      "Choose warm botanical oil or oil-free Thai pressure before your session begins, at the exact same catalogue rate.",
+    "aboutPage.p3Title": "Unhurried evening close",
+    "aboutPage.p3Desc":
+      "The final booking begins at 20:00 WIB so sixty-minute evening care ends calmly before 21:00.",
     "aboutPage.approachP1":
-      "Both of our packages combine traditional massage with Thai stretching and pressure work. You can choose oil for smooth gliding strokes or a dry session without oil.",
+      "Most spas hand guests thirty confusing variations. We focus on two treatments combining traditional Javanese strokes with Thai stretching so every therapist masters pressure, pace, and listening.",
     "aboutPage.approachP2":
-      "We keep the menu intentionally small so every session can stay attentive to how your body actually feels that day, rather than rushing through a rigid script.",
-    "aboutPage.approachImgAlt":
-      "Therapist hands performing calm back massage at Shin Joy Spa",
+      "Your session starts with a quick conversation on oil preference, sensitive zones, and desired depth, never a rushed checklist.",
     "aboutPage.visitTitle": "What to expect on your visit",
-    "aboutPage.visitLede":
-      "From chat to treatment room, three simple steps.",
-    "aboutPage.step1Title": "Send a WhatsApp booking",
+    "aboutPage.visitLede": "From first message to quiet room in three unhurried steps.",
+    "aboutPage.step1Title": "Send your slip on WhatsApp",
     "aboutPage.step1Text":
-      "Pick your package, duration, preferred therapist if you have one, and a time slot. Our team confirms availability in chat.",
-    "aboutPage.step2Title": "Share your preferences",
+      "Pick a package, duration, preferred therapist if you have one, and start hour. Our desk confirms open rooms and shares the exact Malang street pin.",
+    "aboutPage.step2Title": "Set oil and pressure",
     "aboutPage.step2Text":
-      "Let your therapist know whether you prefer oil or no oil, gentle or firmer pressure, and any areas that need extra care.",
-    "aboutPage.step3Title": "Slow down and rest",
+      "Before starting, let your therapist know if you want warm oil or dry Thai technique, gentle or firm pressure, and areas needing extra patience.",
+    "aboutPage.step3Title": "Leave unhurried",
     "aboutPage.step3Text":
-      "Your session runs in a quiet, warm room. The last start time each day is 20:00 so sessions finish unhurried before 21:00.",
-    "aboutPage.teamTitle": "Our fourteen therapists",
+      "After your session ends, linger for a few quiet minutes with warm tea and water before stepping back out into Malang.",
+    "aboutPage.teamTitle": "All fourteen therapists",
     "aboutPage.teamLede":
-      "Select any name to start a booking with her pre-selected, or browse portraits on the home page.",
-    "aboutPage.viewPortraits": "Browse therapist portraits",
-    "aboutPage.closingTitle": "Have questions before visiting?",
-    "aboutPage.closingPrimary": "View FAQ",
-    "aboutPage.closingSecondary": "Contact us",
+      "Select any therapist to pre-fill her onto your booking slip. Eight studio portraits are shown now; six more studio shoots are underway.",
+    "aboutPage.studioKicker": "Therapist dossier · Malang",
+    "aboutPage.studioPending": "Available to book · Studio portrait coming soon",
+    "aboutPage.viewGallery": "View portrait filmstrip on Home",
+    "aboutPage.closingTitle": "Questions before visiting?",
+    "aboutPage.closingPrimary": "Read FAQ",
+    "aboutPage.closingSecondary": "Contact & hours",
 
     /* FAQ page */
-    "faqPage.title": "FAQ | Shin Joy Spa",
+    "faqPage.title": "FAQ | Shin Joy Spa Malang",
     "faqPage.desc":
-      "Answers about booking via WhatsApp, Nezuko vs Nezuko VIP, oil preferences, therapist selection, and opening hours at Shin Joy Spa.",
+      "Direct answers on WhatsApp bookings, Nezuko vs Nezuko VIP, warm oil or dry massage, picking a therapist, and Malang hours.",
     "faqPage.h1": "Frequently asked questions",
     "faqPage.lead":
-      "Quick answers on bookings, treatments, therapists, and opening hours.",
+      "Clear answers on WhatsApp booking, treatments, therapists, and opening hours in Malang.",
     "faqPage.expandAll": "Expand all",
     "faqPage.collapseAll": "Collapse all",
+    "faqPage.asideTitle": "Daily 09:00 to 21:00 WIB",
+    "faqPage.asideText":
+      "Last session starts at 20:00 WIB. Message our desk on WhatsApp for same-day room availability.",
     "faqPage.groupBooking": "Booking & schedule",
     "faqPage.q1": "How do I book an appointment?",
     "faqPage.a1":
-      "Use the reservation builder on the home page to pick your package, duration, therapist, date, and time. Clicking the WhatsApp button opens a chat with your choices pre-filled, and our team confirms availability directly.",
+      "Use the treatment slip on the home page to pick your package, duration, oil style, therapist, date, and start hour. Clicking Send opens WhatsApp with everything pre-filled, and our desk confirms directly.",
     "faqPage.q2": "What are your opening hours and last start time?",
     "faqPage.a2":
-      "Listed hours are daily from 09:00 to 21:00, with the last booking slot starting at 20:00. Please confirm current-day availability on WhatsApp before heading over.",
-    "faqPage.q3": "Can I change or reschedule my time?",
+      "We open daily from 09:00 to 21:00 WIB. The latest session starts at 20:00 WIB so your treatment finishes comfortably before closing.",
+    "faqPage.q3": "Can I change or reschedule my slot?",
     "faqPage.a3":
-      "Yes, just reply in the same WhatsApp chat so our team can move your slot to another available time.",
+      "Yes. Simply reply in the same WhatsApp thread and our desk will move your appointment to another available hour.",
     "faqPage.groupTreatments": "Treatments & options",
-    "faqPage.q4": "What is the difference between Nezuko and Nezuko VIP?",
+    "faqPage.q4": "What is the real difference between Nezuko and Nezuko VIP?",
     "faqPage.a4":
-      "Both blend traditional and Thai massage, with or without oil. Nezuko offers gentle full-body relaxation; Nezuko VIP is customized around your specific tension points and preferences.",
-    "faqPage.q5": "Can I choose between oil and no oil?",
+      "Both blend traditional and Thai techniques with warm oil or dry pressure. Nezuko delivers a balanced full-body relaxation flow, while Nezuko VIP adds targeted tension consultation, warm aromatic herbal oil blends, and a quieter private suite.",
+    "faqPage.q5": "Can I choose between warm oil and dry no-oil massage?",
     "faqPage.a5":
-      "Yes. Both Nezuko and Nezuko VIP can be done with oil or without oil. Mention your preference in WhatsApp or before the session begins.",
-    "faqPage.q6": "What does the 60 minutes, 2 therapists option mean?",
+      "Yes. Both Nezuko and Nezuko VIP can be performed with warm oil or completely dry. Select your preference in the booking slip or mention it when you arrive.",
+    "faqPage.q6": "What happens during the 60 minutes, 2 therapists session?",
     "faqPage.a6":
-      "Two therapists work together in one sixty-minute session for balanced, synchronized pressure across the body.",
-    "faqPage.groupTherapists": "Therapists & payment",
+      "Two therapists work side by side in synchronized rhythm for sixty minutes, giving symmetrical relief across upper and lower tension zones.",
+    "faqPage.groupTherapists": "Therapists & directions",
     "faqPage.q7": "Can I request a specific therapist?",
     "faqPage.a7":
-      "Yes. You can pick any of our fourteen therapists in the reservation builder, or leave it on No preference and we will recommend who is available.",
-    "faqPage.q8": "Where is the exact address and how do I pay?",
+      "Yes. Choose any of our fourteen therapists from the home filmstrip, the full roster on About, or the reservation form. You may also choose No preference for the best available match.",
+    "faqPage.q8": "Where is the exact address and how does payment work?",
     "faqPage.a8":
-      "We are located in Malang, East Java. Our team shares the exact street directions, final total, and available payment details when confirming your booking on WhatsApp.",
+      "Shin Joy Spa is located in Malang, East Java. Exact street directions, map pin, final total, and payment options are shared when our desk confirms your WhatsApp reservation.",
     "faqPage.closingTitle": "Still have a question?",
     "faqPage.closingPrimary": "Chat on WhatsApp",
     "faqPage.closingSecondary": "Contact details",
 
     /* Contact page */
-    "contactPage.title": "Contact | Shin Joy Spa",
+    "contactPage.title": "Contact & Hours | Shin Joy Spa Malang",
     "contactPage.desc":
-      "Reach Shin Joy Spa in Malang via WhatsApp or Instagram, check opening hours, and compose a quick WhatsApp message.",
+      "Message Shin Joy Spa in Malang on WhatsApp, check live daily hours from 09:00 to 21:00 WIB, and compose a quick inquiry.",
     "contactPage.h1": "Contact & location",
     "contactPage.lead":
-      "Message us on WhatsApp for bookings, questions, or directions.",
+      "Message our Malang desk directly on WhatsApp for room availability, package questions, or exact street directions.",
+    "contactPage.cta": "Chat on WhatsApp",
+    "contactPage.ctaBuild": "Open booking slip",
+    "contactPage.photoAlt":
+      "Exterior volcanic basalt stepping stones through lush Malang ferns leading toward a pale limestone spa pavilion with a slatted teak doorway",
     "contactPage.detailsTitle": "Direct details",
-    "contactPage.waNote": "Primary channel for bookings and availability.",
+    "contactPage.waNote": "Primary channel for bookings and same-day availability.",
     "contactPage.igLabel": "Instagram",
-    "contactPage.igNote": "Updates and spa highlights.",
+    "contactPage.igNote": "Room updates and quiet notes from Malang.",
     "contactPage.hoursLabel": "Opening hours",
-    "contactPage.hoursNote": "Last booking start is 20:00.",
+    "contactPage.hoursNote": "Last booking start is 20:00 WIB.",
     "contactPage.locLabel": "Area",
     "contactPage.locNote":
-      "Exact street address and pin are shared during WhatsApp confirmation.",
+      "Central Malang area with direct parking access. Exact street pin shared on WhatsApp confirmation.",
     "contactPage.formTitle": "Write a quick message",
     "contactPage.formLede":
-      "No account or form submission needed. Your message opens ready to send in WhatsApp.",
+      "Write a short note and preview the message before opening WhatsApp.",
     "contactPage.topicLabel": "Topic",
-    "contactPage.topicAvailability": "Check availability",
-    "contactPage.topicPackage": "Ask about packages & prices",
-    "contactPage.topicDirections": "Ask for exact address & directions",
+    "contactPage.topicAvailability": "Check room availability",
+    "contactPage.topicPackage": "Ask about Nezuko & Nezuko VIP",
+    "contactPage.topicDirections": "Request exact address & map pin",
     "contactPage.topicOther": "General question",
     "contactPage.nameLabel": "Name (optional)",
     "contactPage.namePlaceholder": "Your name",
     "contactPage.msgLabel": "Message",
-    "contactPage.msgPlaceholder": "Share your preferred day, time, or question…",
+    "contactPage.msgPlaceholder": "Share your preferred day, hour, or question...",
+    "contactPage.previewLabel": "WhatsApp message preview",
     "contactPage.sendWa": "Open in WhatsApp",
-    "contactPage.bookLink": "Or use the reservation builder",
+    "contactPage.bookLink": "Or use the full treatment slip",
+
+    /* 404 page */
+    "err404.title": "Page not found | Shin Joy Spa",
+    "err404.desc":
+      "The room or page you requested is not available. Return to Shin Joy Spa Malang home or explore our massage services.",
+    "err404.h1": "This room is currently empty",
+    "err404.lead":
+      "The link may have moved or expired. Return to the main sanctuary to browse our therapists, compare packages, or check Malang hours.",
+    "err404.home": "Back to home",
+    "err404.services": "View services & prices",
   };
 
   const originalText = new WeakMap();
   const originalAttrs = new WeakMap();
-
-  function interpolate(template, varsRaw) {
-    if (!varsRaw) return template;
-    try {
-      const vars = JSON.parse(varsRaw);
-      return template.replace(/\{(\w+)\}/g, (_, key) =>
-        vars[key] !== undefined ? String(vars[key]) : `{${key}}`,
-      );
-    } catch {
-      return template;
-    }
-  }
+  const pageTitleOriginal = new Map();
+  const pageDescOriginal = new Map();
 
   function initialLang() {
     try {
@@ -258,19 +337,15 @@
       if (fromUrl && SUPPORTED.includes(fromUrl.toLowerCase())) {
         return fromUrl.toLowerCase();
       }
-    } catch {
-      /* ignore URL errors */
-    }
+    } catch {}
     try {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved && SUPPORTED.includes(saved)) return saved;
-    } catch {
-      /* storage may be unavailable */
-    }
+    } catch {}
     return "id";
   }
 
-  let currentLang = "id";
+  let currentLang = initialLang();
 
   function applyLang(lang, persist = true) {
     const next = SUPPORTED.includes(lang) ? lang : "id";
@@ -280,9 +355,7 @@
     if (persist) {
       try {
         window.localStorage.setItem(STORAGE_KEY, next);
-      } catch {
-        /* ignore storage errors */
-      }
+      } catch {}
     }
 
     for (const el of document.querySelectorAll("[data-i18n]")) {
@@ -293,12 +366,18 @@
       if (next === "id") {
         el.textContent = originalText.get(el);
       } else if (EN[key]) {
-        el.textContent = interpolate(EN[key], el.dataset.i18nVars);
+        el.textContent = EN[key];
+      }
+      if (el.hasAttribute("data-roll")) {
+        el.setAttribute("data-roll", el.textContent.trim());
       }
     }
 
     for (const el of document.querySelectorAll("[data-i18n-attr]")) {
-      const pairs = el.dataset.i18nAttr.split(",").map((s) => s.trim()).filter(Boolean);
+      const pairs = el.dataset.i18nAttr
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
       if (!originalAttrs.has(el)) {
         const snap = {};
         for (const pair of pairs) {
@@ -315,28 +394,33 @@
             el.setAttribute(attr, snap[attr]);
           }
         } else if (EN[key]) {
-          el.setAttribute(attr, interpolate(EN[key], el.dataset.i18nVars));
+          el.setAttribute(attr, EN[key]);
         }
       }
     }
 
     const titleKey = document.documentElement.dataset.pageTitleKey;
     if (titleKey) {
-      if (!originalText.has(document.head)) {
-        originalText.set(document.head, document.title);
+      if (!pageTitleOriginal.has(titleKey)) {
+        pageTitleOriginal.set(titleKey, document.title);
       }
-      document.title = next === "en" && EN[titleKey] ? EN[titleKey] : originalText.get(document.head);
+      document.title =
+        next === "en" && EN[titleKey]
+          ? EN[titleKey]
+          : pageTitleOriginal.get(titleKey);
     }
 
     const metaDesc = document.querySelector('meta[name="description"]');
     const descKey = document.documentElement.dataset.pageDescKey;
     if (metaDesc && descKey) {
-      if (!originalAttrs.has(metaDesc)) {
-        originalAttrs.set(metaDesc, metaDesc.getAttribute("content") || "");
+      if (!pageDescOriginal.has(descKey)) {
+        pageDescOriginal.set(descKey, metaDesc.getAttribute("content") || "");
       }
       metaDesc.setAttribute(
         "content",
-        next === "en" && EN[descKey] ? EN[descKey] : originalAttrs.get(metaDesc),
+        next === "en" && EN[descKey]
+          ? EN[descKey]
+          : pageDescOriginal.get(descKey),
       );
     }
 
@@ -358,7 +442,9 @@
   window.ShinJoyI18n = {
     getLang: () => currentLang,
     setLang: (lang) => applyLang(lang, true),
+    applyCurrent: () => applyLang(currentLang, false),
+    t: (key, fallback) => (currentLang === "en" && EN[key] ? EN[key] : fallback),
   };
 
-  applyLang(initialLang());
+  applyLang(currentLang, false);
 })();

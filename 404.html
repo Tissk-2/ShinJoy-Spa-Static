@@ -1,0 +1,314 @@
+<!doctype html>
+<html
+  lang="id"
+  data-page-title-key="err404.title"
+  data-page-desc-key="err404.desc"
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Halaman Tidak Ditemukan | Shin Joy Spa</title>
+    <meta
+      name="description"
+      content="Halaman atau ruang yang Anda tuju tidak tersedia. Kembali ke beranda Shin Joy Spa Malang atau lihat paket pijat kami."
+    />
+    <meta name="theme-color" content="#161412" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/assets/fonts/zodiak-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/switzer-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+    </script>
+    <script src="/assets/vendor/gsap.min.js" defer></script>
+    <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/vendor/lenis.min.js" defer></script>
+    <script src="/site-data.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/engine.js" defer></script>
+  </head>
+  <body class="page-404">
+    <a class="skip-link" href="#main-content" data-i18n="skip.main">Lewati ke konten utama</a>
+
+    <div id="curtain" aria-hidden="true" hidden>
+      <div class="curtain__panel">
+        <div class="curtain__inner">
+          <span class="curtain__meta" data-curtain-meta></span>
+          <span class="curtain__room" data-curtain-room></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="cursor" aria-hidden="true"><span data-cursor-label></span></div>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">Shin Joy <span class="brand__accent">Spa</span></a>
+
+        <nav
+          class="site-nav"
+          aria-label="Navigasi utama"
+          data-i18n-attr="aria-label:nav.primaryLabel"
+        >
+          <ul class="site-nav__list">
+            <li>
+              <a class="site-nav__link" href="/#terapis">
+                <span class="nav-roll" data-roll="Terapis" data-i18n="nav.therapists">Terapis</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/services.html">
+                <span class="nav-roll" data-roll="Layanan" data-i18n="nav.services">Layanan</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/about.html">
+                <span class="nav-roll" data-roll="Tentang" data-i18n="nav.about">Tentang</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/faq.html">
+                <span class="nav-roll" data-roll="FAQ" data-i18n="nav.faq">FAQ</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/contact.html">
+                <span class="nav-roll" data-roll="Kontak" data-i18n="nav.contact">Kontak</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-controls">
+          <div
+            class="lang-switch"
+            role="group"
+            aria-label="Bahasa"
+            data-i18n-attr="aria-label:lang.groupLabel"
+          >
+            <button type="button" class="lang-switch__btn" data-lang-btn="id" aria-pressed="true">
+              ID
+            </button>
+            <button type="button" class="lang-switch__btn" data-lang-btn="en" aria-pressed="false">
+              EN
+            </button>
+          </div>
+
+          <a class="btn btn--primary header-cta" href="/#reservasi" data-fill>
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span data-i18n="nav.reserve">Reservasi</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            data-i18n="nav.menuButton"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Navigasi seluler" hidden>
+      <div class="mobile-menu__head">
+        <a class="brand" href="/">Shin Joy <span class="brand__accent">Spa</span></a>
+        <button type="button" class="mobile-menu__close" data-menu-close data-i18n="nav.closeMenu">
+          Tutup
+        </button>
+      </div>
+      <ul class="mobile-menu__links">
+        <li>
+          <a class="mobile-menu__link" href="/">
+            <span data-i18n="nav.home">Beranda</span>
+            <span class="mobile-menu__num">01</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu__link" href="/services.html">
+            <span data-i18n="nav.services">Layanan</span>
+            <span class="mobile-menu__num">02</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu__link" href="/about.html">
+            <span data-i18n="nav.about">Tentang</span>
+            <span class="mobile-menu__num">03</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu__link" href="/faq.html">
+            <span data-i18n="nav.faq">FAQ</span>
+            <span class="mobile-menu__num">04</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu__link" href="/contact.html">
+            <span data-i18n="nav.contact">Kontak</span>
+            <span class="mobile-menu__num">05</span>
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--on-dark" href="/#reservasi" data-fill>
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span data-i18n="nav.reserve">Reservasi</span>
+        </a>
+        <p>Malang · 09.00 hingga 21.00 WIB</p>
+      </div>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <section class="error-room" aria-labelledby="err-title">
+        <div class="wrap">
+          <div class="meridian" data-meridian>
+            <span class="meridian__place">
+              <span class="meridian__pulse" data-meridian-pulse aria-hidden="true"></span>
+              <span data-i18n="meridian.place">Malang · WIB</span>
+            </span>
+            <span class="meridian__clock" data-meridian-clock>10.00 WIB</span>
+            <span class="meridian__scale" aria-hidden="true">
+              <span class="meridian__bound">09.00</span>
+              <span class="meridian__track">
+                <span class="meridian__line"></span>
+                <span class="meridian__wave" data-meridian-wave></span>
+                <span class="meridian__marker" data-meridian-marker></span>
+              </span>
+              <span class="meridian__bound">21.00</span>
+            </span>
+            <span class="meridian__phase" data-meridian-phase>
+              Buka hari ini, 09.00 hingga 21.00
+            </span>
+          </div>
+
+          <div class="error-room__grid">
+            <p class="error-room__code" aria-hidden="true" data-intro>404</p>
+            <div class="error-room__copy">
+              <h1 id="err-title" class="sub-hero__title" data-intro data-i18n="err404.h1">
+                Ruang ini sedang kosong
+              </h1>
+              <p class="sub-hero__lead" data-intro data-delay="0.08" data-i18n="err404.lead">
+                Tautan yang Anda buka mungkin telah berpindah atau kedaluwarsa. Kembali ke beranda
+                untuk melihat terapis, membandingkan paket, atau memeriksa jam buka Malang.
+              </p>
+              <div class="error-room__actions" data-intro data-delay="0.14">
+                <a class="btn btn--primary" href="/" data-fill>
+                  <span class="btn__fill" aria-hidden="true"></span>
+                  <span data-i18n="err404.home">Kembali ke beranda</span>
+                  <svg class="icon-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+                </a>
+                <a class="btn btn--outline" href="/services.html" data-fill>
+                  <span class="btn__fill" aria-hidden="true"></span>
+                  <span data-i18n="err404.services">Lihat layanan &amp; harga</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer__wordmark">
+          <span>Shin Joy <span class="footer__wordmark-accent">Spa</span></span>
+          <span class="footer__coords">7°58′S 112°38′E · Malang</span>
+        </div>
+
+        <div class="footer__grid">
+          <div>
+            <p class="footer__about" data-i18n="footer.about">
+              Ruang pijat tradisional dan Thailand yang tenang di Malang, Jawa Timur. Buka setiap
+              hari pukul 09.00 hingga 21.00 WIB bersama empat belas terapis.
+            </p>
+          </div>
+
+          <nav aria-label="Navigasi footer" data-i18n-attr="aria-label:footer.navLabel">
+            <p class="footer__col-title" data-i18n="footer.colRooms">Halaman</p>
+            <ul class="footer__links">
+              <li><a class="footer__link" href="/" data-i18n="nav.home">Beranda</a></li>
+              <li><a class="footer__link" href="/services.html" data-i18n="nav.services">Layanan</a></li>
+              <li><a class="footer__link" href="/about.html" data-i18n="nav.about">Tentang</a></li>
+              <li><a class="footer__link" href="/faq.html" data-i18n="nav.faq">FAQ</a></li>
+              <li><a class="footer__link" href="/contact.html" data-i18n="nav.contact">Kontak</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <p class="footer__col-title" data-i18n="footer.colDirect">Langsung</p>
+            <ul class="footer__links">
+              <li>
+                <a
+                  class="footer__link"
+                  href="https://wa.me/6281234567890"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >WhatsApp</a
+                >
+              </li>
+              <li>
+                <a
+                  class="footer__link"
+                  href="https://instagram.com/shinjoyspa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >@shinjoyspa</a
+                >
+              </li>
+              <li>
+                <a
+                  class="footer__link"
+                  href="https://www.google.com/maps/search/Shin+Joy+Spa+Malang"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="info.map"
+                  >Lihat peta</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer__col-title" data-i18n="footer.colHours">Jam Malang</p>
+            <ul class="footer__links">
+              <li class="footer__link" data-i18n="footer.hoursLine">
+                Setiap hari, 09.00 hingga 21.00 WIB
+              </li>
+              <li class="footer__about" data-i18n="footer.lastSlot">
+                Sesi terakhir dimulai pukul 20.00 WIB.
+              </li>
+              <li class="footer__about" data-i18n="footer.addressNote">
+                Titik alamat tepat dibagikan saat konfirmasi WhatsApp.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>© 2026 Shin Joy Spa Malang</span>
+          <span data-i18n="footer.colophon">Sesi terakhir pukul 20.00 WIB · Konfirmasi langsung lewat WhatsApp</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

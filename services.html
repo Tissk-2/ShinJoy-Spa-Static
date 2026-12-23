@@ -7,65 +7,133 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Layanan &amp; Harga | Shin Joy Spa</title>
+    <title>Layanan &amp; Harga | Shin Joy Spa Malang</title>
     <meta
       name="description"
-      content="Jelajahi paket pijat Nezuko dan Nezuko VIP, pilihan durasi, opsi 2 terapis, serta daftar harga Shin Joy Spa di Malang."
+      content="Bandingkan paket pijat tradisional dan Thailand Nezuko dan Nezuko VIP, pilihan minyak hangat atau kering, serta tarif empat durasi di Malang."
     />
-    <link rel="icon" href="assets/favicon.svg" />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="i18n.js" defer></script>
-    <script src="site.js" defer></script>
+    <link rel="canonical" href="https://shinjoyspa.com/services.html" />
+    <meta name="theme-color" content="#161412" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Layanan &amp; Harga | Shin Joy Spa Malang" />
+    <meta
+      property="og:description"
+      content="Bandingkan paket pijat tradisional dan Thailand Nezuko dan Nezuko VIP, pilihan minyak hangat atau kering, serta tarif empat durasi di Malang."
+    />
+    <meta property="og:url" content="https://shinjoyspa.com/services.html" />
+    <meta property="og:image" content="https://shinjoyspa.com/assets/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="preload"
+      href="/assets/fonts/zodiak-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/switzer-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("motion");
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "serviceType": "Traditional & Thai Massage",
+        "provider": {
+          "@type": "HealthAndBeautyBusiness",
+          "name": "Shin Joy Spa",
+          "url": "https://shinjoyspa.com/"
+        },
+        "areaServed": "Malang, East Java",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Paket Pijat Shin Joy Spa",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "name": "Nezuko 60 menit",
+              "price": "199000",
+              "priceCurrency": "IDR"
+            },
+            {
+              "@type": "Offer",
+              "name": "Nezuko VIP 60 menit",
+              "price": "299000",
+              "priceCurrency": "IDR"
+            }
+          ]
+        }
+      }
+    </script>
+    <script src="/assets/vendor/gsap.min.js" defer></script>
+    <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+    <script src="/assets/vendor/lenis.min.js" defer></script>
+    <script src="/site-data.js" defer></script>
+    <script src="/i18n.js" defer></script>
+    <script src="/engine.js" defer></script>
   </head>
-  <body>
-    <a class="skip-link visually-hidden" href="#main-content" data-i18n="skip.main"
-      >Lewati ke konten utama</a
-    >
+  <body class="page-services">
+    <a class="skip-link" href="#main-content" data-i18n="skip.main">Lewati ke konten utama</a>
+
+    <div id="curtain" aria-hidden="true" hidden>
+      <div class="curtain__panel">
+        <div class="curtain__inner">
+          <span class="curtain__meta" data-curtain-meta></span>
+          <span class="curtain__room" data-curtain-room></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="cursor" aria-hidden="true"><span data-cursor-label></span></div>
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="index.html">Shin Joy <span>Spa</span></a>
+        <a class="brand" href="/">Shin Joy <span class="brand__accent">Spa</span></a>
 
         <nav
           class="site-nav"
           aria-label="Navigasi utama"
           data-i18n-attr="aria-label:nav.primaryLabel"
         >
-          <button
-            class="menu-button"
-            type="button"
-            popovertarget="site-menu"
-            popovertargetaction="toggle"
-            aria-controls="site-menu"
-            aria-expanded="false"
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 18 18"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" />
-            </svg>
-            <span class="menu-button__label" data-i18n="nav.menuButton">Menu</span>
-          </button>
-
-          <ul id="site-menu" class="site-menu" popover="auto">
-            <li><a href="index.html#terapis" data-i18n="nav.therapists">Terapis</a></li>
+          <ul class="site-nav__list">
             <li>
-              <a href="services.html" aria-current="page" data-i18n="nav.services"
-                >Layanan</a
-              >
+              <a class="site-nav__link" href="/#terapis">
+                <span class="nav-roll" data-roll="Terapis" data-i18n="nav.therapists">Terapis</span>
+              </a>
             </li>
-            <li><a href="about.html" data-i18n="nav.about">Tentang</a></li>
-            <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
-            <li><a href="contact.html" data-i18n="nav.contact">Kontak</a></li>
-            <li class="site-menu__item--cta">
-              <a href="index.html#reservasi" data-i18n="nav.reserve">Reservasi</a>
+            <li>
+              <a class="site-nav__link" href="/services.html" aria-current="page">
+                <span class="nav-roll" data-roll="Layanan" data-i18n="nav.services">Layanan</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/about.html">
+                <span class="nav-roll" data-roll="Tentang" data-i18n="nav.about">Tentang</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/faq.html">
+                <span class="nav-roll" data-roll="FAQ" data-i18n="nav.faq">FAQ</span>
+              </a>
+            </li>
+            <li>
+              <a class="site-nav__link" href="/contact.html">
+                <span class="nav-roll" data-roll="Kontak" data-i18n="nav.contact">Kontak</span>
+              </a>
             </li>
           </ul>
         </nav>
@@ -77,324 +145,496 @@
             aria-label="Bahasa"
             data-i18n-attr="aria-label:lang.groupLabel"
           >
-            <button
-              type="button"
-              class="lang-switch__btn"
-              data-lang-btn="id"
-              aria-pressed="true"
-            >
+            <button type="button" class="lang-switch__btn" data-lang-btn="id" aria-pressed="true">
               ID
             </button>
-            <button
-              type="button"
-              class="lang-switch__btn"
-              data-lang-btn="en"
-              aria-pressed="false"
-            >
+            <button type="button" class="lang-switch__btn" data-lang-btn="en" aria-pressed="false">
               EN
             </button>
           </div>
-          <a class="header-cta" href="index.html#reservasi" data-i18n="nav.reserve"
-            >Reservasi</a
+
+          <a class="btn btn--primary header-cta" href="/#reservasi" data-fill>
+            <span class="btn__fill" aria-hidden="true"></span>
+            <span data-i18n="nav.reserve">Reservasi</span>
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            data-menu-toggle
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            data-i18n="nav.menuButton"
           >
+            Menu
+          </button>
         </div>
       </div>
     </header>
 
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Navigasi seluler" hidden>
+      <div class="mobile-menu__head">
+        <a class="brand" href="/">Shin Joy <span class="brand__accent">Spa</span></a>
+        <button type="button" class="mobile-menu__close" data-menu-close data-i18n="nav.closeMenu">
+          Tutup
+        </button>
+      </div>
+      <ul class="mobile-menu__links">
+        <li>
+          <a class="mobile-menu__link" href="/">
+            <span data-i18n="nav.home">Beranda</span>
+            <span class="mobile-menu__num">01</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu__link" href="/services.html" aria-current="page">
+            <span data-i18n="nav.services">Layanan</span>
+            <span class="mobile-menu__num">02</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu__link" href="/about.html">
+            <span data-i18n="nav.about">Tentang</span>
+            <span class="mobile-menu__num">03</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu__link" href="/faq.html">
+            <span data-i18n="nav.faq">FAQ</span>
+            <span class="mobile-menu__num">04</span>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-menu__link" href="/contact.html">
+            <span data-i18n="nav.contact">Kontak</span>
+            <span class="mobile-menu__num">05</span>
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-menu__foot">
+        <a class="btn btn--on-dark" href="/#reservasi" data-fill>
+          <span class="btn__fill" aria-hidden="true"></span>
+          <span data-i18n="nav.reserve">Reservasi</span>
+        </a>
+        <p>Malang · 09.00 hingga 21.00 WIB</p>
+      </div>
+    </nav>
+
     <main id="main-content" tabindex="-1">
-      <section class="page-hero" aria-labelledby="page-title">
-        <div class="container page-hero__grid">
-          <div class="page-hero__copy">
-            <h1 id="page-title" data-i18n="servicesPage.h1">Layanan &amp; harga</h1>
-            <p class="lead" data-i18n="servicesPage.lead">
-              Paket pijat tradisional dan Thailand, dengan atau tanpa minyak.
-            </p>
+      <!-- 1. Interactive Live Package Comparator Hero -->
+      <section class="sub-hero" aria-labelledby="page-title">
+        <div class="wrap">
+          <div class="meridian" data-meridian>
+            <span class="meridian__place">
+              <span class="meridian__pulse" data-meridian-pulse aria-hidden="true"></span>
+              <span data-i18n="meridian.place">Malang · WIB</span>
+            </span>
+            <span class="meridian__clock" data-meridian-clock>10.00 WIB</span>
+            <span class="meridian__scale" aria-hidden="true">
+              <span class="meridian__bound">09.00</span>
+              <span class="meridian__track">
+                <span class="meridian__line"></span>
+                <span class="meridian__wave" data-meridian-wave></span>
+                <span class="meridian__marker" data-meridian-marker></span>
+              </span>
+              <span class="meridian__bound">21.00</span>
+            </span>
+            <span class="meridian__phase" data-meridian-phase>
+              Buka hari ini, 09.00 hingga 21.00
+            </span>
           </div>
-          <figure class="page-hero__visual">
-            <div class="hero-board__top">
+
+          <div class="services-hero__grid">
+            <div class="services-hero__copy">
               <div>
-                <p class="hero-board__label">Nezuko</p>
-                <p class="hero-board__figure">Rp199.000</p>
+                <h1 id="page-title" class="sub-hero__title" data-intro data-i18n="servicesPage.h1">
+                  Layanan &amp; harga
+                </h1>
+                <p class="sub-hero__lead" data-intro data-delay="0.08" data-i18n="servicesPage.lead">
+                  Dua perawatan terfokus, tarif Rupiah yang jelas, dan empat durasi yang dirancang
+                  mengikuti waktu istirahat Anda.
+                </p>
               </div>
-              <div>
-                <p class="hero-board__label">Nezuko VIP</p>
-                <p class="hero-board__figure hero-board__figure--phone">Rp299.000</p>
+              <a class="btn btn--primary" href="/#reservasi" data-fill data-intro data-delay="0.14">
+                <span class="btn__fill" aria-hidden="true"></span>
+                <span data-i18n="servicesPage.cta">Susun reservasi</span>
+                <svg class="icon-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+              </a>
+            </div>
+
+            <div class="rate-card" data-session-finder data-intro data-delay="0.1">
+              <div class="rate-card__bar">
+                <span class="rate-card__kicker" data-i18n="servicesPage.finderTitle">
+                  Temukan durasi sesi Anda
+                </span>
+                <div class="rate-card__tabs" role="group" aria-label="Pilih durasi untuk melihat alur sesi">
+                  <button type="button" class="chip" data-dur-tab="60" aria-pressed="false">
+                    60 mnt
+                  </button>
+                  <button type="button" class="chip" data-dur-tab="90" aria-pressed="true">
+                    90 mnt
+                  </button>
+                  <button type="button" class="chip" data-dur-tab="120" aria-pressed="false">
+                    120 mnt
+                  </button>
+                  <button type="button" class="chip" data-dur-tab="60-2" aria-pressed="false">
+                    2 Terapis
+                  </button>
+                </div>
+              </div>
+
+              <p class="rate-card__summary" data-finder-tagline>
+                Tempo paling seimbang untuk pemulihan seluruh tubuh tanpa tergesa.
+              </p>
+
+              <dl class="rate-card__list" data-finder-phases>
+                <div class="rate-card__row rate-card__row--phase">
+                  <dt>00 · 05 mnt</dt>
+                  <dd>Pemetaan area kaku &amp; penyesuaian tekanan</dd>
+                </div>
+                <div class="rate-card__row rate-card__row--phase">
+                  <dt>05 · 75 mnt</dt>
+                  <dd>Usapan tubuh menyeluruh dari betis, punggung hingga bahu</dd>
+                </div>
+                <div class="rate-card__row rate-card__row--phase">
+                  <dt>75 · 90 mnt</dt>
+                  <dd>Peregangan Thailand perlahan &amp; penutup tenang</dd>
+                </div>
+              </dl>
+
+              <div class="rate-card__foot">
+                <div class="finder-rates">
+                  <div>
+                    <span>Nezuko</span>
+                    <strong data-finder-nezuko>Rp265.000</strong>
+                  </div>
+                  <div>
+                    <span>Nezuko VIP</span>
+                    <strong data-finder-vip>Rp349.000</strong>
+                  </div>
+                </div>
+                <a class="link-glide" href="/?duration=90#reservasi" data-finder-cta>
+                  <span data-i18n="servicesPage.finderCta">Pilih durasi ini</span>
+                  <svg class="icon-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+                </a>
               </div>
             </div>
-            <dl class="hero-board__meta">
-              <div class="hero-board__meta-row">
-                <dt data-i18n="dur.60">60 menit</dt>
-                <dd>Rp199.000</dd>
-              </div>
-              <div class="hero-board__meta-row">
-                <dt data-i18n="dur.90">90 menit</dt>
-                <dd>Rp265.000</dd>
-              </div>
-              <div class="hero-board__meta-row">
-                <dt data-i18n="dur.120">120 menit</dt>
-                <dd>Rp315.000</dd>
-              </div>
-              <div class="hero-board__meta-row">
-                <dt>
-                  <span data-i18n="dur.60">60 menit</span>
-                  <span data-i18n="dur.twoTherapists">2 terapis</span>
-                </dt>
-                <dd>Rp250.000</dd>
-              </div>
-            </dl>
-          </figure>
+          </div>
         </div>
       </section>
 
-      <section class="band band--tall band--services" aria-labelledby="detail-title">
-        <div class="container">
+      <!-- 2. Aligned Subgrid Side-by-Side Comparison -->
+      <section class="band" aria-labelledby="detail-title">
+        <div class="wrap">
           <div class="band__head">
-            <h2 id="detail-title" data-i18n="servicesPage.detailTitle">
-              Pilih paket Anda
-            </h2>
-            <p class="band__lede" data-i18n="servicesPage.detailLede">
-              Kedua paket membawa alur perawatan yang tenang; VIP menyesuaikan
-              tekanan dan teknik lebih dekat dengan keluhan tubuh Anda.
-            </p>
+            <div class="band__head-main">
+              <h2 id="detail-title" class="section-title" data-reveal="up" data-i18n="servicesPage.detailTitle">
+                Bandingkan kedua paket
+              </h2>
+              <p class="band__lede" data-reveal="up" data-delay="0.06" data-i18n="servicesPage.detailLede">
+                Dua seri tanda tangan Shin Joy Spa, Nezuko dan ruang privat Nezuko VIP, berangkat
+                dari fondasi pijat tradisional dan Thailand yang tenang. Nezuko VIP menambah
+                pemetaan titik tegang, racikan minyak aromatik hangat, dan ruang lebih lapang.
+              </p>
+            </div>
           </div>
 
-          <div class="services__menu">
-            <article class="service" aria-labelledby="service-nezuko-detail">
-              <div class="service__head">
-                <h3 class="service__name" id="service-nezuko-detail">Nezuko</h3>
+          <div class="packages-grid">
+            <article class="package-card" aria-labelledby="s-nezuko" data-reveal="up">
+              <div class="package-card__head">
+                <h3 id="s-nezuko" class="package-card__name">Nezuko</h3>
+                <span class="package-card__tag" data-i18n="services.nezukoTag">Utama</span>
               </div>
-              <p class="service__desc" data-i18n="services.nezukoDesc">
-                Pijatan lembut dengan perpaduan pijat tradisional dan pijat
-                Thailand, menggunakan minyak atau tanpa minyak, yang
-                menghadirkan sensasi relaksasi.
+              <p class="package-card__desc" data-i18n="services.nezukoDesc">
+                Perpaduan pijat tradisional lembut dan peregangan ringan Thailand untuk meredakan
+                lelah harian secara menyeluruh.
               </p>
-              <p class="service__desc" data-i18n="servicesPage.nezukoNote">
-                Cocok untuk pegal ringan hingga sedang serta tamu yang ingin
-                istirahat menyeluruh tanpa tergesa.
-              </p>
-              <dl class="service__variants">
-                <div class="service__row">
+              <ul class="package-card__features">
+                <li data-i18n="services.nezukoF1">Alur pijat tubuh menyeluruh tradisional &amp; Thailand</li>
+                <li data-i18n="services.nezukoF2">Bebas pilih minyak hangat atau sesi kering</li>
+                <li data-i18n="services.nezukoF3">Cocok untuk pegal ringan hingga sedang</li>
+              </ul>
+              <dl class="package-card__rows">
+                <div class="package-card__row">
                   <dt data-i18n="dur.60">60 menit</dt>
                   <dd>Rp199.000</dd>
                 </div>
-                <div class="service__row">
+                <div class="package-card__row">
                   <dt data-i18n="dur.90">90 menit</dt>
                   <dd>Rp265.000</dd>
                 </div>
-                <div class="service__row">
+                <div class="package-card__row">
                   <dt data-i18n="dur.120">120 menit</dt>
                   <dd>Rp315.000</dd>
                 </div>
-                <div class="service__row">
-                  <dt>
-                    <span data-i18n="dur.60">60 menit</span>
-                    <span data-i18n="dur.twoTherapists">2 terapis</span>
-                  </dt>
+                <div class="package-card__row">
+                  <dt data-i18n="dur.60two">60 menit, 2 terapis</dt>
                   <dd>Rp250.000</dd>
                 </div>
               </dl>
-              <div class="service__action">
-                <a
-                  class="btn btn--primary"
-                  href="index.html?package=nezuko#reservasi"
-                  data-i18n="services.chooseNezuko"
-                  >Pesan Nezuko</a
-                >
+              <div class="package-card__action">
+                <a class="btn btn--outline" href="/?package=nezuko#reservasi" data-fill>
+                  <span class="btn__fill" aria-hidden="true"></span>
+                  <span data-i18n="services.chooseNezuko">Pilih Nezuko</span>
+                  <svg class="icon-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+                </a>
               </div>
             </article>
 
-            <article class="service" aria-labelledby="service-vip-detail">
-              <div class="service__head">
-                <h3 class="service__name" id="service-vip-detail">Nezuko VIP</h3>
-                <span class="service__tag">VIP</span>
+            <article
+              class="package-card package-card--vip"
+              aria-labelledby="s-vip"
+              data-reveal="up"
+              data-delay="0.08"
+            >
+              <div class="package-card__head">
+                <h3 id="s-vip" class="package-card__name">Nezuko VIP</h3>
+                <span class="package-card__tag" data-i18n="services.vipTag">Ruang privat</span>
               </div>
-              <p class="service__desc" data-i18n="services.vipDesc">
-                Perpaduan pijat tradisional dan pijat Thailand, menggunakan
-                minyak atau tanpa minyak, yang disesuaikan dengan kebutuhan dan
-                keluhan klien untuk menghadirkan sensasi relaksasi.
+              <p class="package-card__desc" data-i18n="services.vipDesc">
+                Tekanan dan teknik dipetakan khusus pada area tegang Anda, dilengkapi racikan
+                minyak aromatik hangat di ruang privat yang lebih tenang.
               </p>
-              <p class="service__desc" data-i18n="servicesPage.vipNote">
-                Disesuaikan pada area tubuh tertentu, tingkat tekanan pilihan,
-                serta teknik dengan minyak atau tanpa minyak.
-              </p>
-              <dl class="service__variants">
-                <div class="service__row">
+              <ul class="package-card__features">
+                <li data-i18n="services.vipF1">Pemetaan titik pegal khusus sebelum sesi</li>
+                <li data-i18n="services.vipF2">Pilihan minyak aromaterapi herbal hangat</li>
+                <li data-i18n="services.vipF3">Tempo personal di ruang privat lebih lapang</li>
+              </ul>
+              <dl class="package-card__rows">
+                <div class="package-card__row">
                   <dt data-i18n="dur.60">60 menit</dt>
                   <dd>Rp299.000</dd>
                 </div>
-                <div class="service__row">
+                <div class="package-card__row">
                   <dt data-i18n="dur.90">90 menit</dt>
                   <dd>Rp349.000</dd>
                 </div>
-                <div class="service__row">
+                <div class="package-card__row">
                   <dt data-i18n="dur.120">120 menit</dt>
                   <dd>Rp499.000</dd>
                 </div>
-                <div class="service__row">
-                  <dt>
-                    <span data-i18n="dur.60">60 menit</span>
-                    <span data-i18n="dur.twoTherapists">2 terapis</span>
-                  </dt>
+                <div class="package-card__row">
+                  <dt data-i18n="dur.60two">60 menit, 2 terapis</dt>
                   <dd>Rp350.000</dd>
                 </div>
               </dl>
-              <div class="service__action">
-                <a
-                  class="btn btn--primary"
-                  href="index.html?package=nezuko-vip#reservasi"
-                  data-i18n="services.chooseVip"
-                  >Pesan Nezuko VIP</a
-                >
+              <div class="package-card__action">
+                <a class="btn btn--primary" href="/?package=nezuko-vip#reservasi" data-fill>
+                  <span class="btn__fill" aria-hidden="true"></span>
+                  <span data-i18n="services.chooseVip">Pilih Nezuko VIP</span>
+                  <svg class="icon-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+                </a>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section class="band band--plain" aria-labelledby="compare-title">
-        <div class="container">
+      <!-- 3. Warm Oil vs Dry Thai Split (Distinct Macro Ritual Crop) -->
+      <section class="band band--surface" aria-labelledby="oil-title">
+        <div class="wrap">
           <div class="band__head">
-            <h2 id="compare-title" data-i18n="servicesPage.compareTitle">
-              Perbandingan harga
-            </h2>
+            <div class="band__head-main">
+              <h2 id="oil-title" class="section-title" data-reveal="up" data-i18n="servicesPage.oilTitle">
+                Dengan minyak hangat, atau sepenuhnya kering
+              </h2>
+            </div>
           </div>
 
-          <div
-            class="table-wrap"
-            tabindex="0"
-            role="region"
-            aria-labelledby="compare-title"
-          >
-            <table class="price-table">
-              <caption data-i18n="servicesPage.compareCaption">
-                Harga katalog per sesi dalam Rupiah.
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="servicesPage.colDuration">Durasi</th>
-                  <th scope="col">Nezuko</th>
-                  <th scope="col">Nezuko VIP</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row" data-i18n="servicesPage.row60">
-                    60 menit (1 terapis)
-                  </th>
-                  <td class="num">Rp199.000</td>
-                  <td class="num">Rp299.000</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="servicesPage.row90">
-                    90 menit (1 terapis)
-                  </th>
-                  <td class="num">Rp265.000</td>
-                  <td class="num">Rp349.000</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="servicesPage.row120">
-                    120 menit (1 terapis)
-                  </th>
-                  <td class="num">Rp315.000</td>
-                  <td class="num">Rp499.000</td>
-                </tr>
-                <tr>
-                  <th scope="row" data-i18n="servicesPage.row60Two">
-                    60 menit (2 terapis)
-                  </th>
-                  <td class="num">Rp250.000</td>
-                  <td class="num">Rp350.000</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="oil-split">
+            <figure class="oil-split__media" data-reveal="clip">
+              <img
+                src="/assets/img/sanctuary-oil-detail.webp"
+                alt="Detail botol kaca amber minyak herbal hangat, batu sungai vulkanik, dan lipatan handuk linen alami"
+                data-i18n-attr="alt:servicesPage.oilImgAlt"
+                width="1000"
+                height="750"
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+
+            <div class="oil-split__cols">
+              <article class="oil-option" data-reveal="up">
+                <h3 data-i18n="servicesPage.oilOpt1Title">Minyak herbal hangat</h3>
+                <p data-i18n="servicesPage.oilOpt1Text">
+                  Usapan panjang bergaya Jawa yang menghangatkan jaringan otot punggung, bahu, dan
+                  betis dengan tekanan mengalir yang tenang.
+                </p>
+              </article>
+
+              <article class="oil-option" data-reveal="up" data-delay="0.08">
+                <h3 data-i18n="servicesPage.oilOpt2Title">Teknik kering ala Thailand</h3>
+                <p data-i18n="servicesPage.oilOpt2Text">
+                  Tekanan telapak tangan tanpa minyak dan peregangan terbantu untuk membuka kekakuan
+                  pinggul, punggung bawah, serta leher.
+                </p>
+              </article>
+            </div>
           </div>
         </div>
       </section>
 
+      <!-- 4. Duration Tempo Guide -->
       <section class="band" aria-labelledby="guide-title">
-        <div class="container">
+        <div class="wrap">
           <div class="band__head">
-            <h2 id="guide-title" data-i18n="servicesPage.guideTitle">
-              Memilih durasi
-            </h2>
+            <div class="band__head-main">
+              <h2 id="guide-title" class="section-title" data-reveal="up" data-i18n="servicesPage.guideTitle">
+                Memilih durasi
+              </h2>
+            </div>
           </div>
 
-          <dl class="duration-guide">
-            <div>
-              <dt data-i18n="dur.60">60 menit</dt>
-              <dd data-i18n="servicesPage.guide60">
-                Fokus singkat untuk punggung, bahu, dan leher saat waktu Anda
-                terbatas.
+          <dl class="tempo-list">
+            <div class="tempo-row" data-reveal="up">
+              <dt class="tempo-row__label" data-i18n="dur.60">60 menit</dt>
+              <div class="tempo-row__bar" aria-hidden="true">
+                <span class="tempo-row__fill" style="width: 50%"></span>
+              </div>
+              <dd class="tempo-row__desc" data-i18n="servicesPage.guide60">
+                Fokus singkat untuk punggung, bahu, dan leher saat jadwal Anda hanya menyisakan
+                satu jam.
               </dd>
             </div>
-            <div>
-              <dt data-i18n="dur.90">90 menit</dt>
-              <dd data-i18n="servicesPage.guide90">
-                Sesi tubuh menyeluruh yang seimbang dengan waktu cukup untuk
-                bagian yang terasa tegang.
+
+            <div class="tempo-row" data-reveal="up">
+              <dt class="tempo-row__label" data-i18n="dur.90">90 menit</dt>
+              <div class="tempo-row__bar" aria-hidden="true">
+                <span class="tempo-row__fill" style="width: 75%"></span>
+              </div>
+              <dd class="tempo-row__desc" data-i18n="servicesPage.guide90">
+                Irama tubuh menyeluruh yang paling seimbang dengan ruang cukup untuk titik yang
+                kaku.
               </dd>
             </div>
-            <div>
-              <dt data-i18n="dur.120">120 menit</dt>
-              <dd data-i18n="servicesPage.guide120">
-                Perawatan penuh dari kepala hingga kaki dengan tempo perlahan.
+
+            <div class="tempo-row" data-reveal="up">
+              <dt class="tempo-row__label" data-i18n="dur.120">120 menit</dt>
+              <div class="tempo-row__bar" aria-hidden="true">
+                <span class="tempo-row__fill" style="width: 100%"></span>
+              </div>
+              <dd class="tempo-row__desc" data-i18n="servicesPage.guide120">
+                Pemulihan perlahan dari kulit kepala hingga telapak kaki dengan transisi tanpa
+                tergesa.
               </dd>
             </div>
-            <div>
-              <dt data-i18n="res.dur60Two">60 menit, 2 terapis</dt>
-              <dd data-i18n="servicesPage.guideFourHands">
-                Dua terapis bekerja serentak selama enam puluh menit untuk
-                tekanan yang seimbang.
+
+            <div class="tempo-row" data-reveal="up">
+              <dt class="tempo-row__label" data-i18n="dur.60two">60 menit, 2 terapis</dt>
+              <div class="tempo-row__bar tempo-row__bar--dual" aria-hidden="true">
+                <span class="tempo-row__lane"><span class="tempo-row__fill" style="width: 50%"></span></span>
+                <span class="tempo-row__lane"><span class="tempo-row__fill" style="width: 50%"></span></span>
+              </div>
+              <dd class="tempo-row__desc" data-i18n="servicesPage.guideFourHands">
+                Dua terapis bergerak serentak selama enam puluh menit untuk pelepasan simetris di
+                seluruh tubuh.
               </dd>
             </div>
           </dl>
         </div>
       </section>
 
-      <section class="band band--snug" aria-labelledby="closing-title">
-        <div class="container closing-cta">
-          <h2 id="closing-title" data-i18n="servicesPage.closingTitle">
-            Siap memilih jadwal Anda?
+      <!-- 5. Closing CTA -->
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="wrap closing__inner">
+          <h2 id="closing-title" class="closing__title" data-reveal="up" data-i18n="servicesPage.closingTitle">
+            Siap memilih jam Anda?
           </h2>
-          <div class="closing-cta__actions">
-            <a
-              class="btn btn--primary"
-              href="index.html#reservasi"
-              data-i18n="servicesPage.closingPrimary"
-              >Susun reservasi</a
-            >
-            <a
-              class="btn btn--outline"
-              href="faq.html"
-              data-i18n="servicesPage.closingSecondary"
-              >Baca FAQ</a
-            >
+          <div class="closing__actions" data-reveal="up" data-delay="0.08">
+            <a class="btn btn--primary" href="/#reservasi" data-fill>
+              <span class="btn__fill" aria-hidden="true"></span>
+              <span data-i18n="servicesPage.closingPrimary">Susun reservasi</span>
+              <svg class="icon-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+            </a>
+            <a class="btn btn--outline" href="/faq.html" data-fill>
+              <span class="btn__fill" aria-hidden="true"></span>
+              <span data-i18n="servicesPage.closingSecondary">Baca FAQ</span>
+            </a>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner">
-        <a class="brand" href="index.html">Shin Joy <span>Spa</span></a>
-        <nav
-          aria-label="Navigasi footer"
-          data-i18n-attr="aria-label:footer.navLabel"
-        >
-          <ul class="footer-links">
-            <li><a href="services.html" data-i18n="nav.services">Layanan</a></li>
-            <li><a href="about.html" data-i18n="nav.about">Tentang</a></li>
-            <li><a href="faq.html" data-i18n="nav.faq">FAQ</a></li>
-            <li><a href="contact.html" data-i18n="nav.contact">Kontak</a></li>
-          </ul>
-        </nav>
-        <div class="footer-meta">
-          <p data-i18n="footer.hours">
-            Malang, Jawa Timur. Buka setiap hari, 09.00-21.00.
-          </p>
-          <a href="https://wa.me/6281234567890">WhatsApp +62 812-3456-7890</a>
-          <a href="https://instagram.com/shinjoyspa">@shinjoyspa</a>
-          <p>© 2026 Shin Joy Spa</p>
+      <div class="wrap">
+        <div class="footer__wordmark">
+          <span>Shin Joy <span class="footer__wordmark-accent">Spa</span></span>
+          <span class="footer__coords">7°58′S 112°38′E · Malang</span>
+        </div>
+
+        <div class="footer__grid">
+          <div>
+            <p class="footer__about" data-i18n="footer.about">
+              Ruang pijat tradisional dan Thailand yang tenang di Malang, Jawa Timur. Buka setiap
+              hari pukul 09.00 hingga 21.00 WIB bersama empat belas terapis.
+            </p>
+          </div>
+
+          <nav aria-label="Navigasi footer" data-i18n-attr="aria-label:footer.navLabel">
+            <p class="footer__col-title" data-i18n="footer.colRooms">Halaman</p>
+            <ul class="footer__links">
+              <li><a class="footer__link" href="/" data-i18n="nav.home">Beranda</a></li>
+              <li><a class="footer__link" href="/services.html" data-i18n="nav.services">Layanan</a></li>
+              <li><a class="footer__link" href="/about.html" data-i18n="nav.about">Tentang</a></li>
+              <li><a class="footer__link" href="/faq.html" data-i18n="nav.faq">FAQ</a></li>
+              <li><a class="footer__link" href="/contact.html" data-i18n="nav.contact">Kontak</a></li>
+            </ul>
+          </nav>
+
+          <div>
+            <p class="footer__col-title" data-i18n="footer.colDirect">Langsung</p>
+            <ul class="footer__links">
+              <li>
+                <a
+                  class="footer__link"
+                  href="https://wa.me/6281234567890"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >WhatsApp</a
+                >
+              </li>
+              <li>
+                <a
+                  class="footer__link"
+                  href="https://instagram.com/shinjoyspa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >@shinjoyspa</a
+                >
+              </li>
+              <li>
+                <a
+                  class="footer__link"
+                  href="https://www.google.com/maps/search/Shin+Joy+Spa+Malang"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="info.map"
+                  >Lihat peta</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <p class="footer__col-title" data-i18n="footer.colHours">Jam Malang</p>
+            <ul class="footer__links">
+              <li class="footer__link" data-i18n="footer.hoursLine">
+                Setiap hari, 09.00 hingga 21.00 WIB
+              </li>
+              <li class="footer__about" data-i18n="footer.lastSlot">
+                Sesi terakhir dimulai pukul 20.00 WIB.
+              </li>
+              <li class="footer__about" data-i18n="footer.addressNote">
+                Titik alamat tepat dibagikan saat konfirmasi WhatsApp.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <span>© 2026 Shin Joy Spa Malang</span>
+          <span data-i18n="footer.colophon">Sesi terakhir pukul 20.00 WIB · Konfirmasi langsung lewat WhatsApp</span>
         </div>
       </div>
     </footer>

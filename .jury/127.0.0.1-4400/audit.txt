@@ -1,0 +1,38 @@
+WARN  /                             no canonical link
+WARN  /                             missing og:title
+WARN  /                             missing og:description
+WARN  /                             missing og:image
+WARN  /                             missing twitter:card
+WARN  /index.html                   no canonical link
+WARN  /index.html                   missing og:title
+WARN  /index.html                   missing og:description
+WARN  /index.html                   missing og:image
+WARN  /index.html                   missing twitter:card
+WARN  /services.html                no canonical link
+WARN  /services.html                missing og:title
+WARN  /services.html                missing og:description
+WARN  /services.html                missing og:image
+WARN  /services.html                missing twitter:card
+WARN  /about.html                   no canonical link
+WARN  /about.html                   missing og:title
+WARN  /about.html                   missing og:description
+WARN  /about.html                   missing og:image
+WARN  /about.html                   missing twitter:card
+WARN  /faq.html                     no canonical link
+WARN  /faq.html                     missing og:title
+WARN  /faq.html                     missing og:description
+WARN  /faq.html                     missing og:image
+WARN  /faq.html                     missing twitter:card
+WARN  /contact.html                 no canonical link
+WARN  /contact.html                 missing og:title
+WARN  /contact.html                 missing og:description
+WARN  /contact.html                 missing og:image
+WARN  /contact.html                 missing twitter:card
+WARN  site                          404 page has no <h1> (design it: a way back, in the site voice)
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+WARN  site                          no valid JSON-LD on any page (Person, Organization or WebSite)
+
+6 pages crawled from http://127.0.0.1:4400/
+heaviest page /: ~1963 KB | html 5 | JS 15 (gz) | CSS 8 (gz) | fonts 0 | images 1934
+0 FAIL, 34 WARN

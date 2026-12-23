@@ -1,0 +1,49 @@
+# 127.0.0.1:4400: jury score
+
+Estimate, not affiliated with Awwwards. Independent critic, from 7 captures (5 content pages, the `/index.html` duplicate, and a 404) on 2026-12-23.
+
+**The idea, as the critic read it:** A quiet-luxury spa in Malang presented as an editorial booking sheet: warm paper, oxblood serif display, a live schedule card as the hero object, and a moving strip of therapists.
+
+**Critic overall: 7.0** (0.4 Design + 0.3 Usability + 0.2 Creativity + 0.1 Content, on the critic's strict scale)
+**Jury estimate: about 8.1** (critic + 1.1, measured on two recent Sites of the Day)
+**Band, from the estimate:** Site of the Day range (7.2 and up)
+
+| Criterion | Score | Evidence |
+|---|---:|---|
+| Design (40%) | 7 | `home/d-01-hero.png` is a strong editorial poster: oversized serif headline, oxblood second line, live price/schedule card anchored right, with the same hairline-and-grid system carried through `services_html/d-01-hero.png`, `about_html/d-01-hero.png`, `faq_html/d-03-scroll.png` and `contact_html/d-01-hero.png`. `home/d-02-scroll.png` to `d-05-scroll.png` add a memorable photo strip with circular motifs and `01 / 14` counter. Not 8: `404/d-01-hero.png` is a blank default "Not found"; `services_html/d-03-scroll.png` leaves an empty sticky-card slab under the header; `home/d-02-scroll.png` captions nearly disappear. |
+| Usability (30%) | 7 | First viewport gives location, hours, price and next action immediately (`home/d-01-hero.png`, `home/m-01-hero.png`); nav labels are explicit and mobile recomposes to one column. Focus stops are visible and keyboard does not stick (`keyboard.noVisibleFocus: []`, `invisibleFocus: []`, `k-01` to `k-04`). Not 8: blank 404, `hover.noHoverChange` has 2 to 3 targets per content page, and the skip link is `1x44` in `smallTargets`. |
+| Creativity (20%) | 7 | The booking card as hero art (`home/d-01-hero.png`) and the auto-moving therapist strip (`idleMotion:true`; `home/d-02` to `d-06`, `01 / 14`) are specific to this spa rather than bolted on. But the interior pages repeat the same left-headline/right-stat-panel structure (`services_html/d-01`, `about_html/d-01`, `faq_html/d-01`, `contact_html/d-01`), so the idea is only partly carried through. |
+| Content (10%) | 7 | Copy is specific: Rp199.000/Rp299.000, 60/90/120-minute options, two-therapist option, 14 named therapists (`about_html/d-06-scroll.png`), six detailed FAQ answers (`faq_html/d-03` to `d-06`), WhatsApp topics (`contact_html/d-06-scroll.png`). Docked for imagery: the visible therapist portraits are casual street shots with repeated faces and neighbourhood backdrops, with no spa context, plus the placeholder 404. |
+
+| Developer | Score | Evidence |
+|---|---:|---|
+| Semantics/SEO | 6 | `report.json` gives one unique `<h1>` and title on all six content pages, but `audit.txt` records 0 FAIL / 34 WARN: no canonical on all six URLs, 404 has no `<h1>`, no `robots.txt`, no sitemap and no JSON-LD; `/` and `/index.html` are both crawlable duplicates. |
+| Animations/Transitions | 6 | Scroll holds 60 fps (`scrollFps: 60` mobile, 57-61 desktop), `reduced.moving:false`, and main CTAs have real full-button inversions/fills (`home/h-04`, `services_html/h-03`, `home/h-05`). Not 8: `d-90-transition-a/b/c` show the destination already at rest on every page, with no intermediate transition state; `hover.noHoverChange` lists selected chips and logo links; `home/h-07`, `about_html/h-04` and `contact_html/h-03` change only link colour/underline. `idleMotion:false` on the four subpages is not charged: static editorial pages are appropriate there, and the home strip carries the at-rest motion. |
+| Accessibility | 7 | Six content pages have `axeSerious: 0`; every focus stop is visible (`noVisibleFocus: []`, `invisibleFocus: []`); `hiddenTextReduced: 0`; reduced-motion frames are calm (`reduced.moving:false`). Not 8: `404/report.json` has two serious axe violations (`document-title`, `html-has-lang`); `home/report.json` has `contrastNeedsReview: 1`; every content report has `skipLinkFirst:false` and `smallTargets: ["Lewati ke konten utama 1x44"]`. |
+| WPO | 8 | `audit.txt`: heaviest page `/` is ~1963 KB (images 1934 KB, JS 15 KB gz, CSS 8 KB gz), under 3 MB. Throttled mobile LCP is 996-1460 ms, mobile CLS 0 (desktop CLS up to 0.007 on home), `scrollFps` 60; `summary.json` `heroSettledMs` 2276-2542, `loaderMs: null`; desktop FPS 57-61. Meets the 8 thresholds; not 9 because the 1.9 MB image payload and ~2.6 s mobile load leave headroom. |
+| Responsive | 7 | Every report has `overflowX:false`, `offenders: []`; mobile frames recompose cleanly (`home/m-01` to `m-06`, `services_html/m-01` to `m-06`, `faq_html/m-03` to `m-05`, `contact_html/m-01` to `m-06`), with readable single-column cards and forms. Not 8: `smallTargets` flags the 1x44 skip link on every content page, and `404/m-01-hero.png` is blank. |
+| Markup/Meta-data | 6 | `audit.txt` has 0 FAIL, but all six URLs lack canonical, `og:title`, `og:description`, `og:image` and `twitter:card` (30 of the 34 warnings), so there is no loading OG image or social preview. No JSON-LD anywhere. |
+
+## Fixes, most score first
+
+1. **Replace the blank 404 with a real page.** `404/d-01-hero.png`, `404/m-01-hero.png` show only "Not found"; `404/report.json` has `title: ""`, `h1: []`, two serious axe failures (`document-title`, `html-has-lang`), and `audit.txt` flags the missing `<h1>`. Render a server-side 404 template with `lang="id"`, `<title>Tidak ditemukan | Shin Joy Spa</title>`, one `<h1>`, the site header, and buttons to Beranda, Layanan and WhatsApp. This is the highest-leverage fix because it lifts Design, Usability, Accessibility, Semantics and Markup at once.
+2. **Close the hover gaps across every page.** `home/h-01` to `h-03` (`ID`, `Nezuko`, `10:00`), `services_html/h-05`/`h-08` and `about_html/h-07` (logo) have no hover response; `home/h-07` ("Bandingkan paket & detail layanan"), `about_html/h-04` ("Lihat potret terapis") and `contact_html/h-03` (phone number) only swap text/underline colour. Use the existing whole-pill language from `home/h-04` and `home/h-05`: pale pill fill + underline slide for text links, underline/colour shift for the logo, and a 2px outline/tint response for active chips and the `ID` segment.
+3. **Put a real transition between pages.** `about_html/d-90-transition-a/b/c.png` all show the destination home hero at rest, then `d-91` shows home and `d-92` jumps back to about; the other pages show the same destination-at-rest pattern. Add a continuous shared transition using existing furniture: keep the oxblood hairline and wordmark persistent, animate the outgoing title/panel out and the incoming hero in (about 300-450 ms), and cut instantly under reduced motion. Do not leave navigation as a hard document swap.
+4. **Fix the sticky price card spill on Services.** `services_html/d-02-scroll.png` cuts the price card behind the fixed header, and `services_html/d-03-scroll.png` leaves an empty 620x~50 px rounded slab hanging under the header above "Pilih paket Anda." End the card's sticky range before the next section and clip it to the hero so it cannot outlive its content.
+5. **Add the missing canonical and social metadata.** `audit.txt`: every URL lacks canonical, OG and Twitter tags; `/` and `/index.html` both resolve; no `robots.txt`, sitemap or JSON-LD. Add per-page canonical URLs and redirect `/index.html` to `/`, publish unique OG/Twitter cards with a real 1200x630 image, add LocalBusiness/Organization JSON-LD with address, hours and phone, and generate `robots.txt` plus `sitemap.xml`.
+6. **Raise the gallery captions' contrast.** `home/d-02-scroll.png` renders "Lissa", "Cacha", "Cia" and "Terapis" in near-white on cream while names in `home/d-03-scroll.png` are near-black; `home/report.json` confirms `contrastNeedsReview: 1`. Use the dark name/near-black role treatment at all times; if a marquee fade is intended, mask images rather than text and keep body captions above 4.5:1.
+7. **Make the 14 therapist portraits credible and distinct.** `home/d-02` to `d-06-scroll.png` and `about_html/d-06-scroll.png` promise 14 named specialists, but the visible images are street-clothed portraits with very similar faces and residential-lane backdrops. Keep the 14-name list, replace the imagery with 14 clearly distinct portraits in one consistent spa/studio crop and grade, and include at least some treatment context.
+8. **Give the skip link a real hit area and first-stop status.** Every content `report.json` lists `smallTargets: ["Lewati ke konten utama 1x44"]` and `skipLinkFirst:false`, although `k-01-focus.png` shows it expands once focused. Give it a 44px-high, at least 120px-wide box while keeping it hidden until focus, and ensure it is the first tab stop on load.
+
+## Measured
+
+- Mobile LCP: 996-1460 ms (content captures); 404 LCP 256 ms. Mobile CLS: 0 all captures; desktop CLS: 0.007 on home and `/index.html`, 0.002-0.005 on the other content pages.
+- Loader time: `loaderMs: null` (no loader on any page); first screen settled 2276-2542 ms on desktop and 3442-4606 ms on throttled mobile for the content captures.
+- FPS: `scrollFps` 60 on mobile for every capture; 57-61 on desktop.
+- Serious axe violations: 0 on the six content captures; 2 on 404 (`document-title`, `html-has-lang`). `hiddenTextReduced: 0` and `movingReduced: false` everywhere.
+- Overflow: `overflowX: false` and `offenders: []` on all 7 captures.
+- Hover: `noHoverChange` 2-3 per content page; `colorOnly` 4-6 per content page; 0 on 404. `idleMotion: true` on home (`/` and `/index.html`), false on the four subpages and 404.
+- Audit: 0 FAIL / 34 WARN. `skipLinkFirst: false` on all captures; `smallTargets` flags the 1x44 skip link on every content capture.
+- Heaviest page: `/` about 1963 KB (images 1934 KB, JS 15 KB gz, CSS 8 KB gz).
+
+Not scored: anything stills can't show (how motion feels, sound).
