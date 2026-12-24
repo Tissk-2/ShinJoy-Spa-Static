@@ -1,14 +1,16 @@
-/* Shin Joy Spa — Single Source of Truth (Catalogue, Therapists, Placeholders)
-   Placeholders to replace before production launch:
-   - WA_NUMBER ("6281234567890") & WA_DISPLAY ("+62 812-3456-7890")
+/* Shin Joy Spa — Single Source of Truth (Catalogue, Therapists, Details)
+   Notes:
+   - WA_NUMBER ("628113331232") & WA_DISPLAY ("+62 811-3331-232")
+   - ADDRESS ("Jl. Terusan Batu Bara No. 12, Kota Malang")
    - INSTAGRAM ("@shinjoyspa")
    - SITE_URL ("https://tissk-2.github.io/ShinJoy-Spa-Static") — update to custom domain when live
    - Therapist studio stand-in portraits (assets/therapists/*.webp) & specialties
 */
 window.ShinJoyData = {
   SITE_URL: "https://tissk-2.github.io/ShinJoy-Spa-Static",
-  WA_NUMBER: "6281234567890",
-  WA_DISPLAY: "+62 812-3456-7890",
+  WA_NUMBER: "628113331232",
+  WA_DISPLAY: "+62 811-3331-232",
+  ADDRESS: "Jl. Terusan Batu Bara No. 12, Kota Malang",
   INSTAGRAM: "@shinjoyspa",
   HOURS: { open: 9, close: 21, lastStart: 20 },
   PRICES: {
@@ -24,13 +26,13 @@ window.ShinJoyData = {
       nezuko:
         "Pijat tradisional dan Thailand berirama lembut, dengan minyak hangat atau tanpa minyak, untuk mengendurkan pegal harian.",
       "nezuko-vip":
-        "Sesi personal dengan konsultasi titik tegang, pilihan racikan minyak aromatik hangat, ruang privat lebih lapang, dan teknik tekanan disesuaikan.",
+        "Sesi personal dengan konsultasi titik tegang, pilihan racikan minyak aromatik hangat, ruang privat lebih lapang dengan bathtub rendam, dan teknik tekanan disesuaikan.",
     },
     en: {
       nezuko:
         "Gentle traditional and Thai massage flow, with warm oil or dry technique, designed to ease everyday tension.",
       "nezuko-vip":
-        "Tailored session with pre-session tension mapping, choice of warm aromatic herbal oil, quieter private suite, and custom pressure depth.",
+        "Tailored session with pre-session tension mapping, choice of warm aromatic herbal oil, private suite with a personal soaking bathtub, and custom pressure depth.",
     },
   },
   DURATION_GUIDES: {

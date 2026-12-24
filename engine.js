@@ -218,6 +218,18 @@
         const s = 0.82 + (Math.sin(time * 1.9) + 1) * 0.16;
         dot.style.transform = `scale(${s.toFixed(3)})`;
       }
+
+      // Subtle architectural light-breath drift on Home full-bleed hero photograph (begins after first paint settles)
+      const heroImg = document.querySelector(".hero__media .hero__img");
+      if (heroImg && time > 2.8) {
+        const hr = heroImg.getBoundingClientRect();
+        if (hr.bottom > 0 && hr.top < window.innerHeight) {
+          const drift = (1 - Math.cos((time - 2.8) * 0.65)) * 0.5;
+          const sc = 1 + drift * 0.032;
+          const ty = -drift * 5;
+          heroImg.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+        }
+      }
     });
   }
 
@@ -1107,13 +1119,13 @@
       id: {
         availability: "Cek ketersediaan ruang",
         package: "Tanya paket Nezuko & Nezuko VIP",
-        directions: "Minta alamat lengkap & titik peta",
+        directions: "Tanya rute & parkir Jl. Terusan Batu Bara No. 12",
         other: "Pertanyaan umum",
       },
       en: {
         availability: "Check room availability",
         package: "Ask about Nezuko & Nezuko VIP",
-        directions: "Request exact address & map pin",
+        directions: "Directions & parking for Jl. Terusan Batu Bara No. 12",
         other: "General question",
       },
     };
