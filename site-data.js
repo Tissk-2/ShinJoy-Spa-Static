@@ -1,9 +1,9 @@
-/* Shin Joy Spa — Single Source of Truth (Catalogue, Therapists, Details)
+/* Shin Joy Spa - Single Source of Truth (Catalogue, Therapists, Details)
    Notes:
    - WA_NUMBER ("628113331232") & WA_DISPLAY ("+62 811-3331-232")
    - ADDRESS ("Jl. Terusan Batu Bara No. 12, Kota Malang")
    - INSTAGRAM ("@shinjoyspa")
-   - SITE_URL ("https://tissk-2.github.io/ShinJoy-Spa-Static") — update to custom domain when live
+   - SITE_URL ("https://tissk-2.github.io/ShinJoy-Spa-Static") - update to custom domain when live
    - Therapist studio stand-in portraits (assets/therapists/*.webp) & specialties
 */
 window.ShinJoyData = {

@@ -1,13 +1,13 @@
-/* Shin Joy Spa — Unified Single-Clock Motion Engine & PJAX Linen Curtain Router
+/* Shin Joy Spa - Unified Single-Clock Motion Engine & PJAX Linen Curtain Router
    Runs on ONE gsap.ticker clock:
    - Lenis smooth scroll (disabled under prefers-reduced-motion)
-   - Malang WIB Sanctuary Meridian idle driver
+   - Static Malang WIB operating hours clock (30s interval, zero infinite animation loops)
    - Immediate-paint hero intro + below-the-fold reveals (zero LCP delay)
    - Direction-aware oil-fill CTAs ([data-fill]) & #cursor follower
    - Linen Room-Curtain PJAX transitions with 404-safe popstate handling
-   - Page modules: Hero Counter, Compact 60fps Pinned Therapist Filmstrip,
-     Reservation Slip, Services Live Rate Switcher, About Sticky Portrait Stage,
-     FAQ Accordions & Contact WhatsApp Composer
+   - Page modules: Compact 60fps Pinned Therapist Filmstrip, Reservation Slip with
+     inline date validation, Services Live Rate Switcher, About Sticky Portrait Stage,
+     FAQ Accordions & Contact WhatsApp Composer with inline validation
 */
 (() => {
   const gsap = window.gsap;
@@ -31,9 +31,7 @@
     soft: "power3.out",
   };
 
-  /* --------------------------------------------------------------------------
-     1. Single-Clock Scroll (Lenis on gsap.ticker)
-     -------------------------------------------------------------------------- */
+  /* 1. Single-Clock Scroll (Lenis on gsap.ticker) */
   let lenis = null;
   const scrollListeners = new Set();
   const scrollState = { y: 0, velocity: 0, progress: 0 };
@@ -102,9 +100,7 @@
     }
   }
 
-  /* --------------------------------------------------------------------------
-     2. Malang WIB Sanctuary Meridian Driver (Meaningful Idle State)
-     -------------------------------------------------------------------------- */
+  /* 2. Malang WIB Operating Hours Status (Static, 30s Text Refresh) */
   function getMalangTime() {
     try {
       const now = new Date();
@@ -178,64 +174,22 @@
       el.textContent = info.clock;
     });
     document.querySelectorAll("[data-meridian-phase]").forEach((el) => {
-      if (el.dataset.slotSynced === "true") return;
       el.textContent = lang === "en" ? phaseEn : phaseId;
     });
-    document.querySelectorAll("[data-meridian-marker]").forEach((el) => {
-      const parentW = el.parentElement?.clientWidth || 210;
-      el.style.transform = `translate3d(${Math.round(info.progress * (parentW - 4))}px, 0, 0)`;
-    });
   }
 
-  let meridianTickerAdded = false;
-  function startMeridianIdle() {
+  let meridianIntervalStarted = false;
+  function startMeridianClock() {
     syncMeridianText();
-    if (meridianTickerAdded) return;
-    meridianTickerAdded = true;
+    if (meridianIntervalStarted) return;
+    meridianIntervalStarted = true;
 
-    let lastMinuteCheck = 0;
-    gsap.ticker.add((time) => {
-      if (document.hidden) return;
-      if (time - lastMinuteCheck > 20) {
-        lastMinuteCheck = time;
-        syncMeridianText();
-      }
-      if (prefersReducedMotion()) return;
-
-      const waves = document.querySelectorAll("[data-meridian-wave]");
-      for (const wave of waves) {
-        const track = wave.parentElement;
-        if (!track) continue;
-        const r = track.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) continue;
-        const span = Math.max(80, r.width - wave.offsetWidth);
-        const cycle = (Math.sin(time * 0.95) + 1) * 0.5;
-        wave.style.transform = `translate3d(${(cycle * span).toFixed(1)}px, 0, 0)`;
-      }
-
-      const pulses = document.querySelectorAll("[data-meridian-pulse]");
-      for (const dot of pulses) {
-        const s = 0.82 + (Math.sin(time * 1.9) + 1) * 0.16;
-        dot.style.transform = `scale(${s.toFixed(3)})`;
-      }
-
-      // Subtle architectural light-breath drift on Home full-bleed hero photograph (begins after first paint settles)
-      const heroImg = document.querySelector(".hero__media .hero__img");
-      if (heroImg && time > 2.8) {
-        const hr = heroImg.getBoundingClientRect();
-        if (hr.bottom > 0 && hr.top < window.innerHeight) {
-          const drift = (1 - Math.cos((time - 2.8) * 0.65)) * 0.5;
-          const sc = 1 + drift * 0.032;
-          const ty = -drift * 5;
-          heroImg.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
-        }
-      }
-    });
+    window.setInterval(() => {
+      if (!document.hidden) syncMeridianText();
+    }, 30000);
   }
 
-  /* --------------------------------------------------------------------------
-     3. Subtle Cursor Follower (Only on Real Interactive Targets)
-     -------------------------------------------------------------------------- */
+  /* 3. Subtle Cursor Follower (Only on Real Interactive Targets) */
   let cursorReady = false;
   function initCursor() {
     if (cursorReady || isTouch() || prefersReducedMotion()) return;
@@ -267,9 +221,7 @@
     follower.classList.add("is-ready");
   }
 
-  /* --------------------------------------------------------------------------
-     4. Shared Cross-Page Treatment Slip State
-     -------------------------------------------------------------------------- */
+  /* 4. Shared Cross-Page Treatment Slip State */
   const SLIP_KEY = "shinjoy-slip-v3";
   function readSlip() {
     try {
@@ -288,9 +240,7 @@
     }
   }
 
-  /* --------------------------------------------------------------------------
-     5. Reveals (Hero paints immediately for fast LCP; below-fold reveals cleanly)
-     -------------------------------------------------------------------------- */
+  /* 5. Reveals (Hero paints immediately for fast LCP; below-fold reveals cleanly) */
   let pageCtx = null;
   let pageCleanups = [];
 
@@ -413,9 +363,7 @@
     return () => offs.forEach((fn) => fn());
   }
 
-  /* --------------------------------------------------------------------------
-     6. Page Modules
-     -------------------------------------------------------------------------- */
+  /* 6. Page Modules */
 
   /* 6A. Compact 60fps Pinned Therapist Studio Filmstrip (#terapis) */
   function initTherapistFilmstrip(root) {
@@ -571,6 +519,8 @@
     const priceEl = resRoot.querySelector("[data-reservation-price]");
     const link = resRoot.querySelector("[data-reservation-link]");
     const dateInput = resRoot.querySelector("#reservation-date");
+    const dateWrap = dateInput?.closest(".date-field") || null;
+    const dateErrorEl = resRoot.querySelector("#reservation-date-error");
     const dateDisplay = resRoot.querySelector("[data-date-display]");
     const timeSelect = resRoot.querySelector("#reservation-time");
     const nameInput = resRoot.querySelector("#reservation-name");
@@ -683,12 +633,41 @@
       const duration = checked("duration", "60");
       const method = checked("method", "oil");
       const therapist = therapistSelect?.value || t.anyTherapist;
-      const date = dateInput?.value || defaultDateIso;
+      const rawDate = dateInput ? dateInput.value.trim() : defaultDateIso;
+      const isMissingDate = Boolean(dateInput) && !rawDate;
+      const isPastDate = Boolean(rawDate) && rawDate < nowInfo.todayIso;
+      const dateInvalid = isMissingDate || isPastDate;
+      const date = rawDate;
       const time = timeSelect?.value || defaultTimeStr;
       const name = nameInput?.value.trim() || "";
 
-      const isToday = date === nowInfo.todayIso;
-      const isTomorrow = date === nowInfo.tomorrowIso;
+      const isToday = Boolean(date) && date === nowInfo.todayIso;
+      const isTomorrow = Boolean(date) && date === nowInfo.tomorrowIso;
+
+      if (dateInput) {
+        dateInput.setAttribute("aria-invalid", String(dateInvalid));
+      }
+      if (dateWrap) {
+        dateWrap.classList.toggle("is-invalid", dateInvalid);
+      }
+      if (dateErrorEl) {
+        if (isMissingDate) {
+          dateErrorEl.textContent =
+            lang === "en"
+              ? "Choose a visit date before sending your slip on WhatsApp."
+              : "Pilih tanggal kunjungan terlebih dahulu sebelum mengirim ke WhatsApp.";
+          dateErrorEl.hidden = false;
+        } else if (isPastDate) {
+          dateErrorEl.textContent =
+            lang === "en"
+              ? "The chosen date is in the past. Pick today or an upcoming date."
+              : "Tanggal yang dipilih sudah lewat. Pilih hari ini atau tanggal mendatang.";
+          dateErrorEl.hidden = false;
+        } else {
+          dateErrorEl.textContent = "";
+          dateErrorEl.hidden = true;
+        }
+      }
 
       writeSlip({
         pkg,
@@ -704,7 +683,11 @@
         heroPriceEl.textContent = formatRp(DATA.PRICES[pkg]["60"]);
       }
       if (dateDisplay) {
-        dateDisplay.textContent = formatShortDate(date, t.locale);
+        dateDisplay.textContent = isMissingDate
+          ? lang === "en"
+            ? "Select date"
+            : "Pilih tanggal"
+          : formatShortDate(date, t.locale);
       }
 
       if (heroWindowEl) {
@@ -760,45 +743,19 @@
         }
       });
 
-      // Position booking pin along the live Malang meridian track and sync slot readout
-      const selH = parseInt((time || "10:00").split(":")[0], 10);
-      const bookProg = Math.max(
-        0,
-        Math.min(1, (selH - DATA.HOURS.open) / (DATA.HOURS.close - DATA.HOURS.open)),
-      );
-      document.querySelectorAll("[data-meridian-booking]").forEach((el) => {
-        const parentW = el.parentElement?.clientWidth || 210;
-        el.style.transform = `translate3d(${Math.round(bookProg * (parentW - 5))}px, 0, 0)`;
-      });
-      const homePhase = root.querySelector(".hero [data-meridian-phase]");
-      if (homePhase) {
-        homePhase.dataset.slotSynced = "true";
-        const base =
-          lang === "en"
-            ? nowInfo.isOpen
-              ? "Open until 21:00"
-              : "Opens 09:00 WIB"
-            : nowInfo.isOpen
-              ? "Buka hingga 21.00"
-              : "Buka pukul 09.00 WIB";
-        const slotCue =
-          lang === "en"
-            ? `Selected ${isToday ? "today" : isTomorrow ? "tomorrow" : formatShortDate(date, t.locale)} ${time} WIB`
-            : `Pilihan ${isToday ? "hari ini" : isTomorrow ? "besok" : formatShortDate(date, t.locale)} ${time} WIB`;
-        homePhase.textContent = `${base} · ${slotCue}`;
-      }
-
       if (summary) {
         summary.textContent = "";
+        const scheduleVal = date
+          ? [formatDate(date, t.locale), `${time} WIB`].filter(Boolean).join(" · ")
+          : lang === "en"
+            ? `Choose a date · ${time} WIB`
+            : `Pilih tanggal · ${time} WIB`;
         const rows = [
           [t.labels.pkg, DATA.PACKAGE_NAMES[pkg]],
           [t.labels.dur, t.duration[duration]],
           [t.labels.method, t.method[method]],
           [t.labels.therapist, therapist],
-          [
-            t.labels.schedule,
-            [formatDate(date, t.locale), `${time} WIB`].filter(Boolean).join(" · "),
-          ],
+          [t.labels.schedule, scheduleVal],
         ];
         for (const [k, v] of rows) {
           const row = document.createElement("div");
@@ -813,6 +770,8 @@
       }
 
       if (link) {
+        if (dateInvalid) link.setAttribute("aria-disabled", "true");
+        else link.removeAttribute("aria-disabled");
         const lines = [
           t.greeting,
           "",
@@ -883,8 +842,20 @@
       scrollToHash("#reservasi");
     };
 
+    const onSubmitClick = (e) => {
+      if (!dateInput) return;
+      const val = dateInput.value.trim();
+      const nowInfo = getMalangTime();
+      if (!val || val < nowInfo.todayIso) {
+        e.preventDefault();
+        update();
+        dateInput.focus();
+      }
+    };
+
     resRoot.addEventListener("input", update);
     resRoot.addEventListener("change", update);
+    link?.addEventListener("click", onSubmitClick);
     heroCounter?.addEventListener("click", onHeroClick);
     root.addEventListener("click", onSelectPkgCard);
     document.addEventListener("shinjoy:langchange", update);
@@ -893,6 +864,7 @@
     return () => {
       resRoot.removeEventListener("input", update);
       resRoot.removeEventListener("change", update);
+      link?.removeEventListener("click", onSubmitClick);
       heroCounter?.removeEventListener("click", onHeroClick);
       root.removeEventListener("click", onSelectPkgCard);
       document.removeEventListener("shinjoy:langchange", update);
@@ -1112,8 +1084,10 @@
     const topicSel = form.querySelector("#contact-topic");
     const nameIn = form.querySelector("#contact-name");
     const msgIn = form.querySelector("#contact-message");
+    const msgErrorEl = form.querySelector("#contact-message-error");
     const previewEl = root.querySelector("[data-contact-preview]");
     const waLink = root.querySelector("[data-contact-wa]");
+    let showEmptyError = false;
 
     const TOPICS = {
       id: {
@@ -1130,12 +1104,32 @@
       },
     };
 
+    function syncValidation(lang, body) {
+      if (body) showEmptyError = false;
+      const invalid = showEmptyError && !body;
+      if (msgIn) msgIn.setAttribute("aria-invalid", String(invalid));
+      if (msgErrorEl) {
+        if (invalid) {
+          msgErrorEl.textContent =
+            lang === "en"
+              ? "Write a short note or preferred visit time before opening WhatsApp."
+              : "Tulis pesan singkat atau jam kunjungan yang diinginkan sebelum membuka WhatsApp.";
+          msgErrorEl.hidden = false;
+        } else {
+          msgErrorEl.textContent = "";
+          msgErrorEl.hidden = true;
+        }
+      }
+    }
+
     function update() {
       const lang = window.ShinJoyI18n?.getLang() || "id";
       const key = topicSel?.value || "availability";
       const topic = TOPICS[lang]?.[key] || TOPICS.id[key];
       const name = nameIn?.value.trim() || "";
       const body = msgIn?.value.trim() || "";
+
+      syncValidation(lang, body);
 
       const lines =
         lang === "en"
@@ -1152,21 +1146,31 @@
       }
     }
 
+    const onWaClick = (e) => {
+      if (!msgIn) return;
+      if (!msgIn.value.trim()) {
+        e.preventDefault();
+        showEmptyError = true;
+        update();
+        msgIn.focus();
+      }
+    };
+
     form.addEventListener("input", update);
     form.addEventListener("change", update);
+    waLink?.addEventListener("click", onWaClick);
     document.addEventListener("shinjoy:langchange", update);
     update();
 
     return () => {
       form.removeEventListener("input", update);
       form.removeEventListener("change", update);
+      waLink?.removeEventListener("click", onWaClick);
       document.removeEventListener("shinjoy:langchange", update);
     };
   }
 
-  /* --------------------------------------------------------------------------
-     7. Accessible Full-Screen Mobile Menu Overlay (Focus Trap + Escape)
-     -------------------------------------------------------------------------- */
+  /* 7. Accessible Full-Screen Mobile Menu Overlay (Focus Trap + Escape) */
   function initMobileMenu() {
     const toggleBtn = document.querySelector("[data-menu-toggle]");
     const overlay = document.getElementById("mobile-menu");
@@ -1250,9 +1254,7 @@
     window.__closeMobileMenu = () => closeMenu(false);
   }
 
-  /* --------------------------------------------------------------------------
-     8. Page Mount / Teardown
-     -------------------------------------------------------------------------- */
+  /* 8. Page Mount / Teardown */
   function cleanupPage() {
     pageCleanups.splice(0).forEach((fn) => {
       try {
@@ -1285,9 +1287,7 @@
     return intro;
   }
 
-  /* --------------------------------------------------------------------------
-     9. Continuous Linen Room-Curtain PJAX Transitions (404-safe!)
-     -------------------------------------------------------------------------- */
+  /* 9. Continuous Linen Room-Curtain PJAX Transitions (404-safe) */
   const ROOM_LABELS = {
     index: { id: "Beranda", en: "Sanctuary" },
     "services.html": { id: "Layanan & harga", en: "Services & prices" },
@@ -1578,16 +1578,14 @@
     });
   }
 
-  /* --------------------------------------------------------------------------
-     10. Boot
-     -------------------------------------------------------------------------- */
+  /* 10. Boot */
   function boot() {
     syncFlags();
     initScroll();
     initCursor();
     initMobileMenu();
     initRouter();
-    startMeridianIdle();
+    startMeridianClock();
     document.addEventListener("shinjoy:langchange", syncMeridianText);
 
     const intro = mountPage(false);

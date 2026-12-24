@@ -1,4 +1,4 @@
-/* Shin Joy Spa — Bilingual ID / EN switcher (PJAX-safe)
+/* Shin Joy Spa - Bilingual ID / EN switcher (PJAX-safe)
    Indonesian lives directly in static HTML as the primary source of truth.
    When EN is chosen (via toggle, ?lang=en, or localStorage), strings swap live
    including after PJAX route transitions. */
@@ -318,7 +318,7 @@
     /* 404 page */
     "err404.title": "Page not found | Shin Joy Spa",
     "err404.desc":
-      "The room or page you requested is not available. Return to Shin Joy Spa Malang home or explore our massage services.",
+      "The room or page you requested is not available. Return to Shin Joy Spa Malang home or compare Nezuko and Nezuko VIP packages.",
     "err404.h1": "This room is currently empty",
     "err404.lead":
       "The link may have moved or expired. Return to the main sanctuary to browse our therapists, compare packages, or check Malang hours.",
