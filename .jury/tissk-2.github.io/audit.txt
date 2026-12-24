@@ -1,0 +1,7 @@
+FAIL  site                          og:image https://shinjoyspa.com/assets/og.png does not load (create a 1200x630 image)
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+
+5 pages crawled from https://tissk-2.github.io/ShinJoy-Spa-Static/
+heaviest page /ShinJoy-Spa-Static/: ~607 KB | html 8 | JS 75 (gz) | CSS 11 (gz) | fonts 124 | images 388
+1 FAIL, 2 WARN

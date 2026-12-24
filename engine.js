@@ -572,9 +572,18 @@
     const heroDayBtns = heroCounter
       ? Array.from(heroCounter.querySelectorAll("[data-hero-day]"))
       : [];
+    const heroTodayClosed = heroCounter?.querySelector("[data-hero-today-closed]") || null;
     const heroTimeBtns = heroCounter
       ? Array.from(heroCounter.querySelectorAll("[data-hero-time]"))
       : [];
+    const heroTimePastMap = new Map(
+      heroCounter
+        ? Array.from(heroCounter.querySelectorAll("[data-hero-time-past]")).map((el) => [
+            el.dataset.heroTimePast,
+            el,
+          ])
+        : [],
+    );
 
     const pad = (n) => String(n).padStart(2, "0");
     const malang = getMalangTime();
@@ -705,29 +714,37 @@
         b.setAttribute("aria-pressed", String(b.dataset.heroPkg === pkg)),
       );
       const hasTodaySlot = QUICK_HOURS.some((h) => h > nowInfo.frac);
+      if (heroTodayClosed) {
+        heroTodayClosed.hidden = hasTodaySlot;
+      }
       heroDayBtns.forEach((b) => {
         const key = b.dataset.heroDay;
         const pressed = key === "today" ? isToday : isTomorrow;
         b.setAttribute("aria-pressed", String(pressed));
         if (key === "today") {
+          b.hidden = !hasTodaySlot;
           b.disabled = !hasTodaySlot;
           b.setAttribute("aria-disabled", String(!hasTodaySlot));
         }
       });
       heroTimeBtns.forEach((b) => {
-        const slotH = parseInt((b.dataset.heroTime || "10").split(":")[0], 10);
+        const slotKey = b.dataset.heroTime || "10:00";
+        const slotH = parseInt(slotKey.split(":")[0], 10);
         const passed = isToday && slotH <= nowInfo.frac;
+        const pastBadge = heroTimePastMap.get(slotKey);
+        const pastTitle =
+          lang === "en"
+            ? "Passed for today, switch to Tomorrow above"
+            : "Sudah lewat hari ini, pilih Besok di atas";
         b.classList.toggle("is-past", passed);
+        b.hidden = passed;
         b.disabled = passed;
         b.setAttribute("aria-disabled", String(passed));
-        b.setAttribute("aria-pressed", String(!passed && b.dataset.heroTime === time));
-        if (passed) {
-          b.title =
-            lang === "en"
-              ? "Passed for today, switch to Tomorrow above"
-              : "Sudah lewat hari ini, pilih Besok di atas";
-        } else {
-          b.removeAttribute("title");
+        b.setAttribute("aria-pressed", String(!passed && slotKey === time));
+        if (pastBadge) {
+          pastBadge.hidden = !passed;
+          if (passed) pastBadge.title = pastTitle;
+          else pastBadge.removeAttribute("title");
         }
       });
 
@@ -1003,7 +1020,24 @@
     document.addEventListener("shinjoy:langchange", onLang);
     updateStage(rows[0], false);
 
+    // Warm mobile roster thumbnails cleanly after hero LCP paints so scrolling never hits blank tiles
+    let warmTimer = null;
+    if (window.matchMedia("(max-width: 980px)").matches) {
+      const warmThumbs = () => {
+        list.querySelectorAll(".roster-row__thumb[loading='lazy']").forEach((thumb) => {
+          try {
+            thumb.fetchPriority = "low";
+          } catch {}
+          thumb.loading = "eager";
+        });
+      };
+      warmTimer = window.setTimeout(() => {
+        waitForHeroImage(root, 1200).finally(warmThumbs);
+      }, 280);
+    }
+
     return () => {
+      if (warmTimer) window.clearTimeout(warmTimer);
       rows.forEach((a) => {
         a.removeEventListener("pointerenter", onEnter);
         a.removeEventListener("focus", onEnter);
@@ -1348,6 +1382,24 @@
       .then(() => {});
   }
 
+  function waitForHeroImage(root, timeoutMs = 700) {
+    const img = root?.querySelector(
+      '.hero__img, .about-hero__banner img, .contact-hero__frame img, img[fetchpriority="high"]',
+    );
+    if (!img) return Promise.resolve();
+    const decodeImg = () =>
+      typeof img.decode === "function" ? img.decode().catch(() => {}) : Promise.resolve();
+    const settled =
+      img.complete && img.naturalWidth > 0
+        ? decodeImg()
+        : new Promise((resolve) => {
+            const done = () => decodeImg().finally(resolve);
+            img.addEventListener("load", done, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          });
+    return Promise.race([settled, new Promise((resolve) => window.setTimeout(resolve, timeoutMs))]);
+  }
+
   function playEnter() {
     const curtain = document.getElementById("curtain");
     const panel = curtain?.querySelector(".curtain__panel");
@@ -1433,6 +1485,7 @@
       const intro = mountPage(false);
       intro?.play();
       if (transition) {
+        await waitForHeroImage(document.getElementById("main-content"), 700);
         await playEnter();
       }
       startScroll();

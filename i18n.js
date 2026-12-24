@@ -57,6 +57,8 @@
     "sessionBar.from": "60 minutes from",
     "sessionBar.pkgLabel": "Package",
     "sessionBar.timeLabel": "Start time (WIB)",
+    "sessionBar.dayGroupLabel": "Choose session day",
+    "sessionBar.closedToday": "Closed today",
     "sessionBar.today": "Today",
     "sessionBar.tomorrow": "Tomorrow",
     "sessionBar.cta": "Set duration & therapist",

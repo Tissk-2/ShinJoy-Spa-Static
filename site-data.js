@@ -2,11 +2,11 @@
    Placeholders to replace before production launch:
    - WA_NUMBER ("6281234567890") & WA_DISPLAY ("+62 812-3456-7890")
    - INSTAGRAM ("@shinjoyspa")
-   - SITE_URL ("https://shinjoyspa.com")
+   - SITE_URL ("https://tissk-2.github.io/ShinJoy-Spa-Static") — update to custom domain when live
    - Therapist studio stand-in portraits (assets/therapists/*.webp) & specialties
 */
 window.ShinJoyData = {
-  SITE_URL: "https://shinjoyspa.com",
+  SITE_URL: "https://tissk-2.github.io/ShinJoy-Spa-Static",
   WA_NUMBER: "6281234567890",
   WA_DISPLAY: "+62 812-3456-7890",
   INSTAGRAM: "@shinjoyspa",

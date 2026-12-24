@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shinjoyspa.com/sitemap.xml
+Sitemap: https://tissk-2.github.io/ShinJoy-Spa-Static/sitemap.xml
