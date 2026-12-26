@@ -25,22 +25,26 @@
     "footer.title2": "Rooms",
     "footer.body":
       "Traditional Javanese and Thai massage in Malang, handled by our fourteen therapists every day.",
-    "footer.hoursShort": "Daily, 09:00 to 21:00 WIB",
+    "footer.addrLine1": "Jl. Terusan Batu Bara No. 12, 2nd Floor",
+    "footer.hoursShort": "Daily, 10:30 to 22:00 WIB",
     "footer.backTop": "Back to top",
-    "footer.copyWaAria": "Copy WhatsApp number 0811-3331-232",
+    "footer.copyWa1Aria": "Copy WhatsApp number 0877-7789-2888 Admin 1",
+    "footer.copyWa2Aria": "Copy WhatsApp number 0811-3331-232 Admin 2",
+    "wa.admin1": "Admin 1",
+    "wa.admin2": "Admin 2",
     "footer.maps": "Google Maps",
     "footer.copyright": "© 2026 Shin Joy Spa Malang",
 
     /* Live meridian */
     "meridian.place": "Malang",
-    "meridian.open": "Open now, 09:00 to 21:00",
-    "meridian.last": "Final session window (last start 20:00)",
-    "meridian.closed": "Closed for today, opens 09:00 WIB",
+    "meridian.open": "Open now, 10:30 to 22:00",
+    "meridian.last": "Final session window (last start 21:00)",
+    "meridian.closed": "Closed for today, opens 10:30 WIB",
 
     /* Home metadata & hero */
     "index.title": "Shin Joy Spa | Traditional & Thai Massage in Malang",
     "index.desc":
-      "Traditional and Thai massage at Jl. Terusan Batu Bara No. 12, Malang. Open daily 09:00 to 21:00 WIB. Compare Nezuko packages and book via WhatsApp.",
+      "Traditional and Thai massage at Jl. Terusan Batu Bara No. 12, 2nd Floor, Malang. Open daily 10:30 to 22:00 WIB. Compare Nezuko packages and book via WhatsApp.",
     "hero.place": "Malang",
     "hero.title": "Traditional and Thai massage, unhurried",
     "hero.lead":
@@ -80,7 +84,7 @@
     "ritual.fact1Label": "Therapists",
     "ritual.fact1Val": "14 therapists",
     "ritual.fact2Label": "Daily hours",
-    "ritual.fact2Val": "09:00 · 21:00",
+    "ritual.fact2Val": "10:30 · 22:00",
     "ritual.fact3Label": "Technique",
     "ritual.fact3Val": "Warm oil or dry",
 
@@ -151,17 +155,21 @@
     "services.vipF3": "Private room with a personal soaking bathtub",
     "services.chooseNezuko": "Select Nezuko",
     "services.chooseVip": "Select Nezuko VIP",
+    "services.extTitle": "Extra time",
+    "services.extNote": "Available for both Nezuko and Nezuko VIP",
+    "services.extRegular": "+60 min (1 therapist)",
+    "services.extDouble": "+30 min (2 therapists)",
     "dur.60": "60 minutes",
     "dur.90": "90 minutes",
     "dur.120": "120 minutes",
     "dur.60two": "60 minutes, 2 therapists",
     "info.location": "Address",
-    "info.locationValue": "Jl. Terusan Batu Bara No. 12, Kota Malang",
+    "info.locationValue": "Jl. Terusan Batu Bara No. 12, 2nd Floor, Kota Malang",
     "info.map": "Open map",
     "info.hours": "Hours",
-    "info.hoursValue": "Daily, 09:00 to 21:00 WIB",
+    "info.hoursValue": "Daily, 10:30 to 22:00 WIB",
     "info.booking": "WhatsApp booking",
-    "info.bookingLink": "0811-3331-232 · Contact & directions",
+    "info.bookingLink": "0877-7789-2888 · Contact & directions",
 
     /* Reservation builder & live slip */
     "res.title": "Book your session",
@@ -243,16 +251,31 @@
       "Choose warm oil or dry Thai pressure before your session starts at the same catalogue rate.",
     "aboutPage.p3Title": "Calm evening sessions",
     "aboutPage.p3Desc":
-      "The final start time is 20:00 WIB so even an evening sixty-minute session finishes calmly before 21:00.",
+      "The final start time is 21:00 WIB so even an evening sixty-minute session finishes calmly before 22:00.",
     "aboutPage.approachP1":
       "Instead of listing thirty confusing treatments, we focus on two packages combining traditional Javanese strokes and Thai stretching so every therapist masters pressure and pacing.",
     "aboutPage.approachP2":
       "Before we start, your therapist checks your oil preference, sensitive spots, and comfortable pressure depth.",
+    "aboutPage.tourEyebrow": "Room preview · 2nd Floor",
+    "aboutPage.tourTitle": "Inside our second-floor VIP room",
+    "aboutPage.tourText":
+      "Our Nezuko VIP room sits on the second floor with warm plaster walls, soft lighting, and a private soaking bathtub. Play the short walkthrough to see the actual room before choosing a package.",
+    "aboutPage.tourVideoAria": "Walkthrough video of Shin Joy Spa second-floor VIP room in Malang",
+    "aboutPage.tourCaption":
+      "Real walkthrough of the VIP room and soaking bathtub at Jl. Terusan Batu Bara No. 12, 2nd Floor.",
+    "aboutPage.tourFact1Label": "Package",
+    "aboutPage.tourFact1Val": "Nezuko VIP (from Rp299,000)",
+    "aboutPage.tourFact2Label": "Location",
+    "aboutPage.tourFact2Val": "2nd Floor, Jl. Terusan Batu Bara No. 12",
+    "aboutPage.tourFact3Label": "Extra time",
+    "aboutPage.tourFact3Val": "Rp100,000 (+60 min · +30 min 2 therapists)",
+    "aboutPage.tourCta": "Book Nezuko VIP",
+    "aboutPage.tourLink": "Compare Nezuko & VIP",
     "aboutPage.visitTitle": "How a visit works",
     "aboutPage.visitLede": "Three simple steps from your WhatsApp message to the end of your session.",
     "aboutPage.step1Title": "Send your booking on WhatsApp",
     "aboutPage.step1Text":
-      "Pick your package, duration, preferred therapist if you have one, and start time. Our team confirms room availability at Jl. Terusan Batu Bara No. 12, Malang.",
+      "Pick your package, duration, preferred therapist if you have one, and start time. Our team confirms room availability at Jl. Terusan Batu Bara No. 12, 2nd Floor, Malang.",
     "aboutPage.step2Title": "Set oil and pressure",
     "aboutPage.step2Text":
       "Once in the room, tell your therapist whether you prefer warm oil or dry Thai pressure, light or firmer depth, and any tight areas.",
@@ -278,16 +301,16 @@
       "Direct answers on WhatsApp booking, packages, therapists, and daily hours in Malang.",
     "faqPage.expandAll": "Expand all",
     "faqPage.collapseAll": "Collapse all",
-    "faqPage.asideTitle": "Daily 09:00 to 21:00 WIB",
+    "faqPage.asideTitle": "Daily 10:30 to 22:00 WIB",
     "faqPage.asideText":
-      "Last start time is 20:00 WIB. Message our team on WhatsApp to check same-day room availability.",
+      "Last start time is 21:00 WIB. Message our team on WhatsApp to check same-day room availability.",
     "faqPage.groupBooking": "Booking & schedule",
     "faqPage.q1": "How do I book an appointment?",
     "faqPage.a1":
       "Choose your package, duration, oil preference, therapist, date, and start time on the home page. Tapping Send opens WhatsApp with your details filled in, and our team confirms availability directly.",
     "faqPage.q2": "What are your opening hours and last start time?",
     "faqPage.a2":
-      "We open daily from 09:00 to 21:00 WIB. The latest session starts at 20:00 WIB so your treatment finishes comfortably before closing.",
+      "We open daily from 10:30 to 22:00 WIB. The latest session starts at 21:00 WIB so your treatment finishes comfortably before closing.",
     "faqPage.q3": "Can I change or reschedule my slot?",
     "faqPage.a3":
       "Yes. Reply in the same WhatsApp chat and our team will move your booking to another available time.",
@@ -301,13 +324,16 @@
     "faqPage.q6": "What happens during the 60 minutes, 2 therapists session?",
     "faqPage.a6":
       "Two therapists work side by side in synchronized rhythm for sixty minutes so both sides of your body are worked at once.",
+    "faqPage.q6b": "Can I add extra time to my session?",
+    "faqPage.a6b":
+      "Yes, subject to room availability. Extra time is Rp100,000 for an additional 60 minutes (1 therapist) or 30 minutes (2 therapists), applicable to both Nezuko and Nezuko VIP.",
     "faqPage.groupTherapists": "Therapists & location",
     "faqPage.q7": "Can I request a specific therapist?",
     "faqPage.a7":
       "Yes. Pick any of our fourteen therapists from the home gallery, the full roster on About, or the booking form. You can also choose Any available therapist for a match from our team.",
     "faqPage.q8": "Where is the exact address and how does payment work?",
     "faqPage.a8":
-      "Shin Joy Spa is at Jl. Terusan Batu Bara No. 12, Kota Malang. Final total and payment methods are shared by our team when confirming your booking on WhatsApp.",
+      "Shin Joy Spa is at Jl. Terusan Batu Bara No. 12, 2nd Floor, Kota Malang. Final total and payment methods are shared by our team when confirming your booking on WhatsApp.",
     "faqPage.closingTitle": "Still have a question?",
     "faqPage.closingPrimary": "Chat on WhatsApp",
     "faqPage.closingSecondary": "Contact details",
@@ -315,29 +341,29 @@
     /* Contact page */
     "contactPage.title": "Contact & Hours | Shin Joy Spa Malang",
     "contactPage.desc":
-      "Message Shin Joy Spa in Malang on WhatsApp, check daily hours from 09:00 to 21:00 WIB, and draft a quick inquiry.",
+      "Message Shin Joy Spa in Malang on WhatsApp, check daily hours from 10:30 to 22:00 WIB, and draft a quick inquiry.",
     "contactPage.h1": "Contact & location",
     "contactPage.lead":
-      "Message our team on WhatsApp at 0811-3331-232 to check same-day rooms, ask about packages, or get directions to Jl. Terusan Batu Bara No. 12, Malang.",
+      "Message Admin 1 on WhatsApp at 0877-7789-2888 (or Admin 2 at 0811-3331-232) to check same-day rooms, ask about packages, or get directions to Jl. Terusan Batu Bara No. 12, 2nd Floor, Malang.",
     "contactPage.cta": "Chat on WhatsApp",
     "contactPage.ctaBuild": "Open booking form",
     "contactPage.photoAlt":
       "Exterior volcanic basalt stepping stones through Malang ferns leading toward a pale limestone spa doorway",
     "contactPage.detailsTitle": "Direct details",
-    "contactPage.waNote": "Main channel for bookings and same-day room availability.",
+    "contactPage.waNote": "Two official WhatsApp admins for bookings and same-day room availability.",
     "contactPage.igLabel": "Instagram",
     "contactPage.igNote": "Schedule updates and notes from Malang.",
     "contactPage.hoursLabel": "Opening hours",
-    "contactPage.hoursNote": "Last booking start is 20:00 WIB.",
+    "contactPage.hoursNote": "Last booking start is 21:00 WIB.",
     "contactPage.locLabel": "Address",
-    "contactPage.locNote": "Open daily from 09:00 to 21:00 WIB in Kota Malang.",
+    "contactPage.locNote": "2nd Floor, open daily from 10:30 to 22:00 WIB in Kota Malang.",
     "contactPage.formTitle": "Write a quick message",
     "contactPage.formLede":
       "Write a short note and preview the text before opening WhatsApp.",
     "contactPage.topicLabel": "Topic",
     "contactPage.topicAvailability": "Check room availability today",
     "contactPage.topicPackage": "Ask about Nezuko & Nezuko VIP",
-    "contactPage.topicDirections": "Directions to Jl. Terusan Batu Bara No. 12",
+    "contactPage.topicDirections": "Directions to Jl. Terusan Batu Bara No. 12, 2nd Floor",
     "contactPage.topicOther": "Other question",
     "contactPage.nameLabel": "Name (optional)",
     "contactPage.namePlaceholder": "Your name",

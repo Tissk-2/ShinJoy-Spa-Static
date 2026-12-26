@@ -163,7 +163,7 @@
       const close = DATA.HOURS.close;
       const progress = Math.max(0, Math.min(1, (frac - open) / (close - open)));
       const isOpen = frac >= open && frac < close;
-      const isLast = frac >= 19 && frac < close;
+      const isLast = frac >= 20 && frac < close;
       const pad2 = (n) => String(n).padStart(2, "0");
       const todayIso = `${year}-${pad2(month)}-${pad2(day)}`;
       const tmr = new Date(Date.UTC(year, month - 1, day + 1));
@@ -181,12 +181,12 @@
       };
     } catch {
       return {
-        h: 10,
+        h: 11,
         m: 0,
-        frac: 10,
+        frac: 11,
         todayIso: "2026-12-23",
         tomorrowIso: "2026-12-24",
-        clock: "10.00 WIB",
+        clock: "11.00 WIB",
         progress: 0.25,
         isOpen: true,
         isLast: false,
@@ -194,19 +194,26 @@
     }
   }
 
+  function parseSlotFrac(slotStr) {
+    const [hh, mm] = String(slotStr || "10:30")
+      .split(":")
+      .map((v) => parseInt(v, 10) || 0);
+    return hh + mm / 60;
+  }
+
   function syncMeridianText() {
     const info = getMalangTime();
     const lang = window.ShinJoyI18n?.getLang() || "id";
     const phaseId = info.isLast
-      ? "Sesi terakhir dimulai pukul 20.00"
+      ? "Sesi terakhir dimulai pukul 21.00"
       : info.isOpen
-        ? "Buka hari ini, 09.00 hingga 21.00"
-        : "Tutup sementara, buka pukul 09.00 WIB";
+        ? "Buka hari ini, 10.30 hingga 22.00"
+        : "Tutup sementara, buka pukul 10.30 WIB";
     const phaseEn = info.isLast
-      ? "Final session window (last start 20:00)"
+      ? "Final session window (last start 21:00)"
       : info.isOpen
-        ? "Open now, 09:00 to 21:00"
-        : "Closed for today, opens 09:00 WIB";
+        ? "Open now, 10:30 to 22:00"
+        : "Closed for today, opens 10:30 WIB";
 
     document.querySelectorAll("[data-meridian-clock]").forEach((el) => {
       el.textContent = info.clock;
@@ -546,7 +553,8 @@
     const warmPhotos = () => {
       if (photosWarmed) return;
       photosWarmed = true;
-      slides.forEach((s) => {
+      const targets = mode === "touch-rail" ? slides.slice(0, 4) : slides;
+      targets.forEach((s) => {
         const img = s.querySelector(".team__photo");
         if (!img) return;
         img.loading = "eager";
@@ -1098,7 +1106,7 @@
     const motionOk = !prefersReducedMotion();
     const choiceGroups = Array.from(resRoot.querySelectorAll(".reservation__choices"));
     const therapistList = DATA.THERAPISTS || [];
-    const therapistPhotos = new Map(therapistList.map((th) => [th.name, th.photo]));
+    const therapistPhotos = new Map(therapistList.map((th) => [th.name, th.thumb || th.photo]));
     const rowMap = new Map();
     const stampTimers = new Map();
     const slipOffs = [];
@@ -1552,7 +1560,7 @@
               value: th.name,
               name: th.name,
               spec: lang === "en" ? th.specEn : th.specId,
-              photo: th.photo,
+              photo: th.thumb || th.photo,
             })),
           ];
 
@@ -1686,8 +1694,8 @@
           const selected = opt.dataset.value === curVal;
           opt.setAttribute("aria-selected", String(selected));
           if (kind === "time") {
-            const slotH = parseInt((opt.dataset.value || "10:00").split(":")[0], 10);
-            opt.classList.toggle("is-past", Boolean(isToday && slotH <= nowInfo.frac));
+            const slotVal = parseSlotFrac(opt.dataset.value || "10:30");
+            opt.classList.toggle("is-past", Boolean(isToday && slotVal <= nowInfo.frac));
           }
         }
       };
@@ -2430,10 +2438,24 @@
 
     const pad = (n) => String(n).padStart(2, "0");
     const malang = getMalangTime();
-    const QUICK_HOURS = [10, 12, 14, 16, 18, 20];
-    const nextQuickHour = QUICK_HOURS.find((h) => h > malang.frac);
-    const defaultDateIso = nextQuickHour ? malang.todayIso : malang.tomorrowIso;
-    const defaultTimeStr = `${pad(nextQuickHour || 10)}:00`;
+    const TIME_SLOTS = [
+      "10:30",
+      "11:00",
+      "12:00",
+      "13:00",
+      "14:00",
+      "15:00",
+      "16:00",
+      "17:00",
+      "18:00",
+      "19:00",
+      "20:00",
+      "21:00",
+    ];
+    const QUICK_HOURS = [11, 13, 15, 17, 19, 21];
+    const nextSlot = TIME_SLOTS.find((s) => parseSlotFrac(s) > malang.frac);
+    const defaultDateIso = nextSlot ? malang.todayIso : malang.tomorrowIso;
+    const defaultTimeStr = nextSlot || "10:30";
 
     if (dateInput) {
       dateInput.min = malang.todayIso;
@@ -2441,12 +2463,12 @@
     }
 
     if (timeSelect && !timeSelect.options.length) {
-      for (let h = DATA.HOURS.open; h <= DATA.HOURS.lastStart; h += 1) {
+      TIME_SLOTS.forEach((slot) => {
         const opt = document.createElement("option");
-        opt.value = `${pad(h)}:00`;
-        opt.textContent = `${pad(h)}:00 WIB`;
+        opt.value = slot;
+        opt.textContent = `${slot} WIB`;
         timeSelect.append(opt);
-      }
+      });
       timeSelect.value = defaultTimeStr;
     }
 
@@ -2665,7 +2687,7 @@
       heroPkgBtns.forEach((b) =>
         b.setAttribute("aria-pressed", String(b.dataset.heroPkg === pkg)),
       );
-      const hasTodaySlot = QUICK_HOURS.some((h) => h > nowInfo.frac);
+      const hasTodaySlot = TIME_SLOTS.some((s) => parseSlotFrac(s) > nowInfo.frac);
       if (heroTodayClosed) {
         heroTodayClosed.hidden = hasTodaySlot;
       }
@@ -2680,9 +2702,8 @@
         }
       });
       heroTimeBtns.forEach((b) => {
-        const slotKey = b.dataset.heroTime || "10:00";
-        const slotH = parseInt(slotKey.split(":")[0], 10);
-        const passed = isToday && slotH <= nowInfo.frac;
+        const slotKey = b.dataset.heroTime || "10:30";
+        const passed = isToday && parseSlotFrac(slotKey) <= nowInfo.frac;
         const pastBadge = heroTimePastMap.get(slotKey);
         const pastTitle =
           lang === "en"
@@ -2840,12 +2861,12 @@
         const key = dayBtn.dataset.heroDay;
         if (key === "tomorrow") {
           dateInput.value = nowInfo.tomorrowIso;
-          if (timeSelect) timeSelect.value = "10:00";
+          if (timeSelect) timeSelect.value = "10:30";
         } else if (key === "today") {
-          const nextH = QUICK_HOURS.find((h) => h > nowInfo.frac);
-          if (nextH) {
+          const nextS = TIME_SLOTS.find((s) => parseSlotFrac(s) > nowInfo.frac);
+          if (nextS) {
             dateInput.value = nowInfo.todayIso;
-            if (timeSelect) timeSelect.value = `${pad(nextH)}:00`;
+            if (timeSelect) timeSelect.value = nextS;
           }
         }
         update();
@@ -3756,13 +3777,13 @@
       id: {
         availability: "Cek ruang kosong hari ini",
         package: "Tanya paket Nezuko & Nezuko VIP",
-        directions: "Tanya lokasi Jl. Terusan Batu Bara No. 12",
+        directions: "Tanya lokasi Jl. Terusan Batu Bara No. 12, Lantai 2",
         other: "Pertanyaan lain",
       },
       en: {
         availability: "Check room availability today",
         package: "Ask about Nezuko & Nezuko VIP",
-        directions: "Directions to Jl. Terusan Batu Bara No. 12",
+        directions: "Directions to Jl. Terusan Batu Bara No. 12, 2nd Floor",
         other: "Other question",
       },
     };

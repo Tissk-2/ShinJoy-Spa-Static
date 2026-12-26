@@ -1,21 +1,28 @@
 /* Shin Joy Spa - Single Source of Truth (Catalogue, Therapists, Details)
    Notes:
-   - WA_NUMBER ("628113331232") & WA_DISPLAY ("+62 811-3331-232")
-   - ADDRESS ("Jl. Terusan Batu Bara No. 12, Kota Malang")
+   - WA_NUMBER ("6287777892888") & WA_DISPLAY ("+62 877-7789-2888") (Admin 1)
+   - WA_ADMIN2_NUMBER ("628113331232") & WA_ADMIN2_DISPLAY ("+62 811-3331-232") (Admin 2)
+   - ADDRESS ("Jl. Terusan Batu Bara No. 12, Lantai 2, Kota Malang")
    - INSTAGRAM ("@shinjoyspa")
    - SITE_URL ("https://tissk-2.github.io/ShinJoy-Spa-Static") - update to custom domain when live
    - Therapist studio stand-in portraits (assets/therapists/*.webp) & specialties
 */
 window.ShinJoyData = {
   SITE_URL: "https://tissk-2.github.io/ShinJoy-Spa-Static",
-  WA_NUMBER: "628113331232",
-  WA_DISPLAY: "+62 811-3331-232",
-  ADDRESS: "Jl. Terusan Batu Bara No. 12, Kota Malang",
+  WA_NUMBER: "6287777892888",
+  WA_DISPLAY: "+62 877-7789-2888",
+  WA_ADMIN2_NUMBER: "628113331232",
+  WA_ADMIN2_DISPLAY: "+62 811-3331-232",
+  ADDRESS: "Jl. Terusan Batu Bara No. 12, Lantai 2, Kota Malang",
   INSTAGRAM: "@shinjoyspa",
-  HOURS: { open: 9, close: 21, lastStart: 20 },
+  HOURS: { open: 10.5, close: 22, lastStart: 21 },
   PRICES: {
     nezuko: { "60": 199000, "90": 265000, "120": 315000, "60-2": 250000 },
     "nezuko-vip": { "60": 299000, "90": 349000, "120": 499000, "60-2": 350000 },
+  },
+  EXTENSIONS: {
+    regular60: 100000,
+    double30: 100000,
   },
   PACKAGE_NAMES: {
     nezuko: "Nezuko",
@@ -117,84 +124,98 @@ window.ShinJoyData = {
     {
       name: "Lissa",
       photo: "assets/therapists/lissa.webp",
+      thumb: "assets/therapists/lissa-132.webp",
       specId: "Pijat tradisional & punggung atas",
       specEn: "Traditional massage & upper-back focus",
     },
     {
       name: "Cacha",
       photo: "assets/therapists/cacha.webp",
+      thumb: "assets/therapists/cacha-132.webp",
       specId: "Tekanan lembut & peregangan bahu",
       specEn: "Gentle pressure & shoulder stretching",
     },
     {
       name: "Cia",
       photo: "assets/therapists/cia.webp",
+      thumb: "assets/therapists/cia-132.webp",
       specId: "Pijat Thai & tekanan titik tegang",
       specEn: "Thai stretching & deeper pressure points",
     },
     {
       name: "Karin",
       photo: "assets/therapists/karin.webp",
+      thumb: "assets/therapists/karin-132.webp",
       specId: "Fokus leher, kepala & pegal kerja",
       specEn: "Neck, scalp & desk-fatigue focus",
     },
     {
       name: "Luna",
       photo: "assets/therapists/luna.webp",
+      thumb: "assets/therapists/luna-132.webp",
       specId: "Pijat tradisional & minyak hangat",
       specEn: "Traditional strokes & warm oil",
     },
     {
       name: "Sora",
       photo: "assets/therapists/sora.webp",
+      thumb: "assets/therapists/sora-132.webp",
       specId: "Irama perlahan & sesi 120 menit",
       specEn: "Slow cadence & 120-minute sessions",
     },
     {
       name: "April",
       photo: "assets/therapists/april.webp",
+      thumb: "assets/therapists/april-132.webp",
       specId: "Terapis senior & pijat Thai kering",
       specEn: "Senior therapist & dry Thai technique",
     },
     {
       name: "Ivanna",
       photo: "assets/therapists/ivanna.webp",
+      thumb: "assets/therapists/ivanna-132.webp",
       specId: "Sesi 2 terapis & fokus kaki",
       specEn: "Two-therapist rhythm & lower-body focus",
     },
     {
       name: "Nadia",
       photo: "assets/therapists/nadia.webp",
+      thumb: "assets/therapists/nadia-132.webp",
       specId: "Pijat tradisional seluruh tubuh",
       specEn: "Full-body traditional massage",
     },
     {
       name: "Adel",
       photo: "assets/therapists/adel.webp",
+      thumb: "assets/therapists/adel-132.webp",
       specId: "Pijat Thai & punggung bawah",
       specEn: "Thai stretching & lower-back focus",
     },
     {
       name: "Naura",
       photo: "assets/therapists/naura.webp",
+      thumb: "assets/therapists/naura-132.webp",
       specId: "Pijat minyak aromatik hangat",
       specEn: "Warm aromatic oil massage",
     },
     {
       name: "Celline",
       photo: "assets/therapists/celline.webp",
+      thumb: "assets/therapists/celline-132.webp",
       specId: "Tekanan sedang & ritme tenang",
       specEn: "Medium pressure & steady pace",
     },
     {
       name: "Vanessa",
       photo: "assets/therapists/vanessa.webp",
+      thumb: "assets/therapists/vanessa-132.webp",
       specId: "Fokus bahu, punggung & kaki",
       specEn: "Shoulders, back & foot focus",
     },
     {
       name: "Olive",
       photo: "assets/therapists/olive.webp",
+      thumb: "assets/therapists/olive-132.webp",
       specId: "Tempo lembut & sesi 2 terapis",
       specEn: "Calm cadence & two-therapist sessions",
     },

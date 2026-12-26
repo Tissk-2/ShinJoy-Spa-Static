@@ -795,6 +795,7 @@ html:not(.js) .btn:hover .btn__fill {
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 9px;
   min-height: 36px;
   padding-inline: 2px;
   font-family: var(--f-display);
@@ -805,6 +806,14 @@ html:not(.js) .btn:hover .btn__fill {
   white-space: nowrap;
   flex-shrink: 0;
   transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+
+.brand__mark {
+  width: 17px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--c-accent);
+  transition: transform 0.36s var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .brand::after {
@@ -823,6 +832,9 @@ html:not(.js) .btn:hover .btn__fill {
 @media (hover: hover) {
   .brand:hover {
     transform: translateY(-1px);
+  }
+  .brand:hover .brand__mark {
+    transform: rotate(-6deg) scale(1.06);
   }
   .brand:hover::after {
     transform: scaleX(1);
@@ -1026,6 +1038,18 @@ html:not(.js) .btn:hover .btn__fill {
   color: var(--c-dark-fg);
 }
 
+.mobile-menu .brand__mark {
+  color: var(--c-dark-accent);
+}
+
+.curtain__mark {
+  width: 24px;
+  height: 27px;
+  margin-inline: auto;
+  margin-bottom: 10px;
+  color: var(--c-dark-accent);
+}
+
 .mobile-menu .brand::after {
   background: var(--c-dark-fg);
 }
@@ -1126,8 +1150,13 @@ html:not(.js) .btn:hover .btn__fill {
     gap: 6px;
   }
   .brand {
-    font-size: 0.84rem;
-    letter-spacing: 0.07em;
+    gap: 6px;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+  }
+  .brand__mark {
+    width: 14px;
+    height: 16px;
   }
   .header-controls {
     gap: 6px;
@@ -2476,6 +2505,77 @@ html:not(.js) .btn:hover .btn__fill {
   .package-card {
     grid-template-rows: auto;
     grid-row: auto;
+  }
+}
+
+.packages-ext {
+  margin-top: clamp(20px, 2.8vw, 32px);
+  padding: clamp(18px, 2.4vw, 26px) clamp(20px, 3vw, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 32px;
+  align-items: center;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  border-left: 2px solid var(--c-accent);
+}
+
+.packages-ext__head {
+  display: grid;
+  gap: 4px;
+}
+
+.packages-ext__title {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-accent);
+}
+
+.packages-ext__note {
+  font-size: var(--t-s);
+  color: var(--c-fg-soft);
+}
+
+.packages-ext__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  align-items: baseline;
+}
+
+.packages-ext__item {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.packages-ext__item dt {
+  font-size: var(--t-s);
+  color: var(--c-fg-soft);
+}
+
+.packages-ext__item dd {
+  font-family: var(--f-display);
+  font-size: 1.18rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--c-fg);
+}
+
+@media (max-width: 860px) {
+  .packages-ext {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .packages-ext__list {
+    display: grid;
+    gap: 10px;
+  }
+  .packages-ext__item {
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--c-line);
   }
 }
 
@@ -4388,6 +4488,125 @@ html:not(.js) .btn:hover .btn__fill {
   }
 }
 
+/* About Second-Floor VIP Room Tour Video Band */
+.tour__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(28px, 4.4vw, 64px);
+  align-items: center;
+}
+
+.tour__media {
+  grid-column: 1 / 6;
+  display: grid;
+  justify-items: start;
+}
+
+.tour__figure {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 360px);
+}
+
+.tour__frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  width: 100%;
+  background: var(--c-dark);
+  border: 1px solid var(--c-line-strong);
+  overflow: hidden;
+}
+
+.tour__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--c-dark);
+}
+
+.tour__caption {
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  color: var(--c-muted);
+  max-width: 40ch;
+}
+
+.tour__body {
+  grid-column: 6 / 13;
+  display: grid;
+  gap: 18px;
+  align-content: center;
+}
+
+.tour__eyebrow {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--c-accent);
+}
+
+.tour__text {
+  font-size: var(--t-m);
+  line-height: 1.65;
+  color: var(--c-fg-soft);
+  max-width: 52ch;
+}
+
+.tour__facts {
+  margin-top: 6px;
+  border-top: 1px solid var(--c-line-strong);
+}
+
+.tour__fact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.tour__fact dt {
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-muted);
+}
+
+.tour__fact dd {
+  font-size: var(--t-s);
+  font-weight: 500;
+  color: var(--c-fg);
+  font-variant-numeric: tabular-nums;
+}
+
+.tour__actions {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+@media (max-width: 900px) {
+  .tour__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tour__media,
+  .tour__body {
+    grid-column: auto;
+  }
+  .tour__media {
+    justify-items: center;
+  }
+  .tour__figure {
+    width: min(100%, 330px);
+  }
+}
+
 .cadence-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5161,6 +5380,48 @@ html:not(.js) .btn:hover .btn__fill {
   margin-top: 4px;
 }
 
+.channel-wa {
+  display: grid;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.channel-wa__row {
+  display: grid;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid var(--c-line);
+}
+
+.channel-wa__row:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.channel-wa__role {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-muted);
+}
+
+.channel-wa__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.channel-wa__num {
+  font-family: var(--f-display);
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--c-fg);
+  font-variant-numeric: tabular-nums;
+}
+
 .copy-btn {
   display: inline-flex;
   align-items: center;
@@ -5610,7 +5871,7 @@ html:not(.js) .btn:hover .btn__fill {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
+  gap: 0;
 }
 
 .footer__addr-link {
@@ -5620,6 +5881,7 @@ html:not(.js) .btn:hover .btn__fill {
   align-items: flex-start;
   min-width: 44px;
   min-height: 44px;
+  margin-bottom: 10px;
   padding-bottom: 4px;
   font-size: clamp(0.875rem, 0.98vw, 0.96rem);
   line-height: 1.72;
@@ -5705,6 +5967,18 @@ html:not(.js) .btn:hover .btn__fill {
 .footer__link--btn {
   padding: 0;
   cursor: pointer;
+}
+
+.footer__wa-btn {
+  gap: 10px;
+}
+
+.footer__wa-tag {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-dark-muted);
 }
 
 .footer__link-label {

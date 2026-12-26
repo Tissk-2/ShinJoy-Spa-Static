@@ -42,7 +42,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./styles.css?v=20261226l" />
+    <link rel="stylesheet" href="./styles.css?v=20261226o" />
     <script>
       document.documentElement.classList.add("js");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -76,9 +76,9 @@
     <script src="./assets/vendor/gsap.min.js" defer></script>
     <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
     <script src="./assets/vendor/lenis.min.js" defer></script>
-    <script src="./site-data.js?v=20261226l" defer></script>
-    <script src="./i18n.js?v=20261226l" defer></script>
-    <script src="./engine.js?v=20261226l" defer></script>
+    <script src="./site-data.js?v=20261226o" defer></script>
+    <script src="./i18n.js?v=20261226o" defer></script>
+    <script src="./engine.js?v=20261226o" defer></script>
   </head>
   <body class="page-faq">
     <a class="skip-link" href="#main-content" data-i18n="skip.main">Lewati ke konten utama</a>
@@ -86,6 +86,7 @@
     <div id="curtain" aria-hidden="true" hidden>
       <div class="curtain__panel">
         <div class="curtain__inner">
+          <svg class="curtain__mark" viewBox="0 0 776 859" width="24" height="27" aria-hidden="true"><path fill="currentColor" d="M276.9 125.5C449.2 132.2 505.1 4.5 607.5 0.8A161.6 161.6 0 1 1 600.3 323.4C479.7 313.7 448.6 150.5 276.9 125.5ZM1.1 368.5C173.3 375.3 229.2 247.5 331.7 243.9A161.6 161.6 0 1 1 324.4 566.4C203.8 556.7 172.7 393.6 1.1 368.5ZM1.1 659.6C108.0 663.8 170.0 616.2 226.2 578.6A195.6 195.6 0 0 0 456.5 587.3A161.6 161.6 0 0 1 324.4 857.5C203.8 847.8 172.7 684.7 1.1 659.6Z"/></svg>
           <span class="curtain__meta" data-curtain-meta></span>
           <span class="curtain__room" data-curtain-room></span>
         </div>
@@ -96,7 +97,7 @@
 
     <header class="site-header">
       <div class="header-inner">
-        <a class="brand" href="./">Shin Joy Spa</a>
+        <a class="brand" href="./"><svg class="brand__mark" viewBox="0 0 776 859" width="17" height="19" aria-hidden="true"><path fill="currentColor" d="M276.9 125.5C449.2 132.2 505.1 4.5 607.5 0.8A161.6 161.6 0 1 1 600.3 323.4C479.7 313.7 448.6 150.5 276.9 125.5ZM1.1 368.5C173.3 375.3 229.2 247.5 331.7 243.9A161.6 161.6 0 1 1 324.4 566.4C203.8 556.7 172.7 393.6 1.1 368.5ZM1.1 659.6C108.0 663.8 170.0 616.2 226.2 578.6A195.6 195.6 0 0 0 456.5 587.3A161.6 161.6 0 0 1 324.4 857.5C203.8 847.8 172.7 684.7 1.1 659.6Z"/></svg><span>Shin Joy Spa</span></a>
 
         <nav
           class="site-nav"
@@ -168,7 +169,7 @@
 
     <nav id="mobile-menu" class="mobile-menu" aria-label="Navigasi seluler" hidden>
       <div class="mobile-menu__head">
-        <a class="brand" href="./">Shin Joy Spa</a>
+        <a class="brand" href="./"><svg class="brand__mark" viewBox="0 0 776 859" width="17" height="19" aria-hidden="true"><path fill="currentColor" d="M276.9 125.5C449.2 132.2 505.1 4.5 607.5 0.8A161.6 161.6 0 1 1 600.3 323.4C479.7 313.7 448.6 150.5 276.9 125.5ZM1.1 368.5C173.3 375.3 229.2 247.5 331.7 243.9A161.6 161.6 0 1 1 324.4 566.4C203.8 556.7 172.7 393.6 1.1 368.5ZM1.1 659.6C108.0 663.8 170.0 616.2 226.2 578.6A195.6 195.6 0 0 0 456.5 587.3A161.6 161.6 0 0 1 324.4 857.5C203.8 847.8 172.7 684.7 1.1 659.6Z"/></svg><span>Shin Joy Spa</span></a>
         <button type="button" class="mobile-menu__close" data-menu-close data-i18n="nav.closeMenu">
           Tutup
         </button>
@@ -210,7 +211,7 @@
           <span class="btn__fill" aria-hidden="true"></span>
           <span data-i18n="nav.reserve">Reservasi</span>
         </a>
-        <p>Jl. Terusan Batu Bara No. 12, Kota Malang</p>
+        <p data-i18n="info.locationValue">Jl. Terusan Batu Bara No. 12, Lantai 2, Kota Malang</p>
       </div>
     </nav>
 
@@ -220,9 +221,9 @@
         <div class="wrap">
           <div class="meridian" data-meridian>
             <span class="meridian__place" data-i18n="meridian.place">Malang</span>
-            <span class="meridian__clock" data-meridian-clock>10.00 WIB</span>
+            <span class="meridian__clock" data-meridian-clock>14.30 WIB</span>
             <span class="meridian__phase" data-meridian-phase>
-              Buka hari ini, 09.00 hingga 21.00
+              Buka hari ini, 10.30 hingga 22.00
             </span>
           </div>
 
@@ -272,7 +273,7 @@
               <a class="faq-nav__link" href="#faq-treatments" data-faq-target="faq-treatments">
                 <span class="faq-nav__label" data-i18n="faqPage.groupTreatments">Perawatan &amp; pilihan</span>
                 <span class="faq-nav__meta">
-                  <span class="faq-nav__count" aria-hidden="true">03</span>
+                  <span class="faq-nav__count" aria-hidden="true">04</span>
                   <svg class="icon-arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v10M3 8l4 4 4-4"/></svg>
                 </span>
               </a>
@@ -287,16 +288,16 @@
 
             <div class="faq-aside__card">
               <span class="faq-aside__kicker" data-meridian-phase>
-                Buka hari ini, 09.00 hingga 21.00
+                Buka hari ini, 10.30 hingga 22.00
               </span>
-              <strong data-i18n="faqPage.asideTitle">Harian 09.00 hingga 21.00&nbsp;WIB</strong>
+              <strong data-i18n="faqPage.asideTitle">Harian 10.30 hingga 22.00&nbsp;WIB</strong>
               <p data-i18n="faqPage.asideText">
-                Batas mulai sesi terakhir pukul 20.00 WIB. Chat tim kami di WhatsApp untuk cek ruang
+                Batas mulai sesi terakhir pukul 21.00 WIB. Chat tim kami di WhatsApp untuk cek ruang
                 kosong hari ini.
               </p>
               <a
                 class="link-glide"
-                href="https://wa.me/628113331232"
+                href="https://wa.me/6287777892888"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="Kirim WA"
@@ -340,8 +341,8 @@
                   </summary>
                   <div class="accordion__body">
                     <p data-i18n="faqPage.a2">
-                      Kami buka setiap hari mulai pukul 09.00 hingga 21.00 WIB. Jadwal mulai
-                      terakhir adalah pukul 20.00 WIB agar sesi Anda selesai nyaman sebelum tutup.
+                      Kami buka setiap hari mulai pukul 10.30 hingga 22.00 WIB. Jadwal mulai
+                      terakhir adalah pukul 21.00 WIB agar sesi Anda selesai nyaman sebelum tutup.
                     </p>
                   </div>
                 </details>
@@ -421,6 +422,24 @@
                     </p>
                   </div>
                 </details>
+
+                <details>
+                  <summary>
+                    <span class="accordion__head">
+                      <span class="accordion__num" aria-hidden="true">07</span>
+                      <span class="accordion__q" data-i18n="faqPage.q6b">
+                        Bisakah menambah durasi di tengah sesi?
+                      </span>
+                    </span>
+                  </summary>
+                  <div class="accordion__body">
+                    <p data-i18n="faqPage.a6b">
+                      Bisa, menyesuaikan ketersediaan ruang. Tambahan waktu sebesar Rp100.000 untuk
+                      +60 menit (1 terapis) atau +30 menit (2 terapis), berlaku untuk paket Nezuko
+                      maupun Nezuko VIP.
+                    </p>
+                  </div>
+                </details>
               </div>
             </div>
 
@@ -432,7 +451,7 @@
                 <details>
                   <summary>
                     <span class="accordion__head">
-                      <span class="accordion__num" aria-hidden="true">07</span>
+                      <span class="accordion__num" aria-hidden="true">08</span>
                       <span class="accordion__q" data-i18n="faqPage.q7">Bisakah saya memilih terapis tertentu?</span>
                     </span>
                   </summary>
@@ -448,7 +467,7 @@
                 <details>
                   <summary>
                     <span class="accordion__head">
-                      <span class="accordion__num" aria-hidden="true">08</span>
+                      <span class="accordion__num" aria-hidden="true">09</span>
                       <span class="accordion__q" data-i18n="faqPage.q8">
                         Di mana alamat lengkap dan bagaimana cara pembayarannya?
                       </span>
@@ -456,8 +475,8 @@
                   </summary>
                   <div class="accordion__body">
                     <p data-i18n="faqPage.a8">
-                      Shin Joy Spa beralamat di Jl. Terusan Batu Bara No. 12, Kota Malang. Total
-                      akhir dan metode pembayaran akan diinformasikan tim kami saat konfirmasi
+                      Shin Joy Spa beralamat di Jl. Terusan Batu Bara No. 12, Lantai 2, Kota Malang.
+                      Total akhir dan metode pembayaran akan diinformasikan tim kami saat konfirmasi
                       jadwal di WhatsApp.
                     </p>
                   </div>
@@ -477,7 +496,7 @@
           <div class="closing__actions" data-reveal="up" data-delay="0.08">
             <a
               class="btn btn--primary"
-              href="https://wa.me/628113331232"
+              href="https://wa.me/6287777892888"
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="Kirim WA"
@@ -537,21 +556,35 @@
               data-cursor="Lihat peta"
               data-i18n-attr="data-cursor:cursor.map"
             >
-              <span>Jl. Terusan Batu Bara No. 12</span>
+              <span data-i18n="footer.addrLine1">Jl. Terusan Batu Bara No. 12, Lantai 2</span>
               <span>Kota Malang, Jawa Timur</span>
-              <span data-i18n="footer.hoursShort">Harian, 09.00 hingga 21.00 WIB</span>
+              <span data-i18n="footer.hoursShort">Harian, 10.30 hingga 22.00 WIB</span>
             </a>
           </li>
           <li class="footer__item">
             <button
               type="button"
-              class="footer__link footer__link--btn"
+              class="footer__link footer__link--btn footer__wa-btn"
+              data-copy="0877-7789-2888"
+              data-cursor="Salin WA"
+              data-i18n-attr="data-cursor:cursor.copyWa,aria-label:footer.copyWa1Aria"
+              aria-label="Salin nomor WhatsApp 0877-7789-2888 Admin 1"
+            >
+              <span class="footer__link-label tabular">0877-7789-2888</span>
+              <span class="footer__wa-tag" data-i18n="wa.admin1">Admin 1</span>
+            </button>
+          </li>
+          <li class="footer__item">
+            <button
+              type="button"
+              class="footer__link footer__link--btn footer__wa-btn"
               data-copy="0811-3331-232"
               data-cursor="Salin WA"
-              data-i18n-attr="data-cursor:cursor.copyWa,aria-label:footer.copyWaAria"
-              aria-label="Salin nomor WhatsApp 0811-3331-232"
+              data-i18n-attr="data-cursor:cursor.copyWa,aria-label:footer.copyWa2Aria"
+              aria-label="Salin nomor WhatsApp 0811-3331-232 Admin 2"
             >
-              <span class="footer__link-label">0811-3331-232</span>
+              <span class="footer__link-label tabular">0811-3331-232</span>
+              <span class="footer__wa-tag" data-i18n="wa.admin2">Admin 2</span>
             </button>
           </li>
         </ul>
@@ -594,7 +627,7 @@
           <li class="footer__item">
             <a
               class="footer__link"
-              href="https://wa.me/628113331232"
+              href="https://wa.me/6287777892888"
               target="_blank"
               rel="noopener noreferrer"
               data-cursor="WhatsApp"
@@ -660,9 +693,9 @@
         <div class="footer__colophon">
           <div class="footer__meridian">
             <span class="footer__place" data-i18n="meridian.place">Malang</span>
-            <span class="footer__clock" data-meridian-clock>10.00 WIB</span>
+            <span class="footer__clock" data-meridian-clock>14.30 WIB</span>
             <span class="footer__phase" data-meridian-phase>
-              Buka sekarang, 09.00 hingga 21.00
+              Buka sekarang, 10.30 hingga 22.00
             </span>
           </div>
           <p class="footer__copyright">
