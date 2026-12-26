@@ -268,8 +268,16 @@
     gsap.ticker.add(tickTilt);
 
     const QUIET_SEL =
-      "header, .site-header, input, select, textarea, label.choice, summary, button:not([data-cursor]), a:not([data-cursor]):not(.roster-row__link)";
+      "header, .site-header, input, select, textarea, label.choice, summary, button, a:not(.team__link):not(.roster-row__link)";
     const DARK_SEL = ".slip, .composer__preview, .site-footer, .mobile-menu, #curtain";
+    let idleTimer = 0;
+
+    const scheduleIdleHide = () => {
+      if (idleTimer) window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(() => {
+        if (!tagActive) follower.classList.add("is-hidden");
+      }, 1100);
+    };
 
     const updateFromEvent = (e) => {
       if (!hasMoved) {
@@ -293,7 +301,7 @@
       follower.classList.toggle("is-on-dark", onDark);
       follower.classList.remove("is-hidden");
 
-      const tagTarget = inHeader ? null : el?.closest?.("[data-cursor], .roster-row__link");
+      const tagTarget = inHeader ? null : el?.closest?.(".team__link, .roster-row__link");
       let text = "";
       if (tagTarget) {
         text =
@@ -306,7 +314,12 @@
 
       const isQuiet = !tagActive && (inHeader || Boolean(el?.closest?.(QUIET_SEL)));
       follower.classList.toggle("is-quiet", isQuiet);
+      scheduleIdleHide();
     };
+
+    scrollListeners.add(() => {
+      if (!tagActive) follower.classList.add("is-hidden");
+    });
 
     window.addEventListener("pointermove", updateFromEvent, { passive: true });
     window.addEventListener(
@@ -509,16 +522,37 @@
     const track = section.querySelector("[data-team-track]");
     const slides = Array.from(section.querySelectorAll("[data-team-slide]"));
     const parallaxes = slides.map((s) => s.querySelector("[data-team-parallax]"));
+    const introPlate = section.querySelector("[data-team-intro]");
+    const outroPlate = section.querySelector("[data-team-outro]");
     if (!runway || !stage || !spacer || !viewport || !track || !slides.length) return () => {};
 
     const total = slides.length;
     const PARALLAX_RATIO = 0.15;
     const PARALLAX_SCALE = 1.32;
-    const RUNWAY_RATIO = 1.15;
+    const RUNWAY_RATIO = 0.94;
 
     let mode = "grid";
     let revealed = false;
+    let outroRevealed = false;
     let modeCleanup = () => {};
+    let checkVisibleSlides = () => {};
+    let photosWarmed = false;
+    const revealedSlides = new Uint8Array(total);
+    const medias = slides.map((s) => s.querySelector(".team__media"));
+    const captions = slides.map((s) => s.querySelector(".team__caption"));
+
+    const REVEAL_VIS_THRESHOLD = 0.36;
+
+    const warmPhotos = () => {
+      if (photosWarmed) return;
+      photosWarmed = true;
+      slides.forEach((s) => {
+        const img = s.querySelector(".team__photo");
+        if (!img) return;
+        img.loading = "eager";
+        if (typeof img.decode === "function") img.decode().catch(() => {});
+      });
+    };
 
     const clearInline = () => {
       section.classList.remove("is-pinned", "is-touch-rail", "is-grid");
@@ -530,40 +564,118 @@
       });
     };
 
+    const armSlides = () => {
+      if (prefersReducedMotion() || mode === "grid") return;
+      for (let i = 0; i < total; i += 1) {
+        if (!revealedSlides[i]) {
+          slides[i].classList.add("is-slide-armed");
+        }
+      }
+      if (outroPlate && !outroRevealed) {
+        outroPlate.classList.add("is-plate-armed");
+      }
+    };
+
+    const revealOutro = (immediate = false) => {
+      if (!outroPlate || outroRevealed) return;
+      outroRevealed = true;
+      outroPlate.classList.remove("is-plate-armed");
+      if (immediate || prefersReducedMotion() || mode === "grid") {
+        gsap.killTweensOf(outroPlate);
+        gsap.set(outroPlate, { clearProps: "transform,opacity" });
+        return;
+      }
+      gsap.fromTo(
+        outroPlate,
+        { y: 16, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", clearProps: "transform,opacity" },
+      );
+    };
+
+    const revealSlide = (idx, delay = 0, immediate = false) => {
+      if (idx < 0 || idx >= total || revealedSlides[idx]) return;
+      revealedSlides[idx] = 1;
+      const slide = slides[idx];
+      const media = medias[idx];
+      const caption = captions[idx];
+      slide.classList.remove("is-slide-armed");
+      slide.classList.add("is-slide-revealed");
+
+      if (immediate || prefersReducedMotion() || mode === "grid") {
+        if (media) {
+          gsap.killTweensOf(media);
+          gsap.set(media, { clearProps: "clipPath" });
+        }
+        if (caption) {
+          gsap.killTweensOf(caption);
+          gsap.set(caption, { clearProps: "transform,opacity" });
+        }
+        return;
+      }
+
+      if (media) {
+        const fromClip = idx % 2 === 0 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)";
+        gsap.fromTo(
+          media,
+          { clipPath: fromClip },
+          {
+            clipPath: "inset(0% 0% 0% 0%)",
+            duration: 0.5,
+            delay,
+            ease: "power3.out",
+            clearProps: "clipPath",
+          },
+        );
+      }
+      if (caption) {
+        gsap.fromTo(
+          caption,
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.42,
+            delay: delay + 0.04,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          },
+        );
+      }
+    };
+
+    const revealAllSlides = (immediate = false) => {
+      for (let i = 0; i < total; i += 1) {
+        revealSlide(i, immediate ? 0 : Math.min(i, 3) * 0.06, immediate);
+      }
+      revealOutro(immediate);
+    };
+
     const runReveal = (immediate = false) => {
       if (revealed) return;
       revealed = true;
       section.classList.remove("is-armed");
       section.classList.add("is-revealed");
 
-      if (immediate || prefersReducedMotion()) {
+      if (immediate || prefersReducedMotion() || mode === "grid") {
         if (labelLine) gsap.set(labelLine, { clearProps: "transform" });
-        gsap.set(slides, { clearProps: "clipPath" });
+        if (introPlate) gsap.set(introPlate, { clearProps: "transform,opacity" });
+        if (mode === "grid" || prefersReducedMotion()) {
+          revealAllSlides(true);
+        } else {
+          checkVisibleSlides(true);
+        }
         return;
       }
 
-      if (labelLine) {
+      if (introPlate && introPlate.offsetWidth > 0) {
         gsap.fromTo(
-          labelLine,
-          { yPercent: 120 },
-          { yPercent: 0, duration: 0.75, ease: "power3.out", clearProps: "transform" },
+          introPlate,
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.52, ease: "power3.out", clearProps: "transform,opacity" },
         );
       }
 
-      slides.forEach((slide, idx) => {
-        const fromClip = idx % 2 === 0 ? "inset(100% 0% 0%)" : "inset(0% 0% 100%)";
-        gsap.fromTo(
-          slide,
-          { clipPath: fromClip },
-          {
-            clipPath: "inset(0% 0% 0%)",
-            duration: 0.9,
-            delay: Math.min(idx, 3) * 0.06,
-            ease: "power3.out",
-            clearProps: "clipPath",
-          },
-        );
-      });
+      checkVisibleSlides(false);
     };
 
     const detectMode = () => {
@@ -574,14 +686,25 @@
       return "touch-rail";
     };
 
+    const isViewportInVerticalView = () => {
+      const vpRect = viewport.getBoundingClientRect();
+      return vpRect.top <= window.innerHeight * 0.78 && vpRect.bottom >= window.innerHeight * 0.15;
+    };
+
     const armIfNeeded = () => {
-      if (revealed || mode === "grid") {
+      if (mode === "grid" || prefersReducedMotion()) {
         runReveal(true);
+        revealAllSlides(true);
         return;
       }
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= window.innerHeight * 0.85) {
-        runReveal(true);
+      armSlides();
+      const inVertView = isViewportInVerticalView();
+      if (revealed) {
+        if (inVertView) checkVisibleSlides(false);
+        return;
+      }
+      if (inVertView) {
+        runReveal(false);
       } else {
         section.classList.add("is-armed");
       }
@@ -601,15 +724,33 @@
         let totalTravel = 0;
         let spacerH = 0;
         let stickyTop = 184;
+        let lastTx = 0;
+        let slideBaseLefts = [];
         let slideBaseCenters = [];
+
+        const labelRow = section.querySelector(".team__label-row");
+        let outroBaseLeft = 0;
+        let outroW = 0;
 
         const measure = () => {
           vw = window.innerWidth;
           slideW = slides[0].offsetWidth || 348;
-          const firstLeft = slides[0].offsetLeft;
-          const lastLeft = slides[total - 1].offsetLeft;
-          startX = (vw - slideW) * 0.5 - firstLeft;
-          totalTravel = Math.max(0, lastLeft - firstLeft);
+          const firstItem = introPlate && introPlate.offsetWidth > 0 ? introPlate : slides[0];
+          const lastItem = outroPlate && outroPlate.offsetWidth > 0 ? outroPlate : slides[total - 1];
+          const firstLeft = firstItem.offsetLeft;
+          const lastRight = lastItem.offsetLeft + (lastItem.offsetWidth || slideW);
+
+          const rowRect = labelRow ? labelRow.getBoundingClientRect() : null;
+          const rowStyle = labelRow ? getComputedStyle(labelRow) : null;
+          const padL = rowStyle ? parseFloat(rowStyle.paddingLeft) || 0 : 0;
+          const padR = rowStyle ? parseFloat(rowStyle.paddingRight) || 0 : 0;
+          const fallbackPad = Math.max(20, Math.min(44, vw * 0.035));
+          const edgeLeft = rowRect ? rowRect.left + padL : fallbackPad;
+          const edgeRight = rowRect ? rowRect.right - padR : vw - fallbackPad;
+
+          startX = edgeLeft - firstLeft;
+          const endX = edgeRight - lastRight;
+          totalTravel = Math.max(0, startX - endX);
           spacerH = Math.max(1, Math.round(totalTravel * RUNWAY_RATIO));
           spacer.style.height = `${spacerH}px`;
 
@@ -618,19 +759,51 @@
           stickyTop = Math.max(headerH + 20, Math.round((window.innerHeight - stageH) * 0.5));
           stage.style.setProperty("--team-sticky-top", `${stickyTop}px`);
 
+          slideBaseLefts = slides.map((s) => s.offsetLeft);
           slideBaseCenters = slides.map((s) => s.offsetLeft + s.offsetWidth * 0.5);
+          outroBaseLeft = outroPlate ? outroPlate.offsetLeft : 0;
+          outroW = outroPlate ? outroPlate.offsetWidth : 0;
+          lastTx = startX;
+        };
+
+        checkVisibleSlides = (immediate = false) => {
+          if (!revealed) return;
+          let batch = 0;
+          for (let i = 0; i < total; i += 1) {
+            if (revealedSlides[i]) continue;
+            const left = (slideBaseLefts[i] || 0) + lastTx;
+            const right = left + slideW;
+            const visPx = Math.max(0, Math.min(right, vw) - Math.max(left, 0));
+            const visRatio = slideW > 0 ? visPx / slideW : 0;
+            if (visRatio >= REVEAL_VIS_THRESHOLD) {
+              revealSlide(i, immediate ? 0 : Math.min(batch, 3) * 0.03, immediate);
+              batch += 1;
+            }
+          }
+          if (outroPlate && !outroRevealed && outroW > 0) {
+            const left = outroBaseLeft + lastTx;
+            const right = left + outroW;
+            const visPx = Math.max(0, Math.min(right, vw) - Math.max(left, 0));
+            if (visPx / outroW >= REVEAL_VIS_THRESHOLD) {
+              revealOutro(immediate);
+            }
+          }
         };
 
         const update = () => {
           const rect = runway.getBoundingClientRect();
-          if (!revealed && rect.top <= window.innerHeight * 0.85) {
-            runReveal(false);
-          }
-
           const raw = (stickyTop - rect.top) / spacerH;
           const p = Math.max(0, Math.min(1, raw));
           const tx = startX - p * totalTravel;
+          lastTx = tx;
           track.style.transform = `translate3d(${tx.toFixed(2)}px, 0, 0)`;
+
+          const inVertView = isViewportInVerticalView();
+          if (!revealed && inVertView) {
+            runReveal(false);
+          } else if (revealed && inVertView) {
+            checkVisibleSlides(false);
+          }
 
           const halfVw = vw * 0.5;
           const maxDist = halfVw + slideW * 0.5;
@@ -647,12 +820,23 @@
         };
 
         const onFocusIn = (e) => {
-          const slide = e.target.closest("[data-team-slide]");
-          if (!slide || total <= 1) return;
-          const idx = parseInt(slide.dataset.slideIndex || "0", 10);
-          if (Number.isNaN(idx)) return;
           const runwayDocTop = runway.getBoundingClientRect().top + window.scrollY;
-          const targetP = idx / (total - 1);
+          let targetP = null;
+          const slide = e.target.closest("[data-team-slide]");
+          if (slide && total > 1) {
+            const idx = parseInt(slide.dataset.slideIndex || "0", 10);
+            if (!Number.isNaN(idx)) {
+              revealSlide(idx, 0, false);
+              const desiredTx = (vw - slideW) * 0.5 - (slideBaseLefts[idx] || 0);
+              targetP = totalTravel > 0 ? Math.max(0, Math.min(1, (startX - desiredTx) / totalTravel)) : 0;
+            }
+          } else if (e.target.closest("[data-team-outro]")) {
+            revealOutro(false);
+            targetP = 1;
+          } else if (e.target.closest("[data-team-intro]")) {
+            targetP = 0;
+          }
+          if (targetP === null) return;
           const targetY = Math.max(0, runwayDocTop - stickyTop + targetP * spacerH);
           if (lenis && !prefersReducedMotion()) {
             lenis.scrollTo(targetY, { duration: 0.45 });
@@ -662,7 +846,8 @@
         };
 
         measure();
-        armIfNeeded();
+        armSlides();
+        if (!revealed) section.classList.add("is-armed");
         update();
 
         scrollListeners.add(update);
@@ -680,7 +865,29 @@
         };
       } else if (mode === "touch-rail") {
         section.classList.add("is-touch-rail");
-        armIfNeeded();
+
+        checkVisibleSlides = (immediate = false) => {
+          if (!revealed) return;
+          const vpRect = viewport.getBoundingClientRect();
+          let batch = 0;
+          for (let i = 0; i < total; i += 1) {
+            if (revealedSlides[i]) continue;
+            const r = slides[i].getBoundingClientRect();
+            const visPx = Math.max(0, Math.min(r.right, vpRect.right) - Math.max(r.left, vpRect.left));
+            const visRatio = r.width > 0 ? visPx / r.width : 0;
+            if (visRatio >= REVEAL_VIS_THRESHOLD) {
+              revealSlide(i, immediate ? 0 : Math.min(batch, 3) * 0.03, immediate);
+              batch += 1;
+            }
+          }
+          if (outroPlate && !outroRevealed) {
+            const r = outroPlate.getBoundingClientRect();
+            const visPx = Math.max(0, Math.min(r.right, vpRect.right) - Math.max(r.left, vpRect.left));
+            if (r.width > 0 && visPx / r.width >= REVEAL_VIS_THRESHOLD) {
+              revealOutro(immediate);
+            }
+          }
+        };
 
         const updateTouchParallax = () => {
           const vpRect = viewport.getBoundingClientRect();
@@ -695,14 +902,19 @@
             const shift = norm * r.width * 0.1;
             pEl.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0) scale(1.22)`;
           }
+          checkVisibleSlides(false);
         };
 
         const checkTouchReveal = () => {
-          if (!revealed && section.getBoundingClientRect().top <= window.innerHeight * 0.88) {
+          const inVertView = isViewportInVerticalView();
+          if (!revealed && inVertView) {
             runReveal(false);
+          } else if (revealed && inVertView) {
+            checkVisibleSlides(false);
           }
         };
 
+        armIfNeeded();
         updateTouchParallax();
         checkTouchReveal();
         viewport.addEventListener("scroll", updateTouchParallax, { passive: true });
@@ -714,7 +926,9 @@
         };
       } else {
         section.classList.add("is-grid");
+        checkVisibleSlides = () => revealAllSlides(true);
         runReveal(true);
+        revealAllSlides(true);
         modeCleanup = () => {};
       }
     };
@@ -732,22 +946,38 @@
     const ro = typeof ResizeObserver === "function" ? new ResizeObserver(checkModeSwitch) : null;
     ro?.observe(document.documentElement);
 
+    const warmIo =
+      typeof IntersectionObserver === "function"
+        ? new IntersectionObserver(
+            (entries) => {
+              if (entries.some((en) => en.isIntersecting)) {
+                warmPhotos();
+                warmIo.disconnect();
+              }
+            },
+            { rootMargin: "700px 0px" },
+          )
+        : null;
+    if (warmIo) warmIo.observe(section);
+    else warmPhotos();
+
     const io =
       typeof IntersectionObserver === "function"
         ? new IntersectionObserver(
             (entries) => {
               for (const entry of entries) {
                 if (entry.isIntersecting) {
+                  warmPhotos();
                   runReveal(false);
                   io.disconnect();
                   break;
                 }
               }
             },
-            { rootMargin: "0px 0px -12% 0px", threshold: 0.01 },
+            { rootMargin: "0px 0px -22% 0px", threshold: 0.01 },
           )
         : null;
-    if (!revealed) io?.observe(section);
+    if (!revealed) io?.observe(viewport);
 
     const onPickClick = (e) => {
       const pick = e.target.closest("[data-pick-therapist]");
@@ -765,10 +995,28 @@
     section.addEventListener("click", onPickClick);
 
     return () => {
+      warmIo?.disconnect();
       io?.disconnect();
       ro?.disconnect();
       modeCleanup();
       section.removeEventListener("click", onPickClick);
+      gsap.killTweensOf(medias.filter(Boolean));
+      gsap.killTweensOf(captions.filter(Boolean));
+      if (labelLine) gsap.killTweensOf(labelLine);
+      if (introPlate) {
+        gsap.killTweensOf(introPlate);
+        gsap.set(introPlate, { clearProps: "transform,opacity" });
+      }
+      if (outroPlate) {
+        gsap.killTweensOf(outroPlate);
+        outroPlate.classList.remove("is-plate-armed");
+        gsap.set(outroPlate, { clearProps: "transform,opacity" });
+      }
+      slides.forEach((s, i) => {
+        s.classList.remove("is-slide-armed", "is-slide-revealed");
+        if (medias[i]) gsap.set(medias[i], { clearProps: "clipPath" });
+        if (captions[i]) gsap.set(captions[i], { clearProps: "transform,opacity" });
+      });
       clearInline();
     };
   }
@@ -781,49 +1029,53 @@
     const COPY = {
       id: {
         locale: "id-ID",
-        anyTherapist: "Terserah (rekomendasi kami)",
+        anyTherapist: "Bebas (pilihan tim kami)",
+        anyTherapistWa: "Bebas (pilihan tim Shin Joy)",
         duration: {
           "60": "60 menit",
           "90": "90 menit",
           "120": "120 menit",
           "60-2": "60 menit, 2 terapis",
         },
-        method: { oil: "Dengan minyak hangat", dry: "Tanpa minyak (Thai)" },
+        method: { oil: "Minyak hangat", dry: "Tanpa minyak (pijat Thai)" },
         labels: {
           pkg: "Paket",
           dur: "Durasi",
-          method: "Gaya sesi",
+          method: "Pilihan minyak",
           therapist: "Terapis",
           schedule: "Jadwal",
           date: "Tanggal",
-          time: "Jam",
+          time: "Jam mulai",
           name: "Nama",
+          est: "estimasi",
         },
-        greeting: "Halo Shin Joy Spa, saya mau reservasi:",
-        closing: "Mohon konfirmasi ketersediaannya. Terima kasih.",
+        greeting: "Halo Shin Joy Spa Malang, saya ingin cek jadwal untuk reservasi:",
+        closing: "Apakah slot ini masih tersedia? Terima kasih.",
       },
       en: {
         locale: "en-US",
-        anyTherapist: "No preference (recommend for me)",
+        anyTherapist: "Any available therapist",
+        anyTherapistWa: "Any available therapist",
         duration: {
           "60": "60 minutes",
           "90": "90 minutes",
           "120": "120 minutes",
           "60-2": "60 minutes, 2 therapists",
         },
-        method: { oil: "Warm herbal oil", dry: "Dry Thai (no oil)" },
+        method: { oil: "Warm oil", dry: "Dry Thai (no oil)" },
         labels: {
           pkg: "Package",
           dur: "Duration",
-          method: "Style",
+          method: "Oil preference",
           therapist: "Therapist",
           schedule: "Schedule",
           date: "Date",
-          time: "Time",
+          time: "Start time",
           name: "Name",
+          est: "est.",
         },
-        greeting: "Hello Shin Joy Spa, I would like to book:",
-        closing: "Please confirm availability. Thank you.",
+        greeting: "Hello Shin Joy Spa Malang, I'd like to check availability for a booking:",
+        closing: "Is this slot available? Thank you.",
       },
     };
 
@@ -1292,8 +1544,8 @@
               name: lang === "en" ? COPY.en.anyTherapist : COPY.id.anyTherapist,
               spec:
                 lang === "en"
-                  ? "Matched by our desk to your pressure & timing"
-                  : "Dipilihkan meja kami sesuai tekanan & jadwal Anda",
+                  ? "Matched by our team to your pressure & timing"
+                  : "Dipilihkan tim kami sesuai tekanan & jadwal Anda",
               photo: "",
             },
             ...therapistList.map((th) => ({
@@ -2553,16 +2805,17 @@
       if (link) {
         if (dateInvalid) link.setAttribute("aria-disabled", "true");
         else link.removeAttribute("aria-disabled");
+        const waTherapist = therapistSelect?.value ? therapist : t.anyTherapistWa;
+        const waTime = lang === "id" ? time.replace(":", ".") : time;
         const lines = [
           t.greeting,
           "",
-          `${t.labels.pkg}: ${DATA.PACKAGE_NAMES[pkg]}`,
-          `${t.labels.dur}: ${t.duration[duration]}`,
+          `${t.labels.pkg}: ${DATA.PACKAGE_NAMES[pkg]} (${t.duration[duration]}, ${t.labels.est} ${formatRp(total)})`,
           `${t.labels.method}: ${t.method[method]}`,
-          `${t.labels.therapist}: ${therapist}`,
+          `${t.labels.therapist}: ${waTherapist}`,
         ];
         if (date) lines.push(`${t.labels.date}: ${formatDate(date, t.locale)}`);
-        if (time) lines.push(`${t.labels.time}: ${time} WIB`);
+        if (time) lines.push(`${t.labels.time}: ${waTime} WIB`);
         if (name) lines.push(`${t.labels.name}: ${name}`);
         lines.push("", t.closing);
         link.href = `https://wa.me/${DATA.WA_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -3501,16 +3754,16 @@
 
     const TOPICS = {
       id: {
-        availability: "Cek ketersediaan ruang",
+        availability: "Cek ruang kosong hari ini",
         package: "Tanya paket Nezuko & Nezuko VIP",
-        directions: "Tanya rute & parkir Jl. Terusan Batu Bara No. 12",
-        other: "Pertanyaan umum",
+        directions: "Tanya lokasi Jl. Terusan Batu Bara No. 12",
+        other: "Pertanyaan lain",
       },
       en: {
-        availability: "Check room availability",
+        availability: "Check room availability today",
         package: "Ask about Nezuko & Nezuko VIP",
-        directions: "Directions & parking for Jl. Terusan Batu Bara No. 12",
-        other: "General question",
+        directions: "Directions to Jl. Terusan Batu Bara No. 12",
+        other: "Other question",
       },
     };
 
@@ -3918,8 +4171,8 @@
 
       const lines =
         lang === "en"
-          ? ["Hello Shin Joy Spa,", "", `Topic: ${topic}`]
-          : ["Halo Shin Joy Spa,", "", `Topik: ${topic}`];
+          ? ["Hello Shin Joy Spa Malang,", "", `Topic: ${topic}`]
+          : ["Halo Shin Joy Spa Malang,", "", `Topik: ${topic}`];
       if (name) lines.push(lang === "en" ? `Name: ${name}` : `Nama: ${name}`);
       if (body) lines.push("", body);
       lines.push("", lang === "en" ? "Thank you." : "Terima kasih.");
@@ -4437,7 +4690,19 @@
     return true;
   }
 
+  function settleNavHover() {
+    document.documentElement.classList.add("is-nav-settling");
+    window.addEventListener(
+      "pointermove",
+      () => {
+        document.documentElement.classList.remove("is-nav-settling");
+      },
+      { once: true, passive: true },
+    );
+  }
+
   function updateHeaderCurrent(pathname) {
+    settleNavHover();
     const norm = pageKey(pathname);
     document.querySelectorAll(".site-nav__link, .mobile-menu__link, .footer__nav .footer__link").forEach((a) => {
       const hrefPath = new URL(a.href, window.location.href).pathname;

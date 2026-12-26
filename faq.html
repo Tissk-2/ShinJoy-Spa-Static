@@ -42,7 +42,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./styles.css?v=20261225e" />
+    <link rel="stylesheet" href="./styles.css?v=20261226l" />
     <script>
       document.documentElement.classList.add("js");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -59,7 +59,7 @@
             "name": "Bagaimana cara melakukan reservasi?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Gunakan lembar reservasi di halaman utama untuk memilih paket, durasi, gaya sesi, terapis, tanggal, dan jam. Tombol WhatsApp membawa seluruh pilihan Anda dan tim kami mengonfirmasi ketersediaan secara langsung."
+              "text": "Pilih paket, durasi, pilihan minyak, terapis, tanggal, dan jam di halaman utama. Tekan tombol Kirim untuk membuka WhatsApp dengan detail yang sudah terisi, lalu tim kami akan mengonfirmasi ketersediaan ruang."
             }
           },
           {
@@ -67,7 +67,7 @@
             "name": "Apa perbedaan Nezuko dan Nezuko VIP?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Keduanya memadukan pijat tradisional dan Thailand dengan minyak hangat atau kering. Nezuko menawarkan relaksasi tubuh menyeluruh, sedangkan Nezuko VIP menambah konsultasi titik tegang, racikan minyak aromatik hangat, dan ruang privat dengan bathtub rendam."
+              "text": "Keduanya memakai dasar pijat tradisional Jawa dan pijat Thai, dengan minyak hangat atau kering. Nezuko cocok untuk relaksasi seluruh tubuh harian, sedangkan Nezuko VIP menambahkan diskusi titik pegal sebelum sesi, pilihan minyak aromatik hangat, dan ruang privat dengan bathtub rendam."
             }
           }
         ]
@@ -76,9 +76,9 @@
     <script src="./assets/vendor/gsap.min.js" defer></script>
     <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
     <script src="./assets/vendor/lenis.min.js" defer></script>
-    <script src="./site-data.js?v=20261225e" defer></script>
-    <script src="./i18n.js?v=20261225e" defer></script>
-    <script src="./engine.js?v=20261225e" defer></script>
+    <script src="./site-data.js?v=20261226l" defer></script>
+    <script src="./i18n.js?v=20261226l" defer></script>
+    <script src="./engine.js?v=20261226l" defer></script>
   </head>
   <body class="page-faq">
     <a class="skip-link" href="#main-content" data-i18n="skip.main">Lewati ke konten utama</a>
@@ -219,7 +219,7 @@
       <section class="sub-hero" aria-labelledby="page-title">
         <div class="wrap">
           <div class="meridian" data-meridian>
-            <span class="meridian__place" data-i18n="meridian.place">Malang · WIB</span>
+            <span class="meridian__place" data-i18n="meridian.place">Malang</span>
             <span class="meridian__clock" data-meridian-clock>10.00 WIB</span>
             <span class="meridian__phase" data-meridian-phase>
               Buka hari ini, 09.00 hingga 21.00
@@ -291,8 +291,8 @@
               </span>
               <strong data-i18n="faqPage.asideTitle">Harian 09.00 hingga 21.00&nbsp;WIB</strong>
               <p data-i18n="faqPage.asideText">
-                Batas slot mulai paling akhir adalah pukul 20.00 WIB. Hubungi meja WhatsApp kami
-                untuk cek ruang kosong hari ini.
+                Batas mulai sesi terakhir pukul 20.00 WIB. Chat tim kami di WhatsApp untuk cek ruang
+                kosong hari ini.
               </p>
               <a
                 class="link-glide"
@@ -322,10 +322,9 @@
                   </summary>
                   <div class="accordion__body">
                     <p data-i18n="faqPage.a1">
-                      Gunakan lembar reservasi di halaman utama untuk memilih paket, durasi, gaya
-                      minyak atau kering, terapis, tanggal, dan jam. Tombol Kirim langsung membuka
-                      WhatsApp dengan seluruh detail terisi, lalu meja kami mengonfirmasi ruang
-                      secara langsung.
+                      Pilih paket, durasi, pilihan minyak, terapis, tanggal, dan jam di halaman
+                      utama. Tekan tombol Kirim untuk membuka WhatsApp dengan detail yang sudah
+                      terisi, lalu tim kami akan mengonfirmasi ketersediaan ruang.
                     </p>
                   </div>
                 </details>
@@ -380,10 +379,10 @@
                   </summary>
                   <div class="accordion__body">
                     <p data-i18n="faqPage.a4">
-                      Keduanya memadukan teknik pijat tradisional dan Thailand, dengan minyak
-                      hangat atau kering. Nezuko berfokus pada relaksasi menyeluruh yang seimbang,
-                      sedangkan Nezuko VIP menambah konsultasi titik tegang, pilihan minyak
-                      aromaterapi herbal hangat, serta ruang privat dengan bathtub rendam.
+                      Keduanya memakai dasar pijat tradisional Jawa dan pijat Thai, dengan minyak
+                      hangat atau kering. Nezuko cocok untuk relaksasi seluruh tubuh harian,
+                      sedangkan Nezuko VIP menambahkan diskusi titik pegal sebelum sesi, pilihan
+                      minyak aromatik hangat, dan ruang privat dengan bathtub rendam.
                     </p>
                   </div>
                 </details>
@@ -399,9 +398,9 @@
                   </summary>
                   <div class="accordion__body">
                     <p data-i18n="faqPage.a5">
-                      Bisa. Baik Nezuko maupun Nezuko VIP tersedia dengan minyak hangat atau teknik
-                      kering tanpa minyak. Pilih langsung di lembar reservasi atau sampaikan saat
-                      tiba di ruang perawatan.
+                      Bisa. Baik Nezuko maupun Nezuko VIP tersedia dengan minyak hangat atau pijat
+                      Thai tanpa minyak. Anda bisa memilihnya di form reservasi atau menyampaikannya
+                      langsung saat tiba.
                     </p>
                   </div>
                 </details>
@@ -439,9 +438,9 @@
                   </summary>
                   <div class="accordion__body">
                     <p data-i18n="faqPage.a7">
-                      Bisa. Pilih salah satu dari empat belas terapis melalui galeri di halaman
-                      utama, daftar lengkap di halaman Tentang, atau form reservasi. Anda juga
-                      boleh memilih Terserah agar kami rekomendasikan yang paling cocok.
+                      Bisa. Pilih salah satu dari empat belas terapis lewat galeri di beranda,
+                      daftar lengkap di halaman Tentang, atau form reservasi. Anda juga bisa memilih
+                      Bebas agar tim kami mencocokkan terapis yang tersedia.
                     </p>
                   </div>
                 </details>
@@ -457,9 +456,9 @@
                   </summary>
                   <div class="accordion__body">
                     <p data-i18n="faqPage.a8">
-                      Shin Joy Spa berlokasi di Jl. Terusan Batu Bara No. 12, Kota Malang. Total
-                      akhir dan pilihan pembayaran disampaikan tim kami saat mengonfirmasi
-                      reservasi di WhatsApp.
+                      Shin Joy Spa beralamat di Jl. Terusan Batu Bara No. 12, Kota Malang. Total
+                      akhir dan metode pembayaran akan diinformasikan tim kami saat konfirmasi
+                      jadwal di WhatsApp.
                     </p>
                   </div>
                 </details>
@@ -523,7 +522,7 @@
         </p>
 
         <p class="footer__body" data-footer-body data-i18n="footer.body">
-          Terapi tradisional Jawa dan pijat Thai di Malang, dirawat perlahan oleh empat belas terapis setiap hari.
+          Pijat tradisional Jawa dan pijat Thai di Malang, ditangani langsung oleh empat belas terapis kami setiap hari.
         </p>
 
         <div class="footer__divider" data-footer-divider aria-hidden="true"></div>
@@ -660,7 +659,7 @@
 
         <div class="footer__colophon">
           <div class="footer__meridian">
-            <span class="footer__place" data-i18n="meridian.place">Malang · WIB</span>
+            <span class="footer__place" data-i18n="meridian.place">Malang</span>
             <span class="footer__clock" data-meridian-clock>10.00 WIB</span>
             <span class="footer__phase" data-meridian-phase>
               Buka sekarang, 09.00 hingga 21.00
