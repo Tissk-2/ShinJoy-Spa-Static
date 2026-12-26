@@ -49,7 +49,7 @@
       imagesizes="(max-width: 820px) 100vw, 94vw"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261225e" />
     <script>
       document.documentElement.classList.add("js");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -78,9 +78,9 @@
     <script src="./assets/vendor/gsap.min.js" defer></script>
     <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
     <script src="./assets/vendor/lenis.min.js" defer></script>
-    <script src="./site-data.js" defer></script>
-    <script src="./i18n.js" defer></script>
-    <script src="./engine.js" defer></script>
+    <script src="./site-data.js?v=20261225e" defer></script>
+    <script src="./i18n.js?v=20261225e" defer></script>
+    <script src="./engine.js?v=20261225e" defer></script>
   </head>
   <body class="page-about">
     <a class="skip-link" href="#main-content" data-i18n="skip.main">Lewati ke konten utama</a>
@@ -245,7 +245,7 @@
             </div>
           </div>
 
-          <figure class="about-hero__banner" data-intro data-delay="0.14">
+          <figure class="about-hero__banner" data-intro data-delay="0.14" data-parallax>
             <img
               src="./assets/img/sanctuary-corridor.webp"
               srcset="./assets/img/sanctuary-corridor-640.webp 640w, ./assets/img/sanctuary-corridor-800.webp 800w, ./assets/img/sanctuary-corridor.webp 1280w"
@@ -279,7 +279,7 @@
             </p>
           </div>
 
-          <ol class="ritual__aside" data-reveal="up" data-delay="0.1">
+          <ol class="ritual__aside" data-principle-list data-reveal="up" data-delay="0.1">
             <li class="principle-row">
               <span class="principle-row__num">01</span>
               <h3 class="principle-row__title" data-i18n="aboutPage.p1Title">Dua perawatan terfokus</h3>
@@ -322,8 +322,12 @@
             </div>
           </div>
 
-          <ol class="cadence-grid">
+          <ol class="cadence-grid" data-cadence-grid>
             <li class="cadence-step" data-reveal="up">
+              <span class="cadence-step__head" aria-hidden="true">
+                <span class="cadence-step__num">(1 / 3)</span>
+                <span class="cadence-step__rule"></span>
+              </span>
               <h3 class="cadence-step__title" data-i18n="aboutPage.step1Title">
                 Kirim lembar lewat WhatsApp
               </h3>
@@ -335,6 +339,10 @@
             </li>
 
             <li class="cadence-step" data-reveal="up" data-delay="0.08">
+              <span class="cadence-step__head" aria-hidden="true">
+                <span class="cadence-step__num">(2 / 3)</span>
+                <span class="cadence-step__rule"></span>
+              </span>
               <h3 class="cadence-step__title" data-i18n="aboutPage.step2Title">
                 Atur minyak dan tekanan
               </h3>
@@ -345,6 +353,10 @@
             </li>
 
             <li class="cadence-step" data-reveal="up" data-delay="0.16">
+              <span class="cadence-step__head" aria-hidden="true">
+                <span class="cadence-step__num">(3 / 3)</span>
+                <span class="cadence-step__rule"></span>
+              </span>
               <h3 class="cadence-step__title" data-i18n="aboutPage.step3Title">
                 Pulang dengan langkah lega
               </h3>
@@ -366,8 +378,8 @@
                 Empat belas terapis kami
               </h2>
               <p class="band__lede" data-reveal="up" data-delay="0.06" data-i18n="aboutPage.teamLede">
-                Pilih nama terapis untuk langsung memasukkannya ke lembar reservasi. Delapan potret
-                studio telah tampil; enam pemotretan studio lainnya menyusul.
+                Pilih nama dari empat belas terapis kami untuk melihat spesialisasinya dan langsung
+                mencantumkannya di lembar reservasi.
               </p>
             </div>
             <div class="band__head-aside" data-reveal="up" data-delay="0.1">
@@ -492,8 +504,8 @@
               </li>
 
               <li class="roster-row">
-                <a class="roster-row__link" href="./?therapist=Nadia#reservasi" data-name="Nadia">
-                  <span class="roster-row__mono" aria-hidden="true">NA</span>
+                <a class="roster-row__link" href="./?therapist=Nadia#reservasi" data-name="Nadia" data-preview="./assets/therapists/nadia.webp">
+                  <img class="roster-row__thumb" src="./assets/therapists/nadia.webp" alt="" width="44" height="55" loading="lazy" />
                   <span class="roster-row__num">09</span>
                   <span class="roster-row__info">
                     <span class="roster-row__name">Nadia</span>
@@ -506,8 +518,8 @@
               </li>
 
               <li class="roster-row">
-                <a class="roster-row__link" href="./?therapist=Adel#reservasi" data-name="Adel">
-                  <span class="roster-row__mono" aria-hidden="true">AD</span>
+                <a class="roster-row__link" href="./?therapist=Adel#reservasi" data-name="Adel" data-preview="./assets/therapists/adel.webp">
+                  <img class="roster-row__thumb" src="./assets/therapists/adel.webp" alt="" width="44" height="55" loading="lazy" />
                   <span class="roster-row__num">10</span>
                   <span class="roster-row__info">
                     <span class="roster-row__name">Adel</span>
@@ -520,8 +532,8 @@
               </li>
 
               <li class="roster-row">
-                <a class="roster-row__link" href="./?therapist=Naura#reservasi" data-name="Naura">
-                  <span class="roster-row__mono" aria-hidden="true">NR</span>
+                <a class="roster-row__link" href="./?therapist=Naura#reservasi" data-name="Naura" data-preview="./assets/therapists/naura.webp">
+                  <img class="roster-row__thumb" src="./assets/therapists/naura.webp" alt="" width="44" height="55" loading="lazy" />
                   <span class="roster-row__num">11</span>
                   <span class="roster-row__info">
                     <span class="roster-row__name">Naura</span>
@@ -534,8 +546,8 @@
               </li>
 
               <li class="roster-row">
-                <a class="roster-row__link" href="./?therapist=Celline#reservasi" data-name="Celline">
-                  <span class="roster-row__mono" aria-hidden="true">CE</span>
+                <a class="roster-row__link" href="./?therapist=Celline#reservasi" data-name="Celline" data-preview="./assets/therapists/celline.webp">
+                  <img class="roster-row__thumb" src="./assets/therapists/celline.webp" alt="" width="44" height="55" loading="lazy" />
                   <span class="roster-row__num">12</span>
                   <span class="roster-row__info">
                     <span class="roster-row__name">Celline</span>
@@ -548,8 +560,8 @@
               </li>
 
               <li class="roster-row">
-                <a class="roster-row__link" href="./?therapist=Vanessa#reservasi" data-name="Vanessa">
-                  <span class="roster-row__mono" aria-hidden="true">VA</span>
+                <a class="roster-row__link" href="./?therapist=Vanessa#reservasi" data-name="Vanessa" data-preview="./assets/therapists/vanessa.webp">
+                  <img class="roster-row__thumb" src="./assets/therapists/vanessa.webp" alt="" width="44" height="55" loading="lazy" />
                   <span class="roster-row__num">13</span>
                   <span class="roster-row__info">
                     <span class="roster-row__name">Vanessa</span>
@@ -562,8 +574,8 @@
               </li>
 
               <li class="roster-row">
-                <a class="roster-row__link" href="./?therapist=Olive#reservasi" data-name="Olive">
-                  <span class="roster-row__mono" aria-hidden="true">OL</span>
+                <a class="roster-row__link" href="./?therapist=Olive#reservasi" data-name="Olive" data-preview="./assets/therapists/olive.webp">
+                  <img class="roster-row__thumb" src="./assets/therapists/olive.webp" alt="" width="44" height="55" loading="lazy" />
                   <span class="roster-row__num">14</span>
                   <span class="roster-row__info">
                     <span class="roster-row__name">Olive</span>
@@ -579,7 +591,17 @@
             <aside class="roster-stage" data-roster-stage aria-label="Potret terapis terpilih">
               <div class="roster-stage__frame">
                 <img
-                  class="roster-stage__img"
+                  class="roster-stage__img roster-stage__under"
+                  data-stage-under
+                  src="./assets/therapists/lissa.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width="640"
+                  height="800"
+                  decoding="async"
+                />
+                <img
+                  class="roster-stage__img roster-stage__front"
                   data-stage-img
                   src="./assets/therapists/lissa.webp"
                   alt="Potret studio Lissa, terapis Shin Joy Spa"
@@ -599,14 +621,26 @@
               </div>
               <div class="roster-stage__meta">
                 <div class="roster-stage__head">
-                  <span class="roster-stage__name" data-stage-name>Lissa</span>
-                  <span class="roster-stage__num" data-stage-num>01 / 14</span>
+                  <span class="roster-stage__mask">
+                    <span class="roster-stage__name" data-stage-name>Lissa</span>
+                  </span>
+                  <span class="roster-stage__mask">
+                    <span class="roster-stage__num" data-stage-num>01 / 14</span>
+                  </span>
                 </div>
-                <p class="roster-stage__spec" data-stage-spec>
-                  Pijat tradisional &amp; relaksasi punggung
-                </p>
+                <span class="roster-stage__mask">
+                  <p class="roster-stage__spec" data-stage-spec>
+                    Pijat tradisional &amp; relaksasi punggung
+                  </p>
+                </span>
                 <div>
-                  <a class="link-glide" href="./?therapist=Lissa#reservasi" data-stage-cta>
+                  <a
+                    class="link-glide"
+                    href="./?therapist=Lissa#reservasi"
+                    data-stage-cta
+                    data-cursor="Pilih"
+                    data-i18n-attr="data-cursor:team.cursor"
+                  >
                     <span data-i18n="team.pick">Pilih untuk reservasi</span>
                   </a>
                 </div>
@@ -636,85 +670,177 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer__wordmark">
-          <span>Shin Joy <span class="footer__wordmark-accent">Spa</span></span>
-          <span class="footer__coords">7°58′S 112°38′E · Malang</span>
-        </div>
+    <footer class="site-footer" data-footer>
+      <div class="footer__backdrop" data-footer-backdrop aria-hidden="true">
+        <img
+          class="footer__sculpture"
+          src="./assets/img/footer-stone.webp"
+          alt=""
+          width="1024"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="footer__backdrop-mask" aria-hidden="true"></span>
+      </div>
 
-        <div class="footer__grid">
-          <div>
-            <p class="footer__about" data-i18n="footer.about">
-              Ruang pijat tradisional dan Thailand yang tenang di Malang, Jawa Timur. Buka setiap
-              hari pukul 09.00 hingga 21.00 WIB bersama empat belas terapis.
-            </p>
+      <div class="footer__container" data-footer-container>
+        <p class="footer__title" data-footer-title>
+          <span class="footer__title-mask">
+            <span class="footer__title-line" data-footer-line data-i18n="footer.title1">Ruang</span>
+          </span>
+          <span class="footer__title-mask">
+            <span class="footer__title-line" data-footer-line data-i18n="footer.title2">Tenang</span>
+          </span>
+        </p>
+
+        <p class="footer__body" data-footer-body data-i18n="footer.body">
+          Terapi tradisional Jawa dan pijat Thai di Malang, dirawat perlahan oleh empat belas terapis setiap hari.
+        </p>
+
+        <div class="footer__divider" data-footer-divider aria-hidden="true"></div>
+
+        <ul class="footer__address">
+          <li class="footer__item">
+            <a
+              class="footer__addr-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Lihat peta"
+              data-i18n-attr="data-cursor:cursor.map"
+            >
+              <span>Jl. Terusan Batu Bara No. 12</span>
+              <span>Kota Malang, Jawa Timur</span>
+              <span data-i18n="footer.hoursShort">Harian, 09.00 hingga 21.00 WIB</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <button
+              type="button"
+              class="footer__link footer__link--btn"
+              data-copy="0811-3331-232"
+              data-cursor="Salin WA"
+              data-i18n-attr="data-cursor:cursor.copyWa,aria-label:footer.copyWaAria"
+              aria-label="Salin nomor WhatsApp 0811-3331-232"
+            >
+              <span class="footer__link-label">0811-3331-232</span>
+            </button>
+          </li>
+        </ul>
+
+        <nav
+          class="footer__nav"
+          aria-label="Navigasi footer"
+          data-i18n-attr="aria-label:footer.navLabel"
+        >
+          <ul class="footer__list">
+            <li class="footer__item">
+              <a class="footer__link" href="./">
+                <span class="footer__link-label" data-i18n="nav.home">Beranda</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./services.html">
+                <span class="footer__link-label" data-i18n="nav.services">Layanan</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./about.html">
+                <span class="footer__link-label" data-i18n="nav.about">Tentang</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./faq.html">
+                <span class="footer__link-label" data-i18n="nav.faq">FAQ</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./contact.html">
+                <span class="footer__link-label" data-i18n="nav.contact">Kontak</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <ul class="footer__social">
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://wa.me/628113331232"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="WhatsApp"
+            >
+              <span class="footer__link-label">WhatsApp</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://instagram.com/shinjoyspa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="footer__link-label">Instagram</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Lihat peta"
+              data-i18n-attr="data-cursor:cursor.map"
+            >
+              <span class="footer__link-label" data-i18n="footer.maps">Google Maps</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <button
+              type="button"
+              class="footer__link footer__link--btn"
+              data-back-to-top
+            >
+              <span class="footer__link-label" data-i18n="footer.backTop">Kembali ke atas</span>
+            </button>
+          </li>
+        </ul>
+
+        <a
+          class="footer__action"
+          href="./#reservasi"
+        >
+          <span class="footer__action-mark" aria-hidden="true">
+            <span class="footer__action-fill"></span>
+            <span class="footer__action-outline"></span>
+            <span class="footer__action-icon">
+              <svg viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M0 5.65612V4.30388L8.41874 4.31842L5.05997 0.95965L5.99054 0L10.9923 4.97273L6.00508 9.96L5.07451 9.00035L8.43328 5.64158L0 5.65612Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+          </span>
+          <span class="footer__action-label">
+            <span data-i18n="nav.reserve">Reservasi</span>
+            <span class="footer__action-border" aria-hidden="true"></span>
+          </span>
+        </a>
+
+        <div class="footer__colophon">
+          <div class="footer__meridian">
+            <span class="footer__place" data-i18n="meridian.place">Malang · WIB</span>
+            <span class="footer__clock" data-meridian-clock>10.00 WIB</span>
+            <span class="footer__phase" data-meridian-phase>
+              Buka sekarang, 09.00 hingga 21.00
+            </span>
           </div>
-
-          <nav aria-label="Navigasi footer" data-i18n-attr="aria-label:footer.navLabel">
-            <p class="footer__col-title" data-i18n="footer.colRooms">Halaman</p>
-            <ul class="footer__links">
-              <li><a class="footer__link" href="./" data-i18n="nav.home">Beranda</a></li>
-              <li><a class="footer__link" href="./services.html" data-i18n="nav.services">Layanan</a></li>
-              <li><a class="footer__link" href="./about.html" data-i18n="nav.about">Tentang</a></li>
-              <li><a class="footer__link" href="./faq.html" data-i18n="nav.faq">FAQ</a></li>
-              <li><a class="footer__link" href="./contact.html" data-i18n="nav.contact">Kontak</a></li>
-            </ul>
-          </nav>
-
-          <div>
-            <p class="footer__col-title" data-i18n="footer.colDirect">Langsung</p>
-            <ul class="footer__links">
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://wa.me/628113331232"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >WhatsApp · 0811-3331-232</a
-                >
-              </li>
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://instagram.com/shinjoyspa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >@shinjoyspa</a
-                >
-              </li>
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-i18n="info.map"
-                  >Lihat peta</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p class="footer__col-title" data-i18n="footer.colHours">Jam Malang</p>
-            <ul class="footer__links">
-              <li class="footer__link" data-i18n="footer.hoursLine">
-                Setiap hari, 09.00 hingga 21.00 WIB
-              </li>
-              <li class="footer__about" data-i18n="footer.lastSlot">
-                Sesi terakhir dimulai pukul 20.00 WIB.
-              </li>
-              <li class="footer__about" data-i18n="footer.addressNote">
-                Jl. Terusan Batu Bara No. 12, Kota Malang.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer__bottom">
-          <span>© 2026 Shin Joy Spa Malang</span>
-          <span data-i18n="footer.colophon">Sesi terakhir pukul 20.00 WIB · Konfirmasi langsung lewat WhatsApp</span>
+          <p class="footer__copyright">
+            <span data-i18n="footer.copyright">© 2026 Shin Joy Spa Malang</span>
+          </p>
         </div>
       </div>
     </footer>

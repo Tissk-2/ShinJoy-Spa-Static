@@ -42,7 +42,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261225e" />
     <script>
       document.documentElement.classList.add("js");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -83,9 +83,9 @@
     <script src="./assets/vendor/gsap.min.js" defer></script>
     <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
     <script src="./assets/vendor/lenis.min.js" defer></script>
-    <script src="./site-data.js" defer></script>
-    <script src="./i18n.js" defer></script>
-    <script src="./engine.js" defer></script>
+    <script src="./site-data.js?v=20261225e" defer></script>
+    <script src="./i18n.js?v=20261225e" defer></script>
+    <script src="./engine.js?v=20261225e" defer></script>
   </head>
   <body class="page-services">
     <a class="skip-link" href="#main-content" data-i18n="skip.main">Lewati ke konten utama</a>
@@ -257,23 +257,33 @@
                 </span>
                 <div class="rate-card__tabs" role="group" aria-label="Pilih durasi untuk melihat alur sesi">
                   <button type="button" class="chip" data-dur-tab="60" aria-pressed="false">
-                    60 mnt
+                    <span class="choice__clip">
+                      <span class="choice__roll" data-roll="60 mnt" data-i18n="servicesPage.tab60">60 mnt</span>
+                    </span>
                   </button>
                   <button type="button" class="chip" data-dur-tab="90" aria-pressed="true">
-                    90 mnt
+                    <span class="choice__clip">
+                      <span class="choice__roll" data-roll="90 mnt" data-i18n="servicesPage.tab90">90 mnt</span>
+                    </span>
                   </button>
                   <button type="button" class="chip" data-dur-tab="120" aria-pressed="false">
-                    120 mnt
+                    <span class="choice__clip">
+                      <span class="choice__roll" data-roll="120 mnt" data-i18n="servicesPage.tab120">120 mnt</span>
+                    </span>
                   </button>
                   <button type="button" class="chip" data-dur-tab="60-2" aria-pressed="false">
-                    2 Terapis
+                    <span class="choice__clip">
+                      <span class="choice__roll" data-roll="2 Terapis" data-i18n="servicesPage.tab60two">2 Terapis</span>
+                    </span>
                   </button>
                 </div>
               </div>
 
-              <p class="rate-card__summary" data-finder-tagline>
-                Tempo paling seimbang untuk pemulihan seluruh tubuh tanpa tergesa.
-              </p>
+              <div class="rate-card__summary-mask">
+                <p class="rate-card__summary" data-finder-tagline>
+                  Tempo paling seimbang untuk pemulihan seluruh tubuh tanpa tergesa.
+                </p>
+              </div>
 
               <dl class="rate-card__list" data-finder-phases>
                 <div class="rate-card__row rate-card__row--phase">
@@ -361,7 +371,13 @@
                 </div>
               </dl>
               <div class="package-card__action">
-                <a class="btn btn--outline" href="./?package=nezuko#reservasi" data-fill>
+                <a
+                  class="btn btn--outline"
+                  href="./?package=nezuko#reservasi"
+                  data-cursor="Pilih paket"
+                  data-i18n-attr="data-cursor:cursor.package"
+                  data-fill
+                >
                   <span class="btn__fill" aria-hidden="true"></span>
                   <span data-i18n="services.chooseNezuko">Pilih Nezuko</span>
                 </a>
@@ -406,7 +422,13 @@
                 </div>
               </dl>
               <div class="package-card__action">
-                <a class="btn btn--primary" href="./?package=nezuko-vip#reservasi" data-fill>
+                <a
+                  class="btn btn--primary"
+                  href="./?package=nezuko-vip#reservasi"
+                  data-cursor="Pilih VIP"
+                  data-i18n-attr="data-cursor:cursor.vip"
+                  data-fill
+                >
                   <span class="btn__fill" aria-hidden="true"></span>
                   <span data-i18n="services.chooseVip">Pilih Nezuko VIP</span>
                 </a>
@@ -428,7 +450,7 @@
           </div>
 
           <div class="oil-split">
-            <figure class="oil-split__media" data-reveal="clip">
+            <figure class="oil-split__media" data-reveal="clip" data-parallax>
               <img
                 src="./assets/img/sanctuary-oil-detail.webp"
                 alt="Detail botol kaca amber minyak herbal hangat, batu sungai vulkanik, dan lipatan handuk linen alami"
@@ -442,6 +464,7 @@
 
             <div class="oil-split__cols">
               <article class="oil-option" data-reveal="up">
+                <span class="oil-option__num" aria-hidden="true">[01]</span>
                 <h3 data-i18n="servicesPage.oilOpt1Title">Minyak herbal hangat</h3>
                 <p data-i18n="servicesPage.oilOpt1Text">
                   Usapan panjang bergaya Jawa yang menghangatkan jaringan otot punggung, bahu, dan
@@ -450,6 +473,7 @@
               </article>
 
               <article class="oil-option" data-reveal="up" data-delay="0.08">
+                <span class="oil-option__num" aria-hidden="true">[02]</span>
                 <h3 data-i18n="servicesPage.oilOpt2Title">Teknik kering ala Thailand</h3>
                 <p data-i18n="servicesPage.oilOpt2Text">
                   Tekanan telapak tangan tanpa minyak dan peregangan terbantu untuk membuka kekakuan
@@ -472,52 +496,96 @@
             </div>
           </div>
 
-          <dl class="tempo-list">
-            <div class="tempo-row" data-reveal="up">
-              <dt class="tempo-row__label" data-i18n="dur.60">60 menit</dt>
-              <div class="tempo-row__bar" aria-hidden="true">
-                <span class="tempo-row__fill" style="width: 50%"></span>
-              </div>
-              <dd class="tempo-row__desc" data-i18n="servicesPage.guide60">
-                Fokus singkat untuk punggung, bahu, dan leher saat jadwal Anda hanya menyisakan
-                satu jam.
-              </dd>
-            </div>
+          <ul class="tempo-list" data-tempo-list>
+            <li data-reveal="up">
+              <a
+                class="tempo-row"
+                href="./?duration=60#reservasi"
+                data-cursor="Pilih"
+                data-i18n-attr="data-cursor:team.cursor"
+              >
+                <span class="tempo-row__head">
+                  <span class="tempo-row__idx" aria-hidden="true">01</span>
+                  <span class="tempo-row__label" data-i18n="dur.60">60 menit</span>
+                </span>
+                <span class="tempo-row__bar" aria-hidden="true">
+                  <span class="tempo-row__fill" data-fill-pct="50" style="width: 50%"></span>
+                </span>
+                <span class="tempo-row__desc" data-i18n="servicesPage.guide60">
+                  Fokus singkat untuk punggung, bahu, dan leher saat jadwal Anda hanya menyisakan
+                  satu jam.
+                </span>
+                <svg class="icon-arrow tempo-row__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+              </a>
+            </li>
 
-            <div class="tempo-row" data-reveal="up">
-              <dt class="tempo-row__label" data-i18n="dur.90">90 menit</dt>
-              <div class="tempo-row__bar" aria-hidden="true">
-                <span class="tempo-row__fill" style="width: 75%"></span>
-              </div>
-              <dd class="tempo-row__desc" data-i18n="servicesPage.guide90">
-                Irama tubuh menyeluruh yang paling seimbang dengan ruang cukup untuk titik yang
-                kaku.
-              </dd>
-            </div>
+            <li data-reveal="up">
+              <a
+                class="tempo-row"
+                href="./?duration=90#reservasi"
+                data-cursor="Pilih"
+                data-i18n-attr="data-cursor:team.cursor"
+              >
+                <span class="tempo-row__head">
+                  <span class="tempo-row__idx" aria-hidden="true">02</span>
+                  <span class="tempo-row__label" data-i18n="dur.90">90 menit</span>
+                </span>
+                <span class="tempo-row__bar" aria-hidden="true">
+                  <span class="tempo-row__fill" data-fill-pct="75" style="width: 75%"></span>
+                </span>
+                <span class="tempo-row__desc" data-i18n="servicesPage.guide90">
+                  Irama tubuh menyeluruh yang paling seimbang dengan ruang cukup untuk titik yang
+                  kaku.
+                </span>
+                <svg class="icon-arrow tempo-row__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+              </a>
+            </li>
 
-            <div class="tempo-row" data-reveal="up">
-              <dt class="tempo-row__label" data-i18n="dur.120">120 menit</dt>
-              <div class="tempo-row__bar" aria-hidden="true">
-                <span class="tempo-row__fill" style="width: 100%"></span>
-              </div>
-              <dd class="tempo-row__desc" data-i18n="servicesPage.guide120">
-                Pemulihan perlahan dari kulit kepala hingga telapak kaki dengan transisi tanpa
-                tergesa.
-              </dd>
-            </div>
+            <li data-reveal="up">
+              <a
+                class="tempo-row"
+                href="./?duration=120#reservasi"
+                data-cursor="Pilih"
+                data-i18n-attr="data-cursor:team.cursor"
+              >
+                <span class="tempo-row__head">
+                  <span class="tempo-row__idx" aria-hidden="true">03</span>
+                  <span class="tempo-row__label" data-i18n="dur.120">120 menit</span>
+                </span>
+                <span class="tempo-row__bar" aria-hidden="true">
+                  <span class="tempo-row__fill" data-fill-pct="100" style="width: 100%"></span>
+                </span>
+                <span class="tempo-row__desc" data-i18n="servicesPage.guide120">
+                  Pemulihan perlahan dari kulit kepala hingga telapak kaki dengan transisi tanpa
+                  tergesa.
+                </span>
+                <svg class="icon-arrow tempo-row__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+              </a>
+            </li>
 
-            <div class="tempo-row" data-reveal="up">
-              <dt class="tempo-row__label" data-i18n="dur.60two">60 menit, 2 terapis</dt>
-              <div class="tempo-row__bar tempo-row__bar--dual" aria-hidden="true">
-                <span class="tempo-row__lane"><span class="tempo-row__fill" style="width: 50%"></span></span>
-                <span class="tempo-row__lane"><span class="tempo-row__fill" style="width: 50%"></span></span>
-              </div>
-              <dd class="tempo-row__desc" data-i18n="servicesPage.guideFourHands">
-                Dua terapis bergerak serentak selama enam puluh menit untuk pelepasan simetris di
-                seluruh tubuh.
-              </dd>
-            </div>
-          </dl>
+            <li data-reveal="up">
+              <a
+                class="tempo-row"
+                href="./?duration=60-2#reservasi"
+                data-cursor="Pilih"
+                data-i18n-attr="data-cursor:team.cursor"
+              >
+                <span class="tempo-row__head">
+                  <span class="tempo-row__idx" aria-hidden="true">04</span>
+                  <span class="tempo-row__label" data-i18n="dur.60two">60 menit, 2 terapis</span>
+                </span>
+                <span class="tempo-row__bar tempo-row__bar--dual" aria-hidden="true">
+                  <span class="tempo-row__lane"><span class="tempo-row__fill" data-fill-pct="50" style="width: 50%"></span></span>
+                  <span class="tempo-row__lane"><span class="tempo-row__fill" data-fill-pct="50" style="width: 50%"></span></span>
+                </span>
+                <span class="tempo-row__desc" data-i18n="servicesPage.guideFourHands">
+                  Dua terapis bergerak serentak selama enam puluh menit untuk pelepasan simetris di
+                  seluruh tubuh.
+                </span>
+                <svg class="icon-arrow tempo-row__arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+              </a>
+            </li>
+          </ul>
         </div>
       </section>
 
@@ -541,85 +609,177 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer__wordmark">
-          <span>Shin Joy <span class="footer__wordmark-accent">Spa</span></span>
-          <span class="footer__coords">7°58′S 112°38′E · Malang</span>
-        </div>
+    <footer class="site-footer" data-footer>
+      <div class="footer__backdrop" data-footer-backdrop aria-hidden="true">
+        <img
+          class="footer__sculpture"
+          src="./assets/img/footer-stone.webp"
+          alt=""
+          width="1024"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="footer__backdrop-mask" aria-hidden="true"></span>
+      </div>
 
-        <div class="footer__grid">
-          <div>
-            <p class="footer__about" data-i18n="footer.about">
-              Ruang pijat tradisional dan Thailand yang tenang di Malang, Jawa Timur. Buka setiap
-              hari pukul 09.00 hingga 21.00 WIB bersama empat belas terapis.
-            </p>
+      <div class="footer__container" data-footer-container>
+        <p class="footer__title" data-footer-title>
+          <span class="footer__title-mask">
+            <span class="footer__title-line" data-footer-line data-i18n="footer.title1">Ruang</span>
+          </span>
+          <span class="footer__title-mask">
+            <span class="footer__title-line" data-footer-line data-i18n="footer.title2">Tenang</span>
+          </span>
+        </p>
+
+        <p class="footer__body" data-footer-body data-i18n="footer.body">
+          Terapi tradisional Jawa dan pijat Thai di Malang, dirawat perlahan oleh empat belas terapis setiap hari.
+        </p>
+
+        <div class="footer__divider" data-footer-divider aria-hidden="true"></div>
+
+        <ul class="footer__address">
+          <li class="footer__item">
+            <a
+              class="footer__addr-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Lihat peta"
+              data-i18n-attr="data-cursor:cursor.map"
+            >
+              <span>Jl. Terusan Batu Bara No. 12</span>
+              <span>Kota Malang, Jawa Timur</span>
+              <span data-i18n="footer.hoursShort">Harian, 09.00 hingga 21.00 WIB</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <button
+              type="button"
+              class="footer__link footer__link--btn"
+              data-copy="0811-3331-232"
+              data-cursor="Salin WA"
+              data-i18n-attr="data-cursor:cursor.copyWa,aria-label:footer.copyWaAria"
+              aria-label="Salin nomor WhatsApp 0811-3331-232"
+            >
+              <span class="footer__link-label">0811-3331-232</span>
+            </button>
+          </li>
+        </ul>
+
+        <nav
+          class="footer__nav"
+          aria-label="Navigasi footer"
+          data-i18n-attr="aria-label:footer.navLabel"
+        >
+          <ul class="footer__list">
+            <li class="footer__item">
+              <a class="footer__link" href="./">
+                <span class="footer__link-label" data-i18n="nav.home">Beranda</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./services.html">
+                <span class="footer__link-label" data-i18n="nav.services">Layanan</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./about.html">
+                <span class="footer__link-label" data-i18n="nav.about">Tentang</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./faq.html">
+                <span class="footer__link-label" data-i18n="nav.faq">FAQ</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./contact.html">
+                <span class="footer__link-label" data-i18n="nav.contact">Kontak</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <ul class="footer__social">
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://wa.me/628113331232"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="WhatsApp"
+            >
+              <span class="footer__link-label">WhatsApp</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://instagram.com/shinjoyspa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="footer__link-label">Instagram</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Lihat peta"
+              data-i18n-attr="data-cursor:cursor.map"
+            >
+              <span class="footer__link-label" data-i18n="footer.maps">Google Maps</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <button
+              type="button"
+              class="footer__link footer__link--btn"
+              data-back-to-top
+            >
+              <span class="footer__link-label" data-i18n="footer.backTop">Kembali ke atas</span>
+            </button>
+          </li>
+        </ul>
+
+        <a
+          class="footer__action"
+          href="./#reservasi"
+        >
+          <span class="footer__action-mark" aria-hidden="true">
+            <span class="footer__action-fill"></span>
+            <span class="footer__action-outline"></span>
+            <span class="footer__action-icon">
+              <svg viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M0 5.65612V4.30388L8.41874 4.31842L5.05997 0.95965L5.99054 0L10.9923 4.97273L6.00508 9.96L5.07451 9.00035L8.43328 5.64158L0 5.65612Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+          </span>
+          <span class="footer__action-label">
+            <span data-i18n="nav.reserve">Reservasi</span>
+            <span class="footer__action-border" aria-hidden="true"></span>
+          </span>
+        </a>
+
+        <div class="footer__colophon">
+          <div class="footer__meridian">
+            <span class="footer__place" data-i18n="meridian.place">Malang · WIB</span>
+            <span class="footer__clock" data-meridian-clock>10.00 WIB</span>
+            <span class="footer__phase" data-meridian-phase>
+              Buka sekarang, 09.00 hingga 21.00
+            </span>
           </div>
-
-          <nav aria-label="Navigasi footer" data-i18n-attr="aria-label:footer.navLabel">
-            <p class="footer__col-title" data-i18n="footer.colRooms">Halaman</p>
-            <ul class="footer__links">
-              <li><a class="footer__link" href="./" data-i18n="nav.home">Beranda</a></li>
-              <li><a class="footer__link" href="./services.html" data-i18n="nav.services">Layanan</a></li>
-              <li><a class="footer__link" href="./about.html" data-i18n="nav.about">Tentang</a></li>
-              <li><a class="footer__link" href="./faq.html" data-i18n="nav.faq">FAQ</a></li>
-              <li><a class="footer__link" href="./contact.html" data-i18n="nav.contact">Kontak</a></li>
-            </ul>
-          </nav>
-
-          <div>
-            <p class="footer__col-title" data-i18n="footer.colDirect">Langsung</p>
-            <ul class="footer__links">
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://wa.me/628113331232"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >WhatsApp · 0811-3331-232</a
-                >
-              </li>
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://instagram.com/shinjoyspa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >@shinjoyspa</a
-                >
-              </li>
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-i18n="info.map"
-                  >Lihat peta</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p class="footer__col-title" data-i18n="footer.colHours">Jam Malang</p>
-            <ul class="footer__links">
-              <li class="footer__link" data-i18n="footer.hoursLine">
-                Setiap hari, 09.00 hingga 21.00 WIB
-              </li>
-              <li class="footer__about" data-i18n="footer.lastSlot">
-                Sesi terakhir dimulai pukul 20.00 WIB.
-              </li>
-              <li class="footer__about" data-i18n="footer.addressNote">
-                Jl. Terusan Batu Bara No. 12, Kota Malang.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer__bottom">
-          <span>© 2026 Shin Joy Spa Malang</span>
-          <span data-i18n="footer.colophon">Sesi terakhir pukul 20.00 WIB · Konfirmasi langsung lewat WhatsApp</span>
+          <p class="footer__copyright">
+            <span data-i18n="footer.copyright">© 2026 Shin Joy Spa Malang</span>
+          </p>
         </div>
       </div>
     </footer>

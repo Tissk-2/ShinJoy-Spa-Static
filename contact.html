@@ -49,7 +49,7 @@
       imagesizes="(max-width: 820px) 100vw, 42vw"
       fetchpriority="high"
     />
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261225e" />
     <script>
       document.documentElement.classList.add("js");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -67,9 +67,9 @@
     <script src="./assets/vendor/gsap.min.js" defer></script>
     <script src="./assets/vendor/ScrollTrigger.min.js" defer></script>
     <script src="./assets/vendor/lenis.min.js" defer></script>
-    <script src="./site-data.js" defer></script>
-    <script src="./i18n.js" defer></script>
-    <script src="./engine.js" defer></script>
+    <script src="./site-data.js?v=20261225e" defer></script>
+    <script src="./i18n.js?v=20261225e" defer></script>
+    <script src="./engine.js?v=20261225e" defer></script>
   </head>
   <body class="page-contact">
     <a class="skip-link" href="#main-content" data-i18n="skip.main">Lewati ke konten utama</a>
@@ -235,6 +235,8 @@
                   href="https://wa.me/628113331232"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="Kirim WA"
+                  data-i18n-attr="data-cursor:cursor.sendWa"
                   data-fill
                 >
                   <span class="btn__fill" aria-hidden="true"></span>
@@ -248,7 +250,7 @@
             </div>
 
             <figure class="contact-hero__media" data-intro data-delay="0.1">
-              <div class="contact-hero__frame">
+              <div class="contact-hero__frame" data-parallax>
                 <img
                   src="./assets/img/sanctuary-courtyard.webp"
                   srcset="./assets/img/sanctuary-courtyard-600.webp 540w, ./assets/img/sanctuary-courtyard-800.webp 800w, ./assets/img/sanctuary-courtyard.webp 1040w"
@@ -279,13 +281,15 @@
 
           <dl class="channels-grid">
             <div class="channel-card" data-reveal="up">
-              <dt>WhatsApp</dt>
+              <dt><span class="channel-card__idx" aria-hidden="true">[01]</span> WhatsApp</dt>
               <dd class="channel-card__value">
                 <a
                   class="link-glide"
                   href="https://wa.me/628113331232"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="Kirim WA"
+                  data-i18n-attr="data-cursor:cursor.sendWa"
                 >
                   <span>0811-3331-232</span>
                 </a>
@@ -293,10 +297,22 @@
               <dd class="channel-card__note" data-i18n="contactPage.waNote">
                 Jalur utama untuk reservasi dan cek ketersediaan ruang hari ini.
               </dd>
+              <dd class="channel-card__actions">
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="0811-3331-232"
+                  data-cursor="Salin"
+                  data-i18n-attr="data-cursor:cursor.copy"
+                >
+                  <svg class="copy-btn__icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><rect x="4.5" y="4.5" width="7.5" height="7.5"/><path d="M2 9.5V2h7.5"/></svg>
+                  <span data-i18n="contactPage.copyBtn">Salin</span>
+                </button>
+              </dd>
             </div>
 
             <div class="channel-card" data-reveal="up" data-delay="0.06">
-              <dt data-i18n="contactPage.igLabel">Instagram</dt>
+              <dt><span class="channel-card__idx" aria-hidden="true">[02]</span> <span data-i18n="contactPage.igLabel">Instagram</span></dt>
               <dd class="channel-card__value">
                 <a
                   class="link-glide"
@@ -313,7 +329,7 @@
             </div>
 
             <div class="channel-card" data-reveal="up" data-delay="0.12">
-              <dt data-i18n="contactPage.hoursLabel">Jam buka</dt>
+              <dt><span class="channel-card__idx" aria-hidden="true">[03]</span> <span data-i18n="contactPage.hoursLabel">Jam buka</span></dt>
               <dd class="channel-card__value tabular" data-i18n="info.hoursValue">
                 09.00 hingga 21.00 WIB, harian
               </dd>
@@ -323,7 +339,7 @@
             </div>
 
             <div class="channel-card" data-reveal="up" data-delay="0.18">
-              <dt data-i18n="contactPage.locLabel">Alamat</dt>
+              <dt><span class="channel-card__idx" aria-hidden="true">[04]</span> <span data-i18n="contactPage.locLabel">Alamat</span></dt>
               <dd class="channel-card__value" data-i18n="info.locationValue">
                 Jl. Terusan Batu Bara No. 12, Kota Malang
               </dd>
@@ -331,15 +347,27 @@
                 Area Kota Malang dengan akses parkir langsung. Buka setiap hari pukul 09.00 hingga
                 21.00 WIB.
               </dd>
-              <dd>
+              <dd class="channel-card__actions">
                 <a
                   class="link-glide"
                   href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="Lihat peta"
+                  data-i18n-attr="data-cursor:cursor.map"
                 >
                   <span data-i18n="info.map">Lihat peta</span>
                 </a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="Jl. Terusan Batu Bara No. 12, Kota Malang"
+                  data-cursor="Salin"
+                  data-i18n-attr="data-cursor:cursor.copy"
+                >
+                  <svg class="copy-btn__icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><rect x="4.5" y="4.5" width="7.5" height="7.5"/><path d="M2 9.5V2h7.5"/></svg>
+                  <span data-i18n="contactPage.copyBtn">Salin</span>
+                </button>
               </dd>
             </div>
           </dl>
@@ -363,8 +391,8 @@
           <div class="composer-grid">
             <div class="composer__form" data-contact-form>
               <div class="field">
-                <label for="contact-topic" data-i18n="contactPage.topicLabel">Topik</label>
-                <div class="select-wrap">
+                <label id="label-contact-topic" for="contact-topic" data-i18n="contactPage.topicLabel">Topik</label>
+                <div class="select-wrap" data-picker-wrap="topic">
                   <select id="contact-topic" name="topic">
                     <option value="availability" data-i18n="contactPage.topicAvailability">
                       Cek ketersediaan ruang
@@ -381,27 +409,37 @@
                 </div>
               </div>
 
-              <div class="field">
-                <label for="contact-name" data-i18n="contactPage.nameLabel">Nama (opsional)</label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autocomplete="name"
-                  placeholder="Nama Anda"
-                  data-i18n-attr="placeholder:contactPage.namePlaceholder"
-                />
+              <div class="field" data-contact-name-field>
+                <div class="field__head">
+                  <label for="contact-name" data-i18n="contactPage.nameLabel">Nama (opsional)</label>
+                  <span class="field__status" data-contact-name-status aria-hidden="true"></span>
+                </div>
+                <div class="input-wrap">
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="Nama Anda"
+                    data-i18n-attr="placeholder:contactPage.namePlaceholder"
+                  />
+                </div>
               </div>
 
-              <div class="field">
-                <label for="contact-message" data-i18n="contactPage.msgLabel">Pesan</label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  aria-describedby="contact-message-error"
-                  placeholder="Tulis hari, jam, atau pertanyaan Anda..."
-                  data-i18n-attr="placeholder:contactPage.msgPlaceholder"
-                ></textarea>
+              <div class="field" data-contact-msg-field>
+                <div class="field__head">
+                  <label for="contact-message" data-i18n="contactPage.msgLabel">Pesan</label>
+                  <span class="field__status" data-contact-msg-status aria-hidden="true"></span>
+                </div>
+                <div class="textarea-wrap">
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    aria-describedby="contact-message-error"
+                    placeholder="Tulis hari, jam, atau pertanyaan Anda..."
+                    data-i18n-attr="placeholder:contactPage.msgPlaceholder"
+                  ></textarea>
+                </div>
                 <p
                   id="contact-message-error"
                   class="field__error"
@@ -418,12 +456,21 @@
               </div>
             </div>
 
-            <aside class="composer__preview" aria-label="Pratinjau pesan WhatsApp">
+            <aside class="composer__preview" data-contact-card aria-label="Pratinjau pesan WhatsApp">
               <div class="slip__head">
                 <span class="slip__label" data-i18n="contactPage.previewLabel"
                   >Pratinjau pesan WhatsApp</span
                 >
-                <span class="slip__ref">Malang</span>
+                <button
+                  type="button"
+                  class="copy-btn copy-btn--on-dark"
+                  data-copy-draft
+                  data-cursor="Salin"
+                  data-i18n-attr="data-cursor:cursor.copy"
+                >
+                  <svg class="copy-btn__icon" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" aria-hidden="true"><rect x="4.5" y="4.5" width="7.5" height="7.5"/><path d="M2 9.5V2h7.5"/></svg>
+                  <span data-i18n="contactPage.copyDraft">Salin teks</span>
+                </button>
               </div>
 
               <pre class="composer__preview-text" data-contact-preview>Halo Shin Joy Spa,
@@ -435,6 +482,8 @@ Terima kasih.</pre>
               <a
                 class="btn btn--on-dark slip__cta"
                 data-contact-wa
+                data-cursor="Kirim WA"
+                data-i18n-attr="data-cursor:cursor.sendWa"
                 data-fill
                 href="https://wa.me/628113331232"
                 target="_blank"
@@ -450,85 +499,177 @@ Terima kasih.</pre>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <div class="footer__wordmark">
-          <span>Shin Joy <span class="footer__wordmark-accent">Spa</span></span>
-          <span class="footer__coords">7°58′S 112°38′E · Malang</span>
-        </div>
+    <footer class="site-footer" data-footer>
+      <div class="footer__backdrop" data-footer-backdrop aria-hidden="true">
+        <img
+          class="footer__sculpture"
+          src="./assets/img/footer-stone.webp"
+          alt=""
+          width="1024"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+        <span class="footer__backdrop-mask" aria-hidden="true"></span>
+      </div>
 
-        <div class="footer__grid">
-          <div>
-            <p class="footer__about" data-i18n="footer.about">
-              Ruang pijat tradisional dan Thailand yang tenang di Malang, Jawa Timur. Buka setiap
-              hari pukul 09.00 hingga 21.00 WIB bersama empat belas terapis.
-            </p>
+      <div class="footer__container" data-footer-container>
+        <p class="footer__title" data-footer-title>
+          <span class="footer__title-mask">
+            <span class="footer__title-line" data-footer-line data-i18n="footer.title1">Ruang</span>
+          </span>
+          <span class="footer__title-mask">
+            <span class="footer__title-line" data-footer-line data-i18n="footer.title2">Tenang</span>
+          </span>
+        </p>
+
+        <p class="footer__body" data-footer-body data-i18n="footer.body">
+          Terapi tradisional Jawa dan pijat Thai di Malang, dirawat perlahan oleh empat belas terapis setiap hari.
+        </p>
+
+        <div class="footer__divider" data-footer-divider aria-hidden="true"></div>
+
+        <ul class="footer__address">
+          <li class="footer__item">
+            <a
+              class="footer__addr-link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Lihat peta"
+              data-i18n-attr="data-cursor:cursor.map"
+            >
+              <span>Jl. Terusan Batu Bara No. 12</span>
+              <span>Kota Malang, Jawa Timur</span>
+              <span data-i18n="footer.hoursShort">Harian, 09.00 hingga 21.00 WIB</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <button
+              type="button"
+              class="footer__link footer__link--btn"
+              data-copy="0811-3331-232"
+              data-cursor="Salin WA"
+              data-i18n-attr="data-cursor:cursor.copyWa,aria-label:footer.copyWaAria"
+              aria-label="Salin nomor WhatsApp 0811-3331-232"
+            >
+              <span class="footer__link-label">0811-3331-232</span>
+            </button>
+          </li>
+        </ul>
+
+        <nav
+          class="footer__nav"
+          aria-label="Navigasi footer"
+          data-i18n-attr="aria-label:footer.navLabel"
+        >
+          <ul class="footer__list">
+            <li class="footer__item">
+              <a class="footer__link" href="./">
+                <span class="footer__link-label" data-i18n="nav.home">Beranda</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./services.html">
+                <span class="footer__link-label" data-i18n="nav.services">Layanan</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./about.html">
+                <span class="footer__link-label" data-i18n="nav.about">Tentang</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./faq.html">
+                <span class="footer__link-label" data-i18n="nav.faq">FAQ</span>
+              </a>
+            </li>
+            <li class="footer__item">
+              <a class="footer__link" href="./contact.html">
+                <span class="footer__link-label" data-i18n="nav.contact">Kontak</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <ul class="footer__social">
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://wa.me/628113331232"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="WhatsApp"
+            >
+              <span class="footer__link-label">WhatsApp</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://instagram.com/shinjoyspa"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span class="footer__link-label">Instagram</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <a
+              class="footer__link"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="Lihat peta"
+              data-i18n-attr="data-cursor:cursor.map"
+            >
+              <span class="footer__link-label" data-i18n="footer.maps">Google Maps</span>
+            </a>
+          </li>
+          <li class="footer__item">
+            <button
+              type="button"
+              class="footer__link footer__link--btn"
+              data-back-to-top
+            >
+              <span class="footer__link-label" data-i18n="footer.backTop">Kembali ke atas</span>
+            </button>
+          </li>
+        </ul>
+
+        <a
+          class="footer__action"
+          href="./#reservasi"
+        >
+          <span class="footer__action-mark" aria-hidden="true">
+            <span class="footer__action-fill"></span>
+            <span class="footer__action-outline"></span>
+            <span class="footer__action-icon">
+              <svg viewBox="0 0 11 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M0 5.65612V4.30388L8.41874 4.31842L5.05997 0.95965L5.99054 0L10.9923 4.97273L6.00508 9.96L5.07451 9.00035L8.43328 5.64158L0 5.65612Z"
+                  fill="currentColor"
+                />
+              </svg>
+            </span>
+          </span>
+          <span class="footer__action-label">
+            <span data-i18n="nav.reserve">Reservasi</span>
+            <span class="footer__action-border" aria-hidden="true"></span>
+          </span>
+        </a>
+
+        <div class="footer__colophon">
+          <div class="footer__meridian">
+            <span class="footer__place" data-i18n="meridian.place">Malang · WIB</span>
+            <span class="footer__clock" data-meridian-clock>10.00 WIB</span>
+            <span class="footer__phase" data-meridian-phase>
+              Buka sekarang, 09.00 hingga 21.00
+            </span>
           </div>
-
-          <nav aria-label="Navigasi footer" data-i18n-attr="aria-label:footer.navLabel">
-            <p class="footer__col-title" data-i18n="footer.colRooms">Halaman</p>
-            <ul class="footer__links">
-              <li><a class="footer__link" href="./" data-i18n="nav.home">Beranda</a></li>
-              <li><a class="footer__link" href="./services.html" data-i18n="nav.services">Layanan</a></li>
-              <li><a class="footer__link" href="./about.html" data-i18n="nav.about">Tentang</a></li>
-              <li><a class="footer__link" href="./faq.html" data-i18n="nav.faq">FAQ</a></li>
-              <li><a class="footer__link" href="./contact.html" data-i18n="nav.contact">Kontak</a></li>
-            </ul>
-          </nav>
-
-          <div>
-            <p class="footer__col-title" data-i18n="footer.colDirect">Langsung</p>
-            <ul class="footer__links">
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://wa.me/628113331232"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >WhatsApp · 0811-3331-232</a
-                >
-              </li>
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://instagram.com/shinjoyspa"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >@shinjoyspa</a
-                >
-              </li>
-              <li>
-                <a
-                  class="footer__link"
-                  href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Terusan+Batu+Bara+No.+12,+Kota+Malang"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-i18n="info.map"
-                  >Lihat peta</a
-                >
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <p class="footer__col-title" data-i18n="footer.colHours">Jam Malang</p>
-            <ul class="footer__links">
-              <li class="footer__link" data-i18n="footer.hoursLine">
-                Setiap hari, 09.00 hingga 21.00 WIB
-              </li>
-              <li class="footer__about" data-i18n="footer.lastSlot">
-                Sesi terakhir dimulai pukul 20.00 WIB.
-              </li>
-              <li class="footer__about" data-i18n="footer.addressNote">
-                Jl. Terusan Batu Bara No. 12, Kota Malang.
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer__bottom">
-          <span>© 2026 Shin Joy Spa Malang</span>
-          <span data-i18n="footer.colophon">Sesi terakhir pukul 20.00 WIB · Konfirmasi langsung lewat WhatsApp</span>
+          <p class="footer__copyright">
+            <span data-i18n="footer.copyright">© 2026 Shin Joy Spa Malang</span>
+          </p>
         </div>
       </div>
     </footer>
